@@ -1,0 +1,112 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Evaluaciones{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">PREGUNTA</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active"></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            <!-- Modal -->
+            <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="staticBackdropLabel">Agregar Evaluación</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form method="POST" enctype="multipart/form-data">
+                                {{ form.hidden_tag() }}
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group mb-3">
+                                            {{ form.texto.label }}
+                                            {{ form.texto(class="form-control", placeholder="Respuesta") }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group mb-3">
+                                            {{ form.peso.label }}
+                                            {{ form.peso(class="form-control") }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- BOTONES -->
+                                <div class="mt-4 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal"><i class="fas fa-times"></i> Cancelar</button>
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <fieldset>
+                        <legend>Datos pregunta</legend>
+                        <div class="row">
+                            <div class="col-sm px-0" style="display: flex; align-items: center;">
+                                <span class=""><b>{{ pregunta.nivel_contribucion.nombre if pregunta.nivel_contribucion_id else 'SIN CONTRIBUCIÓN' }}:</b> {{ pregunta.texto}}</span>
+                            </div>
+                            <div class="col-sm-auto px-0" style="display: flex; align-items: center;">
+                                <a href="{{ url_for('evaluacion_bp.edit_pregunta', pregunta_id=encode_id(pregunta.id)) }}" class="btn btn-warning">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between pb-3">
+                        <a href="{{ url_for('evaluacion_bp.list_preguntas', dimension_id=encode_id(pregunta.dimension_evaluacion.id)) }}" class="btn btn-secondary"><i class="fas fa-times"></i> Cancelar</a>
+                        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                            <i class="fas fa-plus"></i> Crear respuesta
+                        </button>
+                    </div>
+                    <div class="text-center fw-bold border-top border-bottom mb-3">RESPUESTAS</div>
+                    <table id="dataTable" class="table table-hover table-sm">
+                        <thead>
+                            <tr class="text-center">
+                                <th width="1px">#</th>
+                                <th>Respuesta</th>                                
+                                <th width="1px">Peso</th>
+                                <th width="1px">Estado</th>
+                                <th width="1px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in respuestas %}
+                            <tr>
+                                <td class="align-middle">{{ loop.index }}</td>
+                                <td class="align-middle">{{ r.texto }}</td>
+                                <td class="align-middle">{{ r.peso }}</td>
+                                <td class="align-middle text-center"><i class="fas fa-circle text-{{ 'success' if r.activo else 'danger' }}"></i><span style="display: none;">{{ 'Activo' if r.activo else 'Inactivo' }}</span></td>
+                                <td class="align-middle">
+                                    <div class="btn-group">
+                                        <a href="{{ url_for('evaluacion_bp.editar_respuesta', respuesta_id=encode_id(r.id)) }}" class="btn btn-warning">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

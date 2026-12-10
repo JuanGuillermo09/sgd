@@ -1,0 +1,131 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Evaluaciones{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">DIMENSIÓN</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active"></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            <!-- Modal -->
+            <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="staticBackdropLabel">Agregar Evaluación</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form method="POST" enctype="multipart/form-data">
+                                {{ form.hidden_tag() }}
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group mb-3">
+                                            {{ form.texto.label }}
+                                            {{ form.texto(class="form-control", placeholder="¿Pregunta?") }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group mb-3">
+                                            {{ form.descripcion.label }}
+                                            {{ form.descripcion(class="form-control descripcion", rows="2", placeholder="Escribe una descripción...") }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group mb-3">
+                                            <label for="nivel_contribucion_id">{{ form.nivel_contribucion_id.label.text }}</label>
+                                            <select name="{{ form.nivel_contribucion_id.name }}" id="nivel_contribucion_id" class="form-select">
+                                                <option value="">Sin contribución</option>
+                                                {% for value, label in form.nivel_contribucion_id.choices %}
+                                                    <option value="{{ value }}" {% if form.nivel_contribucion_id.data == value %}selected{% endif %}>{{ label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            {% for error in form.nivel_contribucion_id.errors %}
+                                                <div class="text-danger">{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- BOTONES -->
+                                <div class="mt-2 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal"><i class="fas fa-times"></i> Cancelar</button>
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <fieldset>
+                        <legend>Datos dimensión</legend>
+                        <div class="row">
+                            <div class="col-sm px-0" style="display: flex; align-items: center;">
+                                <img src="{{ url_for('static', filename='uploads/' + dimension.imagen) }}" title="Imagen" style="width: 50px; height: 50px;" />
+                                <span class="px-1 fs-4">{{ dimension.nombre}}</span>
+                            </div>
+                            <div class="col-sm-auto px-0" style="display: flex; align-items: center;">
+                                <a href="{{ url_for('evaluacion_bp.edit_dimension', dimension_id=encode_id(dimension.id)) }}" class="btn btn-warning">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between pb-3">
+                        <a href="{{ url_for('evaluacion_bp.list_dimensiones', evaluacion_id=encode_id(dimension.categoria_evaluacion.id)) }}" class="btn btn-secondary"><i class="fas fa-times"></i> Cancelar</a>
+                        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                            <i class="fas fa-plus"></i> Crear preguntas
+                        </button>
+                    </div>
+
+                    <div class="text-center fw-bold border-top border-bottom mb-3">PREGUNTAS</div>
+                    
+                    <table id="dataTable" class="table table-hover table-sm">
+                        <thead>
+                            <tr class="text-center">
+                                <th width="1px">#</th>
+                                <th>Nivel</th>
+                                <th>Pregunta</th>
+                                <th width="1px">Estado</th>
+                                <th width="1px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in preguntas %}
+                            <tr>
+                                <td class="align-middle">{{ loop.index }}</td>
+                                <td class="align-middle">{{ p.nivel_contribucion.nombre if p.nivel_contribucion_id else 'SIN CONTRIBUCIÓN' }}</td>
+                                <td class="align-middle">{{ p.texto }}</td>
+                                <td class="align-middle text-center"><i class="fas fa-circle text-{{ 'success' if p.activo else 'danger' }}"></i><span style="display: none;">{{ 'Activo' if p.activo else 'Inactivo' }}</span></td>
+                                <td class="align-middle">
+                                    <div class="btn-group">
+                                        <a href="{{ url_for('evaluacion_bp.list_respuestas', pregunta_id=encode_id(p.id)) }}" class="btn btn-info">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

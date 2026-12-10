@@ -1,0 +1,22 @@
+--Crear un enterno virtual
+py -3 -m venv .venv
+--Activar entorno virtual
+.venv\Scripts\activate
+--Listar librerias
+pip list
+--Instalar flask
+pip install flask
+--Ejecutar servidor
+flask --app app run
+--Ejecutar servidor modo desarrollador
+flask --app app --debug run
+--Ejecutar vscode con el entorno virtual activado
+code .
+--Desactivar entorno virutal
+deactivate
+--Generar un archivo con los paquetes a instlar
+pip freeze > requirements.txt
+--Instalar los paquetes
+pip install -r requirements.txt
+--Generar una copia de la base de datos
+pg_dump -U postgres -W -h localhost --inserts bdsgd > bdsgd.sql

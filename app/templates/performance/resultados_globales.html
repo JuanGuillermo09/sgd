@@ -1,0 +1,189 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Resultados globales{% endblock %}
+
+{% block body %}
+<main>
+    <div class="cabecera">
+        <h1 class="text-truncate">RESULTADOS GLOBALES</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">Configuración</li>
+                <li class="breadcrumb-item active">Resultados</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="contenedor">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h2 class="h5 mb-0">Consultar por periodo</h2>
+            </div>
+            <div class="card-body">
+                <form method="get" action="{{ url_for('desempeno_bp.resultados_globales_configuracion') }}">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label for="periodo_id" class="form-label">Periodo</label>
+                            <select class="form-select" id="periodo_id" name="periodo_id" required>
+                                <option value="">Seleccione un periodo</option>
+                                {% for item in periodos %}
+                                <option value="{{ item.id }}" {% if periodo and periodo.id == item.id %}selected{% endif %}>
+                                    {{ item.nombre }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="unidad_codigo" class="form-label">Unidad</label>
+                            <select class="form-select" id="unidad_codigo" name="unidad_codigo">
+                                <option value="">Todas las unidades</option>
+                                {% for item in unidades %}
+                                <option value="{{ item.codigo }}" {% if filtros.unidad_codigo == item.codigo %}selected{% endif %}>
+                                    {{ item.nombre }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="tipo_id" class="form-label">Tipo de evaluación</label>
+                            <select class="form-select" id="tipo_id" name="tipo_id">
+                                <option value="">Todos los tipos</option>
+                                {% for item in tipos %}
+                                <option value="{{ item.id }}" {% if filtros.tipo_id == item.id %}selected{% endif %}>
+                                    {{ item.nombre }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="categoria_id" class="form-label">Categoría</label>
+                            <select class="form-select" id="categoria_id" name="categoria_id">
+                                <option value="">Todas las categorías</option>
+                                {% for item in categorias %}
+                                <option value="{{ item.id }}" {% if filtros.categoria_id == item.id %}selected{% endif %}>
+                                    {{ item.nombre }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="material-icons align-middle" aria-hidden="true">search</span>
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if periodo %}
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="h4 mb-1">Periodo: {{ periodo.nombre }}</h2>
+                <p class="text-muted mb-0">
+                    Consolidado de los usuarios evaluados en este periodo. No se muestran resultados individuales.
+                </p>
+            </div>
+            {% if resultados.total_respuestas %}
+            <div class=" mt-2 mt-md-0" aria-label="Descargar informe global">
+                <a class="btn btn-danger"
+                   href="{{ url_for('desempeno_bp.descargar_resultados_globales', periodo_id=periodo.id, formato='pdf', unidad_codigo=filtros.unidad_codigo, tipo_id=filtros.tipo_id, categoria_id=filtros.categoria_id) }}">
+                   <i class="fas fa-file-pdf"></i> Descargar PDF
+                </a>
+                <a class="btn btn-success"
+                   href="{{ url_for('desempeno_bp.descargar_resultados_globales', periodo_id=periodo.id, formato='xlsx', unidad_codigo=filtros.unidad_codigo, tipo_id=filtros.tipo_id, categoria_id=filtros.categoria_id) }}">
+                    <i class="fas fa-file-excel"></i> Descargar Excel
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Usuarios evaluados</div>
+                        <div class="h3 mb-0">{{ resultados.total_usuarios }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Registros incluidos</div>
+                        <div class="h3 mb-0">{{ resultados.total_evaluaciones }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Respuestas incluidas</div>
+                        <div class="h3 mb-0">{{ resultados.total_respuestas }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if resultados.total_respuestas %}
+            {% for categoria in resultados.categorias %}
+            <section class="card mb-4">
+                <div class="card-header">
+                    <h3 class="h5 mb-0">{{ categoria.nombre }}</h3>
+                </div>
+                <div class="card-body">
+                    {% for dimension in categoria.dimensiones %}
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h4 class="h6 mb-0">{{ dimension.nombre }}</h4>
+                            <span class="badge bg-secondary">{{ dimension.total }} respuestas</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Nivel u opción</th>
+                                        <th class="text-end">Respuestas</th>
+                                        <th class="text-end">Porcentaje</th>
+                                        <th>Distribución</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for opcion in dimension.opciones %}
+                                    <tr>
+                                        <td>{{ opcion.label }}</td>
+                                        <td class="text-end">{{ opcion.cantidad }}</td>
+                                        <td class="text-end">{{ '%.1f'|format(opcion.porcentaje) }}%</td>
+                                        <td>
+                                            <div class="progress" role="img"
+                                                 aria-label="{{ opcion.label }}: {{ '%.1f'|format(opcion.porcentaje) }}%">
+                                                <div class="progress-bar bg-primary"
+                                                     style="width: {{ opcion.porcentaje }}%"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endfor %}
+            <p class="small text-muted">
+                Los porcentajes se calculan sobre las respuestas incluidas en cada dimensión. El informe está consolidado por periodo y no contiene datos personales.
+            </p>
+        {% else %}
+            <div class="alert alert-info" role="status">
+                No hay respuestas registradas para este periodo y los filtros seleccionados.
+            </div>
+        {% endif %}
+        {% else %}
+        <div class="alert alert-info" role="status">
+            Selecciona un periodo para consultar el consolidado de resultados.
+        </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

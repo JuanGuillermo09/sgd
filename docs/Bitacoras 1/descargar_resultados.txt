@@ -1,0 +1,194 @@
+DESCARGA DE RESULTADOS
+
+FECHAS DE IMPLEMENTACIÓN Y ACTUALIZACIÓN
+
+- 12 de noviembre de 2026: descarga individual de resultados en PDF y Excel
+  desde Configuración y descarga PDF desde Gestión.
+- 13 de noviembre de 2026: descarga Excel de Resultados específicos con
+  filtros de periodo, unidad, tipo y categoría; se documentó también el
+  contador de registros incluidos. Se ajustaron los encabezados azules de las
+  tarjetas ILUO para respetar el padding y no salirse del recuadro. El campo
+  Peso del Excel individual conserva el valor numérico original de la base de
+  datos.
+- 13 de noviembre de 2026: se habilitó a RRHH la consulta de resultados
+  individuales desde Usuarios y se estandarizó la página HTML 404 para rutas
+  protegidas cuando el rol no tiene permiso.
+
+ESTADO
+
+Implementado. La descarga genera los archivos en el servidor y reutiliza las
+funciones de app/utils/reportes_exportacion.py.
+
+COMPORTAMIENTO
+
+Configuración > Usuarios:
+
+1. ADMINISTRADOR o RRHH abre Usuarios, elige una persona y pulsa Resultados.
+2. Selecciona un periodo.
+3. En el detalle puede descargar PDF o Excel (.xlsx).
+
+Gestión del Desempeño:
+
+1. El evaluador o evaluado llega a Resultados desde su flujo de Gestión.
+2. Selecciona un periodo.
+3. En el detalle solo aparece Descargar PDF.
+
+Configuración > Resultados específicos:
+
+1. ADMINISTRADOR o RRHH selecciona un periodo obligatorio y, opcionalmente,
+   unidad, tipo de evaluación y categoría.
+2. La pantalla muestra el total de "Registros incluidos", correspondiente a
+   las evaluaciones coincidentes con esos filtros.
+3. Si hay registros, se puede descargar un Excel con el detalle de todas las
+   evaluaciones seleccionadas. La descarga conserva los filtros aplicados.
+4. Si no existen evaluaciones para la selección, se muestra un aviso y no se
+   genera un archivo vacío.
+
+El Excel contiene una hoja "Resultados específicos" y una fila por
+evaluación. Incluye periodo, categoría, unidad, código y datos del evaluado,
+una columna por dimensión, observaciones, evaluador y fecha. Los pesos se
+exportan como valores numéricos cuando están disponibles; las respuestas
+textuales se conservan. Las observaciones se compactan en una línea. La hoja
+incluye autofiltro y los anchos de columna se limitan para mantener el archivo
+legible.
+
+El nombre se construye con el periodo y los filtros seleccionados, omitiendo
+los filtros vacíos y saneando cada componente:
+
+    REPORTE_ESPECIFICO_2025_2_unidad_a_desempeno_competencias.xlsx
+
+Los nombres se construyen con el prefijo REPORTE, el nombre de la persona y el
+periodo, saneados para usarse como archivo:
+
+    REPORTE_jose_perez_2026_1.pdf
+    REPORTE_jose_perez_2026_1.xlsx
+
+El PDF conserva el diseño visual de la vista HTML: encabezado con persona y
+periodo, separadores por categoría, tarjetas por dimensión, gráfico ILUO con el
+nivel seleccionado resaltado y las cuatro tarjetas descriptivas. Las
+categorías que no son ILUO muestran la dimensión y la respuesta elegida. Las
+cabeceras azules de las tarjetas ILUO quedan dentro del padding del recuadro
+gris. El Excel conserva su formato tabular con Categoría, Dimensión, Pregunta,
+Respuesta seleccionada y Peso; Peso se guarda como número original, sin
+convertirlo a porcentaje. Si no hay respuestas, el PDF indica “Sin respuestas
+registradas”.
+
+PERMISOS
+
+- Las rutas de Usuarios permiten ADMINISTRADOR y RRHH. Ambos pueden consultar
+  los resultados individuales de cualquier persona desde Configuración y
+  descargar PDF o Excel.
+- Gestión permite descargar PDF a los usuarios que ya tienen permiso de
+  resultados: el evaluado, su supervisor directo, el supervisor de unidad o el
+  administrador.
+- El parámetro origen=configuracion o origen=gestion conserva el contexto de
+  navegación. `configuracion` solo se reconoce para ADMINISTRADOR y RRHH; en
+  Gestión se conserva la validación por evaluador o supervisor.
+- Los accesos de roles no autorizados a rutas protegidas muestran
+  `errors/404.html` con estado HTTP 404. Las sesiones no autenticadas siguen
+  redirigiéndose al inicio de sesión.
+
+IMPLEMENTACIÓN
+
+app/utils/reportes_exportacion.py centraliza la creación de archivos:
+
+- nombre_archivo_reporte(persona, periodo, extension): valida PDF/XLSX y limpia
+  los componentes del nombre.
+- generar_pdf_resultados(persona, periodo, categorias, niveles_ilu): reproduce
+  con ReportLab la estructura visual usada por mostrar_resultados.html,
+  incluyendo el gráfico por cuadrantes y las tarjetas de nivel ILUO.
+- generar_excel_reporte(persona, periodo, columnas, filas): genera un libro
+  Excel con hoja Resultados, encabezados, filtros y anchos de columna.
+- generar_excel_reporte_especifico(periodo, resultados): crea la hoja
+  "Resultados específicos" en formato plano, con una fila por evaluación y
+  columnas dinámicas por dimensión.
+- nombre_archivo_reporte_especifico(periodo, filtros): construye el nombre
+  seguro del Excel filtrado de resultados específicos.
+
+Las rutas de app/routes/desempeno.py consultan los resultados, validan el
+permiso y envían el archivo usando send_file. Los generadores no contienen
+reglas de autorización. generar_pdf_resultados está ajustado al diseño de esta
+vista; generar_excel_reporte es genérico y recibe las columnas y filas del
+módulo que lo utilice.
+
+Ejemplo de uso de la utilidad compartida:
+
+    archivo = generar_pdf_resultados(
+        persona.nombre,
+        periodo.nombre,
+        categorias,
+        niveles_ilu,
+    )
+    return send_file(
+        archivo,
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name=nombre_archivo_reporte(
+            persona.nombre,
+            periodo.nombre,
+            "pdf",
+        ),
+    )
+
+Para Excel se usan generar_excel_reporte y el MIME type:
+
+    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+
+Los textos del Excel se guardan como texto, no como fórmulas, incluso si una
+respuesta comienza con “=”.
+
+COMENTARIOS AGREGADOS AL CÓDIGO
+
+- En app/routes/desempeno.py se explica que ILUO_NIVELES es compartido por la
+  plantilla y el PDF, y que su orden conserva la cuadrícula de niveles. También
+  se aclara que origen solo controla los botones, mientras las rutas aplican
+  sus propios permisos.
+- En app/utils/reportes_exportacion.py se comenta el propósito del gráfico
+  ILUO, el ajuste de altura de las tarjetas y la disposición de dos tarjetas
+  por fila para imitar la vista HTML.
+- En mostrar_resultados.html se señala que las descripciones y el orden de
+  niveles provienen de los mismos datos usados para el PDF.
+
+RUTAS
+
+- Configuración, ADMINISTRADOR y RRHH:
+  /desempeno/resultados/<usuario_id>/<periodo_id>/descargar/configuracion/<formato>
+  Formatos admitidos: pdf y xlsx.
+- Configuración > Resultados específicos, ADMINISTRADOR y RRHH:
+  /desempeno/configuracion/resultados_especificos/<periodo_id>/descargar/xlsx
+  Acepta los filtros unidad_codigo, tipo_id y categoria_id.
+- Gestión, con la validación de acceso a resultados:
+  /desempeno/resultados/<usuario_id>/<periodo_id>/descargar/gestion/pdf
+
+Las rutas para consultar resultados individuales son:
+
+    /desempeno/resultados/<usuario_id>
+    /desempeno/resultado/<usuario_id>/perido/<periodo_id>
+
+La pantalla conserva el origen desde Usuarios hasta el detalle. Excel no tiene
+una ruta de descarga desde Gestión.
+
+DEPENDENCIAS Y PRUEBAS
+
+requirements.txt incluye ReportLab para PDF y openpyxl para Excel. Las pruebas
+de tests/test_reportes_exportacion.py verifican nombres seguros, generación de
+PDF/XLSX, tarjetas ILUO y de respuesta normal, metadatos, protección de fórmulas
+y permisos de las rutas. También comprueban las columnas, dimensiones,
+observaciones, filtros y nombre del archivo de resultados específicos.
+
+Para ejecutar todas las pruebas:
+
+    python -m unittest discover -s tests
+
+RUTAS ABSOLUTAS DE LOS ARCHIVOS
+
+- Generador de reportes:
+  C:\\python\\sgd\\app\\utils\\reportes_exportacion.py
+- Rutas y consultas:
+  C:\\python\\sgd\\app\\routes\\desempeno.py
+- Plantillas de resultados:
+  C:\\python\\sgd\\app\\templates\\performance\\resultados_globales.html
+  C:\\python\\sgd\\app\\templates\\performance\\resultados_especificos.html
+- Pruebas:
+  C:\\python\\sgd\\tests\\test_reportes_exportacion.py
+  C:\\python\\sgd\\tests\\test_reportes_globales.py

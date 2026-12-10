@@ -1,0 +1,59 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Equipo{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">MI EQUPO</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active"></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            <div class="card">
+                <div class="card-header">
+                    Listado de Usuarios
+                </div>
+                <div class="card-body">
+                    <table id="dataTable" class="table table-hover table-sm">
+                        <thead>
+                            <tr class="text-center">
+                                <th width="1px">#</th>
+                                <th width="1px">Imagen</th>
+                                <th width="1px">Documento</th>
+                                <th>Nombre</th>
+                                <th>Unidad</th>
+                                <th>Cargo</th>
+                                <th>Nivel Contribución</th>
+                                <th width="">Evaluador</th>
+                                <th width="1px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for usuario in usuarios %}
+                            <tr>
+                                <td class="align-middle">{{ loop.index }}</td>
+                                <td class="align-middle"><img src="{{ url_for('static', filename='uploads/' + usuario.imagen) }}" class="profile-photo" title="Imagen" style="width: 45px; height: 45px;" /></td>
+                                <td class="align-middle">{{ usuario.documento }}</td>
+                                <td class="align-middle">{{ usuario.nombre }}</td>
+                                <td class="align-middle">{{ usuario.unidad.nombre if usuario.unidad else 'Sin unidad' }}</td>
+                                <td class="align-middle">{{ usuario.cargo.nombre if usuario.cargo else 'Sin cargo' }}</td>
+                                <td class="align-middle">{{ usuario.nivel_contribucion.nombre if usuario.nivel_contribucion_id else 'Sin nivel de contribucion' }}</td>
+                                <td class="align-middle">{{ usuario.nombre_evaluador }}</td>
+                                <td class="align-middle"><a href="{{ url_for('equipo_bp.editar_equipo', usuario_id=encode_id(usuario.id)) }}" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i>
+                                </a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

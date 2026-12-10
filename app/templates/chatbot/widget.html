@@ -1,0 +1,89 @@
+{# Se incluye únicamente mientras se responde una pregunta de evaluación de equipo. #}
+<div
+    id="chatbot-widget"
+    class="chatbot-widget"
+    data-endpoint="{{ url_for('chatbot_bp.mensaje') }}"
+    data-user-id="{{ session['user_id'] }}"
+    {# El ID y texto dan contexto a la respuesta rápida y al campo libre. #}
+    data-question-id="{{ pregunta.id }}"
+    data-question-text="{{ pregunta.texto }}"
+    {# Mantener una conversación separada por evaluado, categoría y tipo. #}
+    data-evaluation-context="{{ usuario.id }}-{{ categoria.id }}-{{ session.get('tipo_id') }}"
+>
+    {# El botón permanece visible y abre/cierra la ventana de ayuda. #}
+    <button
+        id="chatbot-toggle"
+        class="chatbot-toggle"
+        type="button"
+        aria-label="Abrir asistente de ayuda"
+        aria-controls="chatbot-panel"
+        aria-expanded="false"
+    >
+        <span class="material-icons" aria-hidden="true">support_agent</span>
+        <span>Ayuda</span>
+    </button>
+
+    {# Mensaje inicial flotante junto al botón; se puede cerrar sin abrir el chat. #}
+    <div id="chatbot-greeting" class="chatbot-greeting" role="status" aria-live="polite">
+        <span>Hola, soy tu <strong>Asistente SGD</strong>. Puedo orientarte sobre las preguntas de esta evaluación.</span>
+        <button id="chatbot-greeting-close" class="chatbot-greeting-close" type="button"
+            aria-label="Cerrar mensaje de bienvenida">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    {# El panel empieza oculto y JavaScript lo abre al pulsar el botón. #}
+    <section
+        id="chatbot-panel"
+        class="chatbot-panel"
+        aria-label="Asistente de ayuda"
+        aria-hidden="true"
+        hidden
+    >
+        {# Encabezado y botón para cerrar el panel. #}
+        <header class="chatbot-header">
+            <div>
+                <strong>Asistente SGD</strong>
+                <span>Orientación sobre esta pregunta</span>
+            </div>
+            <button
+                id="chatbot-close"
+                class="chatbot-close"
+                type="button"
+                aria-label="Cerrar asistente"
+            >
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </header>
+
+        {# El área de mensajes anuncia cambios a lectores de pantalla. #}
+        <div
+            id="chatbot-messages"
+            class="chatbot-messages"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
+        ></div>
+
+        {# El formulario incluye CSRF porque la app protege las peticiones POST. #}
+        <form id="chatbot-form" class="chatbot-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="visually-hidden" for="chatbot-input">Escribe tu pregunta</label>
+            <input
+                id="chatbot-input"
+                name="mensaje"
+                type="text"
+                maxlength="500"
+                autocomplete="off"
+                placeholder="Pregunta sobre este criterio..."
+                required
+            >
+            <button id="chatbot-send" type="submit" aria-label="Enviar pregunta">
+                <span class="material-icons" aria-hidden="true">send</span>
+            </button>
+        </form>
+    </section>
+</div>
+
+{# defer ejecuta el JavaScript después de que el HTML del widget esté disponible. #}
+<script src="{{ url_for('static', filename='chatbot/chatbot.js') }}" defer></script>

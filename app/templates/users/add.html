@@ -1,0 +1,128 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Usuarios{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">CREAR USUARIO</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active"></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            <div class="card mx-auto shadow" style="max-width: 50rem;">
+                <div class="card-header text-center">
+                    <img src="{{ url_for('static', filename='uploads/avatar/avatar.png') }}" class="profile-photo" style="width: 150px; height: 150px;" />
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+
+                        <!-- CAMPOS FORMULARIO -->
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group mb-3">
+                                    {{ form.codigo.label }}
+                                    {{ form.codigo(class="form-control", placeholder="Código de empleado") }}
+                                    {% for error in form.codigo.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group mb-3">
+                                    {{ form.documento.label }}
+                                    {{ form.documento(class="form-control", placeholder="Número de documento") }}
+                                    {% for error in form.documento.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group mb-3">
+                                    {{ form.nombre.label }}
+                                    {{ form.nombre(class="form-control", placeholder="Nombre completo") }}
+                                    {% for error in form.nombre.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group mb-3">
+                                    {{ form.correo.label }}
+                                    {{ form.correo(class="form-control") }}
+                                    {% for error in form.correo.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group mb-3">
+                                    <label for="unidad_id">{{ form.unidad_id.label.text }}</label>
+                                    <select name="{{ form.unidad_id.name }}" id="unidad_id" class="form-select selectsearch">
+                                        <option value="">Seleccione la unidad</option>
+                                        {% for value, label in form.unidad_id.choices %}
+                                            <option value="{{ value }}" {% if form.unidad_id.data == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% for error in form.unidad_id.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group mb-3">
+                                    <label for="cargo_id">{{ form.cargo_id.label.text }}</label>
+                                    <select name="{{ form.cargo_id.name }}" id="cargo_id" class="form-select selectsearch">
+                                        <option value="">Seleccione el cargo</option>
+                                        {% for value, label in form.cargo_id.choices %}
+                                            <option value="{{ value }}" {% if form.cargo_id.data == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% for error in form.cargo_id.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group mb-3">
+                                    <label for="nivel_contribucion_id">{{ form.nivel_contribucion_id.label.text }}</label>
+                                    <select name="{{ form.nivel_contribucion_id.name }}" id="nivel_contribucion_id" class="form-select">
+                                        <option value="">Seleccione la unidad</option>
+                                        {% for value, label in form.nivel_contribucion_id.choices %}
+                                            <option value="{{ value }}" {% if form.nivel_contribucion_id.data == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% for error in form.nivel_contribucion_id.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group mb-3">
+                                    <label for="rol_id">{{ form.rol_id.label.text }}</label>
+                                    <select name="{{ form.rol_id.name }}" id="rol_id" class="form-select selectsearch">
+                                        <option value="">Seleccione el rol</option>
+                                        {% for value, label in form.rol_id.choices %}
+                                            <option value="{{ value }}" {% if form.rol_id.data == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% for error in form.rol_id.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="mt-2 d-flex justify-content-between">
+                            <a href="{{ url_for('usuario_bp.list') }}" class="btn btn-secondary me-auto"><i class="fas fa-times"></i> Cancelar</a>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Unidades{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">UNIDADES</h1>
+            <nav aria-label="breadcrumb">
+                &nbsp;
+            </nav>
+        </div>
+        <div class="contenedor">
+            <div class="card mx-auto shadow">
+                <div class="card-header text-center">
+                    
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+
+                        <!-- CAMPOS FORMULARIO -->
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group mb-3">
+                                    {{ form.codigo.label }}
+                                    {{ form.codigo(class="form-control", placeholder="Código de empleado") }}
+                                    {% for error in form.codigo.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group mb-3">
+                                    {{ form.nombre.label }}
+                                    {{ form.nombre(class="form-control", placeholder="Nombre completo") }}
+                                    {% for error in form.nombre.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group mb-3">
+                                    <label for="supervisor_id">{{ form.supervisor_id.label.text }}</label>
+                                    <select name="{{ form.supervisor_id.name }}" id="supervisor_id" class="form-select selectsearch" required>
+                                        <option value="">Seleccione el supervisor</option>
+                                        {% for value, label in form.supervisor_id.choices %}
+                                            <option value="{{ value }}" {% if form.supervisor_id.data == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% for error in form.supervisor_id.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group mb-3">
+                                    <label for="activo">{{ form.activo.label }}</label>
+                                    <select name="{{ form.activo.name }}" id="activo" class="form-select" required>
+                                        {% for value, label in form.activo.choices %}
+                                            <option value="{{ value }}" {% if form.activo.data == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% for error in form.activo.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group mb-3">
+                                    {{ form.descripcion.label }}
+                                    {{ form.descripcion(class="form-control descripcion", rows="4", placeholder="Escribe una descripción...") }}
+                                    {% for error in form.descripcion.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="mt-4 d-flex justify-content-between">
+                            <a href="{{ url_for('unidad_bp.list') }}" class="btn btn-secondary me-auto"><i class="fas fa-times"></i> Cancelar</a>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-sync"></i> Actualizar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

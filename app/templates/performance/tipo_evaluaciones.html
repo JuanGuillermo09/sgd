@@ -1,0 +1,41 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Desempeño{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">TIPOS DE EVALUACIÓN</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active">Gestión del Desempeño</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            {% if tipo_evaluaciones %}
+                <div class="row" >
+                    {% for tipo in tipo_evaluaciones %}
+                    <div class="col p-3" style="display: flex;">
+                        <div class="border rounded w-auto m-3 text-center zoom-container bg-white shadow" style="flex: 100vh;">
+                            <a href="{{ url_for('desempeno_bp.listar_evaluados', tipo_id=tipo.id) }}" class="text-decoration-none">
+                                <div class="p-3 rounded-top" style="background-color: {{ tipo.fondo }};">
+                                    <img src="{{ url_for('static', filename='uploads/' + tipo.imagen) }}" title="Imagen" style="width: 100px; height: 100px;" />
+                                </div>
+                                <div class="p-3" style="color: black;">
+                                    <div><h3>{{ tipo.nombre }}</h3></div>
+                                    <div class="pt-1"><span class="text-muted small">{{ tipo.descripcion }}</span></div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No tienes usuarios asociados a tu equipo.</p>
+            {% endif %}
+        </div>
+    </main>
+{% endblock %}

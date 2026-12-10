@@ -1,0 +1,221 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Observación{% endblock %}
+
+{% block css %}
+<style>
+    .evaluacion-estudiantes-card {
+        border: 1px solid var(--bs-border-color);
+        border-radius: 0.45rem;
+        box-shadow: 0 0.125rem 0.5rem rgba(23, 59, 97, 0.08);
+        overflow: hidden;
+    }
+
+    .evaluacion-estudiantes-table {
+        margin-bottom: 0;
+    }
+
+    .evaluacion-estudiantes-table> :not(caption)>*>* {
+        padding: 0.75rem 1rem;
+        border-color: transparent;
+    }
+
+    .evaluacion-estudiantes-table thead th {
+        background-color: #f4f7fb;
+        color: #173b61;
+        white-space: nowrap;
+    }
+
+    .evaluacion-estudiantes-table tbody tr.docente-fila>* {
+        padding: 0.85rem 1rem;
+    }
+
+    .evaluacion-estudiantes-table tbody tr.detalle-fila>td {
+        padding: 0 !important;
+    }
+
+    .evaluacion-estudiantes-detalle-toggle[aria-expanded="true"] {
+        color: #fff;
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .evaluacion-estudiantes-detalle-panel {
+        background-color: #f8fbff;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .evaluacion-estudiantes-detalle-panel .table> :not(caption)>*>* {
+        padding: 0.75rem 1rem;
+    }
+
+    @media (max-width: 575.98px) {
+        .evaluacion-estudiantes-detalle-panel {
+            padding: 1rem 0.75rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<main>
+    <div class="cabecera">
+        <h1 class="text-truncate">OBSERVACIONES</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">Configuración</li>
+                <li class="breadcrumb-item">Evaluación de Estudiantes</li>
+                <li class="breadcrumb-item active" aria-current="page">Específicos</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="contenedor">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+            <div>
+                <h2 class="h4 mb-1">Observaciones por docente</h2>
+                <p class="text-muted mb-0">
+                    La información se relaciona mediante el código del docente.
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="get" action="{{ url_for('desempeno_bp.observacion_configuracion') }}">
+                    <div class="row g-3 align-items-start">
+                        <div class="col-md-6">
+                            <label for="facultad" class="form-label">Filtrar por Organización Académica</label>
+                            <select class="form-select" id="facultad" name="facultad" multiple size="5">
+                                <option value="">Todas las organizaciones académicas</option>
+                                {% for facultad in facultades %}
+                                <option value="{{ facultad }}" {% if facultad in facultades_seleccionadas %}selected{% endif
+                                    %}>
+                                    {{ facultad }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <small class="text-muted">Mantén presionada la tecla Ctrl para seleccionar varias organizaciones.</small>
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-primary">Filtrar</button>
+                                {% if facultades_seleccionadas %}
+                                <a class="btn btn-outline-secondary" href="{{ url_for('desempeno_bp.observacion_configuracion') }}">
+                                    Limpiar
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Registros</div>
+                        <div class="h3 mb-0">{{ total_registros }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Organización Académica</div>
+                        <div class="h3 mb-0">{{ facultades|length }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if docentes %}
+        <div class="card evaluacion-estudiantes-card">
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle evaluacion-estudiantes-table">
+                    <thead>
+                        <tr>
+                            <th>DOCENTE</th>
+                            <th>ID DOCENTE</th>
+                            <th>ORGANIZACIÓN ACADEMICA</th>
+                            <th class="text-center">OBSERVACIONES</th>
+                            <th>DETALLE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for docente in docentes %}
+                        <tr class="docente-fila">
+                            <td class="fw-semibold">{{ docente.nombre }}</td>
+                            <td>{{ docente.id_docente }}</td>
+                            <td>{{ docente.facultad }}</td>
+                            <td class="text-center">{{ docente.observaciones|length }}</td>
+                            <td>
+                                <button class="btn btn-outline-primary btn-sm evaluacion-estudiantes-detalle-toggle"
+                                    type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#detalle-observacion-{{ loop.index }}"
+                                    aria-expanded="false"
+                                    aria-controls="detalle-observacion-{{ loop.index }}">
+                                    Ver más
+                                    <span class="material-symbols-outlined align-middle" aria-hidden="true">
+                                        keyboard_arrow_down
+                                    </span>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="detalle-fila">
+                            <td colspan="5" class="p-0 border-0">
+                                <div class="collapse evaluacion-estudiantes-detalle-panel"
+                                    id="detalle-observacion-{{ loop.index }}">
+                                    <h3 class="h6 mb-3">
+                                        Observaciones de {{ docente.nombre }}
+                                    </h3>
+                                    {% if docente.observaciones %}
+                                    <div class="table-responsive">
+                                        <table class="table table-sm table-hover align-middle mb-0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Observación</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for observacion in docente.observaciones %}
+                                                <tr>
+                                                    <td>{{ loop.index }}</td>
+                                                    <td style="white-space: pre-line">{{ observacion.texto }}</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    {% else %}
+                                    <p class="text-muted mb-0">Sin observaciones registradas.</p>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info" role="status">
+            No hay observaciones para mostrar.
+        </div>
+        {% endif %}
+    </div>
+</main>
+<script>
+    document.addEventListener('show.bs.collapse', function (event) {
+        if (!event.target.classList.contains('evaluacion-estudiantes-detalle-panel')) {
+            return;
+        }
+
+        document.querySelectorAll('.evaluacion-estudiantes-detalle-panel.show').forEach(function (panel) {
+            if (panel !== event.target) {
+                bootstrap.Collapse.getOrCreateInstance(panel, { toggle: false }).hide();
+            }
+        });
+    });
+</script>
+{% endblock %}

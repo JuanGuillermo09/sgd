@@ -1,0 +1,110 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Periodos{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">PERIODOS</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active"></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            {% if form.errors %}<div class="alert alert-danger">Ocurrió un error al procesar la solicitud. Intentalo nuevamente</div>{% endif %}
+            <!-- Modal -->
+            <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="staticBackdropLabel">Agregar Periodo</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form method="POST">
+                                {{ form.hidden_tag() }}
+
+                                <!-- CAMPOS FORMULARIO -->
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group mb-3">
+                                            {{ form.nombre.label }}
+                                            {{ form.nombre(class="form-control", placeholder="Nombre del periodo") }}
+                                            {% for error in form.nombre.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group mb-3">
+                                            {{ form.fecha_inicio.label }}
+                                            {{ form.fecha_inicio(class="form-control") }}
+                                            {% for error in form.fecha_inicio.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group mb-3">
+                                            {{ form.fecha_fin.label }}
+                                            {{ form.fecha_fin(class="form-control") }}
+                                            {% for error in form.fecha_fin.errors %}<div class="text-danger small">* {{ error }}</div>{% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- BOTONES -->
+                                <div class="mt-2 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fas fa-times"></i> Cancelar</button>
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="float-end">
+                        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                            <i class="fas fa-plus"></i> Crear Periodos
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <table id="dataTable" class="table table-hover table-sm">
+                        <thead>
+                            <tr class="text-center">
+                                <th width="1px">#</th>
+                                <th>Nombre</th>
+                                <th width="100px">Fecha Inicial</th>
+                                <th width="100px">Fecha Final</th>
+                                <th width="1px">Estado</th>
+                                <th width="1px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for periodo in periodos %}
+                            <tr>
+                                <td class="align-middle">{{ loop.index }}</td>
+                                <td class="align-middle">{{ periodo.nombre }}</td>
+                                <td class="align-middle text-center">{{ periodo.fecha_inicio }}</td>
+                                <td class="align-middle text-center">{{ periodo.fecha_fin }}</td>
+                                <td class="align-middle text-center"><i class="fas fa-circle text-{{ 'success' if periodo.activo else 'danger' }}"></i><span style="display: none;">{{ 'Activo' if periodo.activo else 'Inactivo' }}</span></td>
+                                <td class="align-middle">
+                                    <a href="{{ url_for('periodo_bp.edit', periodo_id=encode_id(periodo.id)) }}" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

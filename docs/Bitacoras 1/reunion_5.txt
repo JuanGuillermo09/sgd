@@ -1,0 +1,109 @@
+
+REUNIÃ“N PLATAFORMA SISGESDE
+
+Fecha: 18 de noviembre de 2026
+Lugar: ReuniÃ³n de trabajo sobre la plataforma SISGESDE
+
+CONTEXTO DE LA REUNIÃ“N
+
+En esta reuniÃ³n se presentÃ³ el contexto general de la plataforma SISGESDE y
+se explicÃ³ que el nuevo proyecto debe desarrollarse desde cero, tomando como
+base las necesidades de la instituciÃ³n, los procesos actuales y las
+oportunidades de mejora identificadas.
+
+Se revisÃ³ hacia dÃ³nde debe orientarse el proyecto, quÃ© problema busca
+resolver, quiÃ©nes serÃ¡n sus usuarios y cÃ³mo se espera que funcionen los
+procesos principales dentro de la plataforma.
+
+OBJETIVOS IDENTIFICADOS
+
+- Construir una plataforma institucional organizada, segura y escalable.
+- Centralizar la informaciÃ³n y los procesos que actualmente se encuentran
+  dispersos en diferentes herramientas o archivos.
+- Facilitar el seguimiento de las actividades, evaluaciones, resultados y
+  reportes institucionales.
+- Permitir que cada usuario acceda a las funciones correspondientes a su rol.
+- Generar informaciÃ³n confiable para apoyar la toma de decisiones.
+- DiseÃ±ar una base tecnolÃ³gica que pueda crecer con nuevos mÃ³dulos y
+  requerimientos.
+
+ALCANCE INICIAL DEL PROYECTO
+
+El proyecto parte de una implementaciÃ³n nueva. Por esta razÃ³n, se debe
+definir progresivamente la arquitectura, los mÃ³dulos, los permisos, los
+flujos de trabajo, las entidades de base de datos y los reportes que formarÃ¡n
+parte de la plataforma.
+
+Entre los componentes iniciales se identifican:
+
+- AutenticaciÃ³n y administraciÃ³n de usuarios.
+- GestiÃ³n de roles, permisos y unidades organizacionales.
+- ConfiguraciÃ³n de periodos y procesos institucionales.
+- Registro y consulta de evaluaciones.
+- Seguimiento de resultados por persona, docente, facultad y proceso.
+- Observaciones, retroalimentaciones y evidencias.
+- Reportes descargables y visualizaciones para el anÃ¡lisis institucional.
+- Historial y trazabilidad de los cambios realizados.
+
+FUNCIONAMIENTO ESPERADO
+
+La plataforma debe funcionar mediante mÃ³dulos relacionados entre sÃ­. Los
+usuarios deben iniciar sesiÃ³n y visualizar Ãºnicamente las opciones que
+correspondan a sus permisos. Los administradores deben poder configurar los
+catÃ¡logos, periodos y parÃ¡metros del sistema, mientras que los usuarios
+operativos deben registrar o consultar la informaciÃ³n segÃºn el flujo definido.
+
+Los procesos deben conservar la trazabilidad de quiÃ©n crea, modifica o
+consulta la informaciÃ³n. Las consultas deben permitir filtros por los datos
+relevantes, y los resultados deben poder exportarse para facilitar el
+anÃ¡lisis y la elaboraciÃ³n de informes.
+
+PROPUESTAS DE NUEVAS FUNCIONALIDADES
+
+BasÃ¡ndose en lo conversado, se propusieron las siguientes funcionalidades
+para fortalecer el proyecto:
+
+- Panel principal con indicadores configurables y alertas de pendientes.
+- Flujos de aprobaciÃ³n para los procesos que requieran revisiÃ³n de un
+  responsable.
+- Notificaciones internas y avisos por correo para fechas, tareas y cambios
+  de estado.
+- Historial de auditorÃ­a para consultar los cambios realizados sobre cada
+  registro.
+- Carga masiva y descarga de informaciÃ³n mediante plantillas Excel.
+- Reportes dinÃ¡micos con filtros por periodo, unidad, facultad, usuario y
+  estado.
+- GrÃ¡ficas y tableros para apoyar el anÃ¡lisis de resultados.
+- Sistema de ayuda contextual para orientar al usuario en cada formulario o
+  pregunta.
+- DiseÃ±o responsive para permitir el uso desde computadores y dispositivos
+  mÃ³viles.
+- Validaciones para evitar registros incompletos, duplicados o inconsistentes.
+- IntegraciÃ³n futura con otros sistemas institucionales mediante servicios o
+  APIs.
+- Copias de seguridad, recuperaciÃ³n de informaciÃ³n y controles adicionales de
+  seguridad.
+
+ASPECTOS POR DEFINIR
+
+- Levantamiento detallado de requerimientos con cada Ã¡rea involucrada.
+- DefiniciÃ³n de los mÃ³dulos que formarÃ¡n parte de la primera versiÃ³n.
+- PriorizaciÃ³n de funcionalidades y construcciÃ³n del plan de trabajo.
+- IdentificaciÃ³n de los perfiles de usuario y sus permisos.
+- DefiniciÃ³n de las integraciones con otros sistemas.
+- DiseÃ±o de los flujos de aprobaciÃ³n y responsables de cada proceso.
+- DefiniciÃ³n de indicadores, reportes y necesidades de visualizaciÃ³n.
+- RevisiÃ³n de las polÃ­ticas institucionales de seguridad y protecciÃ³n de
+  datos.
+
+CONCLUSIONES
+
+La reuniÃ³n permitiÃ³ establecer que SISGESDE debe construirse como una
+plataforma institucional modular, segura y preparada para crecer. El proyecto
+no debe limitarse a replicar procesos actuales; tambiÃ©n debe identificar
+mejoras, automatizar tareas, facilitar el seguimiento y entregar informaciÃ³n
+Ãºtil para la toma de decisiones.
+
+El siguiente paso es convertir estas ideas en requerimientos funcionales y no
+funcionales, priorizar el alcance inicial y definir el plan de desarrollo de
+la nueva plataforma.

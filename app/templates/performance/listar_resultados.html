@@ -1,0 +1,53 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Desempeño{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <div class="float-end h-100 p-2 me-2 mt-2 border border-2 border-white rounded-circle" style="background-color: gray;">
+                <img src="{{ url_for('static', filename='uploads/iconos/icono_resultados.png') }}" height="70px">
+            </div>
+            <h1 class="text-truncate">{{ usuario.nombre }}</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active">Resultados</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            <div class="card">
+                <div class="card-header">
+                    <div class="float-end">
+                        <a onclick="history.back(-1)"  class="btn btn-secondary"><i class="fas fa-times"></i> Cancelar</a>
+                    </div>
+                    Resultados por periodo
+                </div>
+                <div class="card-body">
+                    <table id="dataTable" class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th width="1px">#</th>
+                                <th>Periodo</th>
+                                <th width="1px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for periodo in periodos %}
+                            <tr>
+                                <td class="align-middle">{{ loop.index }}</td>
+                                <td class="align-middle">{{ periodo.nombre }}</td>
+                                <td class="align-middle"><a href="{{ url_for('desempeno_bp.mostrar_resultados', usuario_id=encode_id(usuario.id), periodo_id=periodo.id, origen=origen) }}" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-eye"></i>
+                                </a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

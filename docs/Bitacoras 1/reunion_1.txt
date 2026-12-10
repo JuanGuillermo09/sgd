@@ -1,0 +1,134 @@
+EMPALME FUNCIONES: SISTEMA DE GESTIÓN DE DESEMPEÑO
+
+Fecha de la reunión: 12 de noviembre de 2026
+Fecha de elaboración de este resumen: 13 de noviembre de 2026
+
+NOTA
+
+Este documento organiza los temas a partir del trabajo registrado en el
+proyecto entre el 11 y el 13 de noviembre de 2026. Es un resumen de lo
+desarrollado y de los pendientes, no una transcripción literal de la reunión.
+
+PRESENTACIÓN GENERAL DEL PROYECTO
+
+Al inicio del empalme se presentó el propósito del Sistema de Gestión de
+Desempeño: una aplicación web institucional para organizar y realizar
+evaluaciones de desempeño, gestionar sus participantes y consultar resultados.
+El proyecto no se limita al chatbot o a los reportes; esas funciones forman
+parte de una plataforma que ya incluye varios flujos y módulos.
+
+El recorrido general del sistema es:
+
+1. Los perfiles autorizados preparan usuarios, unidades, equipos, periodos y
+   los instrumentos de evaluación (categorías, dimensiones, preguntas y
+   opciones de respuesta).
+2. Las personas autorizadas realizan las evaluaciones que les corresponden y
+   registran respuestas y, cuando aplica, observaciones.
+3. El sistema guarda la información y permite consultar resultados
+   individuales o consolidados, según los permisos y filtros.
+4. El chatbot sirve como ayuda contextual para entender las preguntas de una
+   evaluación; sus guías se administran por separado y las conversaciones no
+   se guardan en la base de datos.
+
+Para incorporarse al proyecto también se explicó la estructura técnica
+general: la aplicación está desarrollada con Python y Flask; usa rutas
+organizadas en blueprints, plantillas Jinja, modelos de datos con SQLAlchemy,
+una base PostgreSQL y archivos estáticos de CSS y JavaScript. Las nuevas
+funciones deben integrarse en esas capas y respetar los controles de sesión y
+permisos existentes.
+
+Como contexto de inicio se revisaron el objetivo del sistema, sus módulos, el
+flujo de evaluación, la estructura del código, las funciones ya desarrolladas
+y los siguientes pendientes. Este apartado resume esa presentación general;
+no registra nombres de asistentes ni decisiones que no consten en el historial
+del proyecto.
+
+OBJETIVO DEL EMPALME
+
+Presentar las funcionalidades desarrolladas en el Sistema de Gestión de
+Desempeño, explicar cómo se conectan con los módulos existentes e identificar
+los permisos, validaciones y ajustes que faltan antes de cerrar el trabajo.
+
+TRABAJO PRESENTADO
+
+Primer día de trabajo — 11 de noviembre
+
+- Se revisó la estructura del proyecto Flask y se documentó cómo organizar
+  nuevas funciones dentro de sus rutas, utilidades, plantillas y archivos
+  estáticos.
+- Se inició el chatbot de ayuda para preguntas de evaluación, con un widget
+  visible para usuarios autenticados y una estructura para administrar las
+  guías de respuesta.
+- Se definió que se almacenan las guías del chatbot, no las conversaciones de
+  los usuarios.
+
+Día anterior a la reunión — 12 de noviembre
+
+- Se completó la conexión contextual del chatbot con la pregunta de la
+  evaluación y se restringió su aparición al flujo de evaluación previsto.
+- Se añadieron y ajustaron las pantallas administrativas para gestionar las
+  guías del chatbot, junto con ajustes de scroll y presentación.
+- Se trabajó en la descarga individual de resultados: PDF con diseño similar
+  a la vista HTML y Excel tabular. En Gestión se conserva la descarga PDF; en
+  Configuración se habilitan PDF y Excel para los roles permitidos.
+- Se diseñó e implementó el informe global por periodo, con filtros,
+  distribución de respuestas y descargas PDF/Excel, evitando mezclar escalas
+  distintas o exponer resultados personales.
+- Se creó el botón flotante para volver arriba.
+
+Avances posteriores — 13 de noviembre
+
+- Se implementó la pantalla de Resultados específicos con selección obligatoria
+  de periodo y filtros opcionales por unidad, tipo y categoría.
+- La tabla presenta una evaluación por registro y permite desplegar sus
+  respuestas y observaciones. Se conserva un solo detalle abierto a la vez.
+- Se añadió la descarga Excel filtrada, con una fila por evaluación y columnas
+  dinámicas por dimensión, además de datos del evaluado, evaluador,
+  observaciones y fecha.
+- Se ajustaron márgenes y bordes de la tabla y el ancho de los encabezados
+  azules de las tarjetas PDF para que respeten el padding.
+- El peso se muestra y se exporta como el valor numérico original de la base
+  de datos, sin multiplicarlo por cien ni convertirlo a porcentaje.
+- Se documentó la matriz de permisos por rol; su aplicación al código y las
+  pruebas posteriores se registran en la actualización siguiente.
+
+MATRIZ DE PERMISOS APLICADA — ACTUALIZACIÓN DEL 13 DE NOVIEMBRE
+
+- ADMINISTRADOR y RRHH: acceso a todo el menú y a todas las opciones de
+  Configuración.
+- GESTION: acceso a todo el menú; en Configuración solo a Evaluaciones y
+  Chatbot.
+- LIDER y COLABORADOR: acceso a todo el menú excepto Configuración.
+- ESTUDIANTE: acceso al resto del menú, pero no a Equipo ni a Configuración.
+- DOCENTE: acceso al menú excepto Configuración.
+
+La matriz se aplicó al menú y a las rutas GET/POST de Configuración, incluidas
+las operaciones de creación, edición, eliminación y descarga. RRHH puede abrir
+los resultados individuales desde Usuarios; GESTION solo puede administrar
+Evaluaciones y Chatbot. ESTUDIANTE queda excluido de Equipo también al intentar
+acceder por URL. Los roles sin permiso reciben la página HTML 404.
+
+RRHH se agregó con ID 7 en el volcado y el usuario sincronizó la secuencia de
+PostgreSQL. Falta verificar que la cuenta o cuentas correspondientes tengan
+asignado ese rol en la base activa.
+
+PENDIENTES Y SIGUIENTES PASOS
+
+1. Verificar en la base activa las cuentas asignadas a RRHH e iniciar sesión
+   nuevamente con ellas para cargar el rol actualizado.
+2. Validar en el entorno activo la matriz de permisos y los accesos directos
+   por URL con cuentas de todos los roles.
+3. Hacer una revisión visual final del PDF y de las tablas con datos reales y
+   varios filtros.
+4. Revisar pruebas de reportes heredadas que todavía usan rutas antiguas y
+   alinear la expectativa del encabezado del Excel con el formato vigente.
+
+ESTADO AL CIERRE DE ESTE RESUMEN
+
+El chatbot, las descargas individuales y los informes globales y específicos
+están implementados en el alcance descrito en sus bitácoras. La matriz de
+permisos y la página 404 para accesos no autorizados también están aplicadas y
+cuentan con pruebas enfocadas. Queda validar los roles con cuentas del entorno
+activo y atender las pruebas heredadas de reportes. Este archivo resume el
+empalme; las especificaciones detalladas permanecen en `chatbot.txt`,
+`descargar_resultados.txt`, `reportes.txt`, `scroll_top.txt` y `roles.txt`.

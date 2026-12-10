@@ -1,0 +1,115 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Evaluaciones{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">EDITAR EVALUACIÓN</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active"></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            <div class="card mx-auto">
+                <div class="card-header">
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group mb-3">
+                                    {{ form.nombre.label }}
+                                    {{ form.nombre(class="form-control", placeholder="Nombre") }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-auto p-1 mb-3" style="display: flex; justify-content: center; align-items: center;">
+                                <img src="{{ url_for('static', filename='uploads/' +  evaluacion.imagen) }}" class="" style="width: 150px; height: 150px;" />
+                            </div>
+                            <div class="col-lg">
+                                <div class="row">
+                                    <div class="col-sm-10">
+                                        <div class="form-group mb-3">
+                                            {{ form.imagen.label }}
+                                            {{ form.imagen(class="form-control") }}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div class="form-group mb-3">
+                                            {{ form.fondo.label }}
+                                            {{ form.fondo(class="form-control form-control-color") }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-5">
+                                        <div class="form-group mb-3">
+                                            <label for="tipo_evaluacion_id">{{ form.tipo_evaluacion_id.label.text }}</label>
+                                            <select name="{{ form.tipo_evaluacion_id.name }}" id="tipo_evaluacion_id" class="form-select" required>
+                                                <option value="">Seleccionar</option>
+                                                {% for value, label in form.tipo_evaluacion_id.choices %}
+                                                    <option value="{{ value }}" {% if form.tipo_evaluacion_id.data == value %}selected{% endif %}>{{ label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            {% for error in form.tipo_evaluacion_id.errors %}
+                                                <div class="text-danger">{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="form-group mb-3">
+                                            <label for="tipo_informe">{{ form.tipo_informe.label.text }}</label>
+                                            <select name="{{ form.tipo_informe.name }}" id="tipo_informe" class="form-select" required>
+                                                <option value="">Seleccionar</option>
+                                                {% for value, label in form.tipo_informe.choices %}
+                                                    <option value="{{ value }}" {% if form.tipo_informe.data == value %}selected{% endif %}>{{ label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            {% for error in form.tipo_informe.errors %}
+                                                <div class="text-danger">{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2">
+                                        <div class="form-group mb-3">
+                                            <label for="activo">{{ form.activo.label }}</label>
+                                            <select name="{{ form.activo.name }}" id="activo" class="form-select">
+                                                {% for value, label in form.activo.choices %}
+                                                    <option value="{{ value }}" {% if form.activo.data == value %}selected{% endif %}>{{ label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            {% for error in form.activo.errors %}
+                                                <div class="text-danger">{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group mb-3">
+                                    {{ form.descripcion.label }}
+                                    {{ form.descripcion(class="form-control descripcion", rows="2", placeholder="Escribe una descripción...") }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('evaluacion_bp.list_dimensiones', evaluacion_id=encode_id(evaluacion.id)) }}" class="btn btn-secondary"><i class="fas fa-times"></i> Cancelar</a>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-sync"></i> Actualizar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

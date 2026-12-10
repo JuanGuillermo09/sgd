@@ -1,0 +1,342 @@
+CHATBOT DE AYUDA DEL SISTEMA SGD
+
+FECHAS DE IMPLEMENTACIÓN
+
+- 11 de noviembre de 2026: creación de la estructura inicial del chatbot,
+  widget de ayuda y administración de guías de preguntas.
+- 12 de noviembre de 2026: ajustes del chatbot para mostrarlo durante la
+  evaluación, mejoras del formulario y su scroll, estilos del chat y mensaje
+  de bienvenida del Asistente SGD.
+
+Este archivo documenta el chatbot del proyecto, cómo funciona y cómo se administran las guías que explican las preguntas de evaluación.
+
+IMPORTANTE: el chatbot se muestra solo en las preguntas de una evaluación de equipo. Usa automáticamente la pregunta visible para consultar su guía activa y conserva el historial en el navegador mientras dura la evaluación; al salir, lo limpia. Las guías se administran desde la opción Chatbot del menú de Configuración. Las conversaciones no se guardan en PostgreSQL.
+
+1. Estructura usada
+
+El proyecto usa Flask, blueprints, Jinja, SQLAlchemy y archivos estáticos. No se creó una carpeta services/; la lógica de respuestas se colocó en app/utils/, que ya existía.
+
+Archivos nuevos:
+
+- C:\\python\\sgd\\app\\routes\\chatbot.py
+  Define el endpoint que recibe preguntas y las rutas administrativas para listar, crear, editar y eliminar guías.
+
+- C:\\python\\sgd\\app\\forms\\chatbot_form.py
+  Define los formularios para crear y editar guías, además del formulario CSRF de eliminación.
+
+- app/templates/chatbot/listar_ayudas.html y editar_ayuda.html
+  Presentan el listado administrativo y el formulario de edición. El listado muestra siete filas por página, y la edición mantiene su scroll dentro del formulario.
+
+- sql/crear_tabla_ayuda_pregunta_evaluaciones.sql
+  Crea la tabla en una base PostgreSQL existente y renombra la columna de relación si la base aún tiene el nombre anterior.
+
+- docs/preguntas_y_respuestas_evaluacion.txt
+  Catálogo generado con las preguntas de evaluación y sus opciones de respuesta.
+
+- docs/ayudas_preguntas_evaluacion.txt
+  Guías editoriales de las preguntas usadas para cargar la tabla de ayudas.
+
+- C:\\python\\sgd\\app\\utils\\chatbot_utils.py
+  Busca guías activas por número, enunciado o palabras clave y conserva las respuestas generales para otros temas.
+
+- C:\\python\\sgd\\tests\\test_chatbot_utils.py
+  Verifica la búsqueda, los endpoints, la edición de auditoría y la eliminación de ayudas.
+
+- app/templates/chatbot/widget.html
+  Contiene el botón flotante y el panel del chat.
+
+- app/static/chatbot/chatbot.css
+  Define la apariencia y adaptación a pantallas pequeñas.
+
+- app/static/chatbot/chatbot.js
+  Abre y cierra el panel, envía preguntas, presenta respuestas y conserva el estado.
+
+Archivos existentes modificados:
+
+- app/__init__.py
+  Importa y registra chatbot_bp en create_app().
+
+- app/routes/login.py
+  Limpia la sesión al salir y envía al navegador a la página que borra el estado local del chat.
+
+- app/templates/layout_base.html
+  Incluye el widget en páginas internas con sesión autenticada y carga su CSS.
+
+- app/templates/inicio.html
+  Al recibir la instrucción del logout, borra del navegador el estado del chatbot y vuelve a mostrar la página de inicio.
+
+- app/static/layouts/kmos/js/script.js
+  Comprueba que exista el elemento de notificación antes de inicializar Bootstrap Toast.
+
+2. Cómo aparece el chatbot
+
+Las páginas internas extienden app/templates/layout_base.html. Esa plantilla comprueba si hay un user_id en la sesión:
+
+{% if session.get('user_id') %}
+    {% include 'chatbot/widget.html' %}
+{% endif %}
+
+Por eso el widget se muestra en páginas internas con sesión iniciada, pero no en la página pública ni en las vistas de login que usan layout_auth.html.
+
+El endpoint también requiere autenticación. Ocultar el widget no basta por sí solo para proteger una ruta.
+
+3. Flujo de una pregunta
+
+1. El usuario escribe una duda y pulsa enviar.
+2. chatbot.js manda una petición POST con JSON y el token CSRF.
+3. app/routes/chatbot.py comprueba que la persona inició sesión y valida el contenido.
+4. La ruta limita la pregunta a 500 caracteres y llama a responder_pregunta().
+5. app/utils/chatbot_utils.py normaliza el texto y busca un tema frecuente.
+6. La ruta devuelve la respuesta como JSON.
+7. JavaScript agrega la respuesta al panel como texto, sin interpretarla como HTML.
+
+El flujo no consulta SQLAlchemy ni PostgreSQL.
+
+4. Rutas del chatbot
+
+El blueprint usa el prefijo /chatbot y expone POST /chatbot/mensaje. La ruta reutiliza @login_required y rechaza solicitudes que no sean JSON, mensajes vacíos o textos mayores de 500 caracteres.
+
+La administración de guías está disponible en GET/POST /chatbot/ayudas y GET/POST /chatbot/ayudas/editar/<id>. Ambas rutas requieren inicio de sesión y rol ADMINISTRADOR.
+
+El patrón principal en app/routes/chatbot.py es:
+
+@chatbot_bp.route("/mensaje", methods=["POST"])
+@login_required
+def mensaje():
+    datos = request.get_json(silent=True)
+    if not isinstance(datos, dict):
+        return jsonify({"error": "La solicitud debe contener un objeto JSON."}), 400
+
+    texto = datos.get("mensaje")
+    if not isinstance(texto, str):
+        return jsonify({"error": "Escribe una pregunta para el asistente."}), 400
+
+    texto = texto.strip()
+    if not texto:
+        return jsonify({"error": "Escribe una pregunta para el asistente."}), 400
+    if len(texto) > 500:
+        return jsonify({"error": "La pregunta no puede superar los 500 caracteres."}), 400
+
+    respuesta = responder_pregunta(texto)
+    return jsonify({"respuesta": respuesta}), 200
+
+En el archivo real hay comentarios que explican cada paso. Flask-WTF conserva su protección CSRF: el widget incluye csrf_token() y JavaScript lo envía en el encabezado X-CSRFToken.
+
+5. Propósito corregido del chatbot
+
+El objetivo final no es contestar dudas generales sobre menús o configuración. El chatbot debe ayudar a quien está realizando una evaluación a entender una pregunta de evaluación.
+
+Ejemplo de uso:
+
+- La pregunta del formulario dice: “¿Demuestra iniciativa para resolver problemas?”
+- La persona pregunta en el chat: “¿Qué quiere decir esta pregunta?”
+- El chatbot busca la pregunta correspondiente y devuelve su explicación y una guía sobre qué conductas observables considerar al evaluar.
+
+El chat consulta las ayudas guardadas en app/utils/chatbot_utils.py. Si la persona incluye el número o el enunciado de una pregunta, esa coincidencia tiene prioridad sobre las palabras clave.
+
+6. Interfaz y envío
+
+app/templates/chatbot/widget.html define el botón Ayuda, el panel, el área de mensajes y el formulario. La plantilla incluye:
+
+- la URL de /chatbot/mensaje generada por Flask
+- el identificador de la cuenta actual para separar el estado de cada usuario
+- un campo oculto con el token CSRF
+- botones con etiquetas accesibles
+
+app/static/chatbot/chatbot.css coloca el botón y el panel en la esquina inferior izquierda y aplica estilos a los mensajes.
+
+app/static/chatbot/chatbot.js envía la pregunta usando fetch(). El contenido se agrega con textContent para evitar interpretarlo como HTML. También muestra errores de conexión o validación en el panel.
+
+7. Mantener el chat al cambiar de módulo
+
+Cada cambio de módulo puede cargar una página nueva, por lo que las variables JavaScript y el HTML anterior desaparecen. Para restaurar el chat, chatbot.js guarda en localStorage:
+
+- si el panel estaba abierto o cerrado
+- la lista de mensajes y respuestas
+
+La clave de almacenamiento incluye el user_id, de modo que cada cuenta usa su propio estado. Al cargar otra pregunta de la misma evaluación, se recupera el historial y se restaura el estado abierto/cerrado. Cuando la persona abre el panel, la conversación se desplaza al mensaje más reciente.
+
+Cerrar el panel con la X solo lo oculta; no borra los mensajes. La ruta de logout limpia la sesión y renderiza la página de salida con una instrucción para borrar las claves del chatbot del navegador. La página luego vuelve al inicio. Al iniciar sesión de nuevo, aparece una conversación nueva.
+
+8. Registro del blueprint
+
+En app/__init__.py, chatbot_bp se importa y se registra dentro de create_app(), junto con los demás blueprints. Esto hace que Flask encuentre las rutas POST /chatbot/mensaje, GET/POST /chatbot/ayudas y GET/POST /chatbot/ayudas/editar/<id>.
+
+9. Error de Bootstrap Toast corregido
+
+layout_base.html solo crea el elemento #liveToast cuando hay notificaciones flash. En cambio, app/static/layouts/kmos/js/script.js se ejecutaba siempre e intentaba inicializar Bootstrap Toast incluso cuando el elemento no existía. Eso causaba:
+
+Uncaught TypeError: Cannot read properties of null (reading 'defaultPrevented')
+
+La inicialización ahora está dentro de una condición:
+
+var toastEl = document.getElementById('liveToast');
+if (toastEl) {
+    var toast = new bootstrap.Toast(toastEl);
+    toast.show();
+}
+
+Así Bootstrap solo intenta mostrar la notificación si la plantilla realmente la generó.
+
+10. Tabla para explicar preguntas de evaluación
+
+La tabla ayuda_pregunta_evaluaciones relaciona cada explicación con la pregunta existente en pregunta_evaluaciones. El modelo PreguntaEvaluacion ya tiene texto y descripcion, así que no es necesario copiar el enunciado a otra tabla. Cada fila tiene su propio id y una relación única por pregunta.
+
+Cada fila de ayuda corresponde a una pregunta:
+
+- id: clave primaria propia del registro de ayuda;
+- pregunta_evaluaciones_id: referencia exacta a pregunta_evaluaciones.id;
+- palabras_clave: expresiones alternativas que una persona podría escribir en el chat;
+- explicacion: qué significa el enunciado;
+- orientacion: qué conductas o aspectos observables debe considerar el evaluador;
+- activo y campos de auditoría: para activar la ayuda y registrar quién la creó o modificó.
+
+No se guarda en PostgreSQL el texto que escribe la persona en el chat ni la respuesta servida durante la conversación. Solo se guarda contenido editorial de ayuda asociado a preguntas.
+
+11. Modelo SQLAlchemy implementado
+
+El modelo AyudaPreguntaEvaluacion ya está implementado en app/models/model.py y sigue el estilo de RespuestaEvaluacion, incluidos los campos de auditoría. La estructura es:
+
+# -------------------------------
+# Modelo: Ayuda para Pregunta de Evaluación
+# -------------------------------
+class AyudaPreguntaEvaluacion(db.Model):
+    __tablename__ = 'ayuda_pregunta_evaluaciones'
+
+    id = db.Column(db.Integer, primary_key=True)
+    pregunta_evaluaciones_id = db.Column(db.Integer, db.ForeignKey('pregunta_evaluaciones.id'), unique=True, nullable=False)
+    palabras_clave = db.Column(db.Text, nullable=True)
+    explicacion = db.Column(db.Text, nullable=False)
+    orientacion = db.Column(db.Text, nullable=False)
+    activo = db.Column(db.Boolean, default=True, nullable=False)
+    created_user = db.Column(db.BigInteger, nullable=False)
+    created_date = db.Column(db.DateTime, nullable=False, default=datetime.now(timezone.utc))
+    updated_user = db.Column(db.BigInteger, nullable=False)
+    updated_date = db.Column(db.DateTime, nullable=False, default=datetime.now(timezone.utc))
+
+    pregunta_evaluacion = db.relationship(
+        'PreguntaEvaluacion',
+        backref=db.backref('ayuda_chatbot', uselist=False),
+        lazy=True
+    )
+
+    def __repr__(self):
+        return f"<AyudaPreguntaEvaluacion pregunta:{self.pregunta_evaluaciones_id}>"
+
+La estructura también se agregó a bdsgd.sql para que esté incluida al restaurar ese volcado. En una base PostgreSQL existente, ejecutar una vez sql/crear_tabla_ayuda_pregunta_evaluaciones.sql antes de entrar al listado; agregar el modelo Python no modifica automáticamente una base existente.
+
+id es la clave primaria propia del registro de ayuda. pregunta_evaluaciones_id apunta a PreguntaEvaluacion.id. unique=True indica que cada pregunta tendrá como máximo un registro de ayuda. Si se quisiera permitir varias guías por pregunta, se quitaría unique=True.
+
+created_user y updated_user guardan el Usuarios.id de la persona que crea o modifica la guía. Al crear desde una ruta autenticada, se asigna session['user_id'] a ambos campos. Al editar, se conserva created_user y solo se actualizan updated_user y updated_date.
+
+12. Ejemplo de contenido
+
+Si la tabla pregunta_evaluaciones tiene una pregunta con id=17 y texto “¿Demuestra iniciativa para resolver problemas?”, se podría guardar:
+
+- pregunta_evaluaciones_id: 17
+- palabras_clave: iniciativa;proactividad;resolver problemas
+- explicacion: Evalúa si la persona identifica problemas y propone acciones sin esperar siempre instrucciones.
+- orientacion: Considera ejemplos observables del periodo evaluado, como proponer mejoras, anticiparse a dificultades o dar seguimiento a soluciones.
+
+La tabla contiene la guía redactada por quienes administran las evaluaciones. El chatbot no debe decidir ni inventar la calificación del colaborador; explica el criterio para que el evaluador use su propio juicio y evidencia.
+
+13. Cómo localizar la ayuda
+
+El endpoint POST /chatbot/mensaje consulta AyudaPreguntaEvaluacion sin guardar la pregunta de la persona en la base. El flujo es:
+
+1. en la pantalla de evaluación, recibir el ID de la pregunta visible junto con el mensaje;
+2. buscar primero la ayuda activa asociada a ese ID;
+3. si no se envía un ID contextual, normalizar el texto (minúsculas, sin tildes ni signos) y buscar por número, enunciado o palabras clave;
+4. considerar únicamente ayudas y preguntas activas;
+5. responder con el enunciado, explicacion y orientacion de la ayuda encontrada;
+6. si falta una ayuda para el ID contextual, informarlo y no sustituirla por la guía de otra pregunta;
+7. cuando se busca solo por texto, pedir precisión si varias guías coinciden con la misma puntuación.
+
+Si una consulta a la base falla, el endpoint registra el error y responde HTTP 500 con un mensaje explícito; no presenta una respuesta genérica como si hubiera encontrado la guía.
+
+La pregunta enviada por la persona se usa solo durante esa petición; no se inserta en una tabla de conversaciones.
+
+14. Pruebas de las ayudas
+
+Las pruebas unitarias de tests/test_chatbot_utils.py cubren la búsqueda contextual, por número, por enunciado y por palabras clave; la exclusión de ayudas y preguntas inactivas; los empates; el endpoint JSON; la edición y conservación de los datos de auditoría; y la eliminación de una ayuda sin borrar su pregunta.
+
+15. Resumen
+
+Actualmente el chatbot:
+
+- solo se muestra en la pantalla de preguntas de una evaluación de equipo, no en autoevaluación ni en otras páginas;
+- consulta las guías activas para responder preguntas de evaluación, sin IA;
+- usa el ID de la pregunta visible como contexto, por lo que responde sobre esa pregunta durante la evaluación;
+- valida login, entrada y CSRF en la ruta;
+- conserva estado abierto/cerrado y los mensajes en el navegador al avanzar entre preguntas de la evaluación;
+- elimina el historial local del usuario al salir del flujo de preguntas.
+
+La tabla de ayudas está implementada y los administradores pueden crear, listar, editar y eliminar registros. La conversación no se guarda en PostgreSQL.
+
+16. Administración de ayudas
+
+Modelo y base de datos:
+
+- Se creó AyudaPreguntaEvaluacion en app/models/model.py.
+- ayuda_pregunta_evaluaciones tiene un id propio como clave primaria.
+- pregunta_evaluaciones_id es la clave foránea única hacia pregunta_evaluaciones.id; por eso hay como máximo una ayuda por pregunta.
+- La tabla se creó en la base PostgreSQL de desarrollo. También se agregó a bdsgd.sql y al script sql/crear_tabla_ayuda_pregunta_evaluaciones.sql para restaurar o actualizar otras bases.
+- El nombre inicial de la clave foránea se cambió a pregunta_evaluaciones_id, conservando el id propio y los datos.
+
+Administración:
+
+- La opción Chatbot del menú Configuración abre /chatbot/ayudas.
+- La página permite crear y listar guías; cada registro se puede editar, activar, desactivar o eliminar.
+- La eliminación requiere confirmación, rol de administrador y una solicitud POST protegida por CSRF; elimina solo la guía, no la pregunta de evaluación.
+- Los botones Editar y Eliminar de cada fila están agrupados con `btn-group` y `role="group"`.
+- La columna “#” muestra el ID propio ayuda.id, generado por la base de datos. No se renumera al borrar registros; pregunta_evaluaciones_id identifica la pregunta vinculada.
+- La acción de eliminar envía el ID de la ayuda codificado para la URL; la ruta lo decodifica, busca el registro y elimina únicamente esa ayuda.
+- El listado muestra siete registros por página. DataTables toma ese valor de data-page-length en la tabla.
+- dataTables.bootstrap4.min.css aporta estilos a la integración DataTables/Bootstrap que comparten las tablas del sistema; no es un archivo exclusivo del chatbot.
+- El selector usa Select2, muestra “Pregunta <id>: <enunciado>”, ajusta el texto largo y aplica al scroll de la lista los colores azul y gris usados en el scroll del chat.
+- La columna “Pregunta” muestra “Pregunta <id>: <enunciado>”; la pregunta también se muestra en la pantalla de edición.
+- En la edición, la página respeta el alto de la ventana y el desplazamiento queda dentro de los campos del formulario. El scroll usa los mismos colores azul y gris del chatbot, y los botones de acción permanecen visibles.
+- La pantalla de edición muestra bloqueados los nombres y fechas de creación y actualización. Al guardar, la base conserva created_user y created_date; solo se actualizan updated_user y updated_date.
+- Al crear, created_user y updated_user se inicializan con el usuario autenticado.
+
+Contenido cargado:
+
+- docs/preguntas_y_respuestas_evaluacion.txt contiene 76 preguntas y 324 opciones de respuesta de las tablas pregunta_evaluaciones y opcion_respuestas.
+- docs/ayudas_preguntas_evaluacion.txt contiene las explicaciones, orientaciones y palabras clave propuestas para 76 preguntas.
+- Se insertaron desde ese archivo las ayudas de las preguntas 2 a 76. La pregunta 1 se excluyó de esa carga y luego la insertó el usuario.
+- Estado verificado de la base al 11 de noviembre de 2026: 76 ayudas en total; la pregunta 1 ya tiene su ayuda. Las 75 cargadas desde el archivo tienen created_user=170 y updated_user=450; la pregunta 1 tiene created_user=450 y updated_user=450.
+
+Validación:
+
+- Se probó el flujo de creación, listado y edición en una base SQLite temporal.
+- Se verificó que el listado y la pantalla de edición muestren el número de la pregunta.
+- Se confirmó que GET /chatbot/ayudas responde HTTP 200, que la tabla declara siete filas por página y que la eliminación conserva la pregunta asociada.
+- Las 15 pruebas de tests/test_chatbot_utils.py pasan.
+
+17. Conexión del chat con las ayudas - 12 de noviembre de 2026
+
+- POST /chatbot/mensaje ya busca en la tabla de ayudas activas relacionadas con preguntas activas.
+- La búsqueda prioriza el número de pregunta, luego el enunciado completo y después palabras clave; ignora mayúsculas, tildes y signos de puntuación.
+- La respuesta incluye el enunciado, la explicación y la orientación para el evaluador. Sin un ID contextual, se mantienen la búsqueda textual y las respuestas generales existentes.
+- Si las palabras clave llevan a más de una guía igualmente probable, el chatbot pide el número o el enunciado completo. Si se pregunta por un número sin ayuda activa, lo informa y pide verificar la pregunta.
+- Los errores de base de datos se registran y devuelven un error HTTP 500 explícito. No se guardan los mensajes del chat en PostgreSQL.
+- Se añadieron pruebas unitarias para el contexto, búsqueda por número, enunciado y palabras clave, contenido inactivo, empates y el endpoint.
+
+18. Visibilidad contextual durante la evaluación - 12 de noviembre de 2026
+
+- layout_base.html solo incluye el widget cuando la página actual es desempeno_bp.evaluacion y el tipo de evaluación no es el tipo 1 de autoevaluación.
+- El widget recibe el ID de la pregunta que se está mostrando y lo envía junto con el mensaje. La guía vinculada a ese ID tiene prioridad para que expresiones como “¿Qué significa esta pregunta?” se resuelvan sin que la persona copie el enunciado.
+- Al avanzar entre preguntas de la misma categoría y colaborador, se conserva una sola conversación en localStorage. El contexto local identifica esa evaluación y limpia restos de una evaluación anterior.
+- Cuando se carga una página fuera de la evaluación de equipo, script.js borra el historial y el contexto local del usuario actual; no se borran los estados de otros usuarios del navegador.
+- La respuesta contextual contiene la explicación y orientación de esa pregunta activa. Si no existe una guía activa para la pregunta actual, se informa en vez de mostrar la guía de otra pregunta.
+
+19. Preguntas contextuales y respuestas rápidas - 12 de noviembre de 2026
+
+- Al entrar a la evaluación, aparece junto al botón un mensaje flotante: “Hola, soy tu Asistente SGD. Puedo orientarte sobre las preguntas de esta evaluación.” Se puede cerrar sin abrir el chat; al abrir la conversación, el saludo también se oculta. La elección se conserva al avanzar entre preguntas.
+- Al abrir el chat, se muestra en la conversación el enunciado completo de la pregunta actual junto con la invitación “¿Quieres ayuda para entenderla?”.
+- Cada pregunta se agrega una sola vez al historial local, incluso si se recarga su página. Al avanzar, se agrega la pregunta nueva sin borrar las anteriores; el chat no se abre automáticamente y, cuando se abre, desplaza la conversación hasta el mensaje más reciente.
+- “Sí, explícame” solicita la guía activa de la pregunta asociada al mensaje seleccionado y agrega la explicación al historial. Después de la primera respuesta de cada pregunta, se agrega un separador horizontal.
+- El único botón de respuesta rápida es “Sí, explícame”. El campo de texto sigue disponible para otras consultas relacionadas con la evaluación.
+- Si el mensaje escrito no parece relacionado con explicar, interpretar o evaluar la pregunta actual, el chatbot responde: “Lo siento, solo estoy diseñado y autorizado para ayudarte con la evaluación de esta pregunta.”
+- El historial conserva los mensajes de preguntas anteriores durante la evaluación. Se borra al salir del flujo, como se describe en la sección anterior.
+- Las preguntas, elecciones y respuestas se guardan solo en localStorage; no se registra la conversación en PostgreSQL.

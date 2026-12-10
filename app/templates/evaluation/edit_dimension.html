@@ -1,0 +1,78 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Evaluaciones{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">EDITAR DIMENSIÓN</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active"></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            <div class="card mx-auto">
+                <div class="card-header">
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group mb-3">
+                                    {{ form.nombre.label }}
+                                    {{ form.nombre(class="form-control", placeholder="Nombre") }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-8">
+                                <div class="form-group mb-3">
+                                    {{ form.imagen.label }}
+                                    {{ form.imagen(class="form-control") }}
+                                </div>
+                            </div>
+                            <div class="col-2">
+                                <div class="form-group mb-3">
+                                    {{ form.fondo.label }}
+                                    {{ form.fondo(class="form-control form-control-color") }}
+                                </div>
+                            </div>
+                            <div class="col-2">
+                                <div class="form-group mb-3">
+                                    <label for="activo">{{ form.activo.label }}</label>
+                                    <select name="{{ form.activo.name }}" id="activo" class="form-select">
+                                        {% for value, label in form.activo.choices %}
+                                            <option value="{{ value }}" {% if form.activo.data == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% for error in form.activo.errors %}
+                                        <div class="text-danger">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group mb-3">
+                                    {{ form.descripcion.label }}
+                                    {{ form.descripcion(class="form-control descripcion", rows="8", placeholder="Escribe una descripción...") }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="mt-2 d-flex">
+                            <a href="{{ url_for('evaluacion_bp.list_preguntas', dimension_id=encode_id(dimension.id)) }}" class="btn btn-secondary me-auto"><i class="fas fa-times"></i> Cancelar</a>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-sync"></i> Actualizar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

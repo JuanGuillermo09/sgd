@@ -1,0 +1,448 @@
+SISTEMA SGD - EXPLICACIÓN DEL PROYECTO Y CÓMO SE RENDERIZA LA APLICACIÓN
+
+1. ¿Qué es este proyecto?
+
+Este proyecto es una aplicación web hecha con Python + Flask para gestionar evaluaciones de desempeño de personal.
+
+Su objetivo principal es permitir:
+- iniciar sesión
+- administrar usuarios
+- manejar unidades y equipos
+- definir periodos de evaluación
+- configurar tipos de evaluación, categorías, dimensiones y preguntas
+- evaluar a empleados o a uno mismo
+- guardar respuestas
+- ver resultados y observaciones
+
+Es un sistema de gestión del desempeño institucional, con foco en evaluación de colaboradores, jerarquías y roles.
+
+2. Estructura general del proyecto
+
+En la raíz del proyecto se encuentran archivos importantes:
+
+- app.py
+  Ejecuta la aplicación Flask usando create_app().
+
+- server.py
+  Versión de producción que usa Waitress para servir la app en una IP/puerto específico.
+
+- config.py
+  Contiene la configuración central de la app (secret key, base de datos, uploads, DEBUG, etc).
+
+- requirements.txt
+  Lista todas las dependencias del proyecto.
+
+- bdsgd.sql
+  Copia del esquema de la base de datos PostgreSQL.
+
+- .env
+  Variables de entorno del sistema.
+
+- app/
+  Carpeta principal del backend y frontend de Flask.
+
+Dentro de app/ hay estas carpetas:
+
+- routes/
+  Aquí están todas las rutas o módulos del proyecto.
+
+- models/
+  Aquí están los modelos de la base de datos con SQLAlchemy.
+
+- forms/
+  Formularios WTForms usados para validar entradas y gestionar formularios HTML.
+
+- templates/
+  Plantillas HTML que se renderizan en el navegador.
+
+- static/
+  Archivos estáticos: CSS, JS, imágenes, uploads.
+
+- utils/
+  Funciones auxiliares como autenticación, encriptación, IDs, fechas, etc.
+
+3. Cómo arranca la aplicación
+
+La aplicación se crea en app/__init__.py.
+
+Allí se hace lo siguiente:
+
+- crea la instancia principal de Flask
+- carga la configuración desde config.py
+- inicializa las extensiones:
+  - SQLAlchemy
+  - CSRFProtect
+  - Migrate
+- registra los blueprints principales
+- crea rutas globales como /test-db
+- agrega un context processor para funciones útiles como encode_id
+- define handlers globales para errores 404 y CSRF
+
+La función principal es:
+
+create_app()
+
+Y se usa así en app.py:
+
+from app import create_app
+
+if __name__ == "__main__":
+    app = create_app()
+    app.run(debug=app.config['DEBUG'])
+
+La app se crea primero como una "fábrica" y luego se ejecuta.
+
+4. Qué es un Blueprint
+
+Flask usa blueprints para dividir la aplicación por módulos.
+
+En app/__init__.py se registran varios blueprints:
+
+- inicio_bp
+- login_bp
+- panel_bp
+- usuario_bp
+- equipo_bp
+- unidad_bp
+- desempeno_bp
+- evaluacion_bp
+- periodo_bp
+
+Cada blueprint representa una sección del sistema.
+
+Ejemplo:
+- app/routes/inicio.py → página de inicio
+- app/routes/login.py → login y recuperación de contraseña
+- app/routes/usuario.py → gestión de usuarios
+- app/routes/desempeno.py → evaluaciones y resultados
+
+Esto hace que la aplicación sea modular y ordenada.
+
+5. Cómo funciona la autenticación
+
+La autenticación está en:
+- app/routes/login.py
+- app/utils/auth.py
+
+Si el usuario entra a /login:
+- se crea un formulario de login
+- se valida si hay un usuario con ese nombre
+- compara la contraseña usando bcrypt
+- si todo está bien, se guarda información en la sesión
+
+Ejemplo de datos guardados en sesión:
+- user_id
+- user_codigo
+- user_name
+- user_email
+- user_avatar
+- user_cargo
+- user_rol
+
+Luego la app redirige al panel.
+
+Decoradores importantes:
+
+- @login_required
+  obliga a estar autenticado antes de entrar a una ruta
+
+- @roles_required('ADMINISTRADOR')
+  exige que el usuario tenga un rol específico
+
+Esto se usa para restringir acceso a usuarios normales, supervisores o administradores.
+
+6. Base de datos y modelos
+
+El modelo de datos está en app/models/model.py.
+
+Allí se definen clases SQLAlchemy con tablas como:
+
+- Usuarios
+- Unidades
+- Cargos
+- Roles
+- NivelContribuciones
+- PeriodoEvaluaciones
+- TipoEvaluaciones
+- CategoriaEvaluacion
+- DimensionEvaluacion
+- PreguntaEvaluacion
+- OpcionRespuesta
+- Evaluacion
+- RespuestaEvaluacion
+- ObservacionEvaluacion
+
+Cada clase representa una tabla en PostgreSQL.
+
+Ejemplo sencillo:
+
+class Usuarios(db.Model):
+    __tablename__ = 'usuarios'
+    id = db.Column(db.BigInteger, primary_key=True)
+    usuario = db.Column(db.String(100), unique=True, nullable=False)
+    clave = db.Column(db.Text, nullable=False)
+    nombre = db.Column(db.String(50), nullable=False)
+    correo = db.Column(db.String(100), nullable=False)
+    unidad_id = db.Column(db.String(50), db.ForeignKey('unidades.codigo'))
+    cargo_id = db.Column(db.String(50), db.ForeignKey('cargos.codigo'))
+    rol_id = db.Column(db.Integer, db.ForeignKey('roles.id'))
+
+Esto permite guardar usuarios, sus roles y su jerarquía.
+
+7. Flujo principal del sistema
+
+El sistema sigue este flujo general:
+
+- El usuario entra a la aplicación
+- Si no está autenticado, va al login
+- Si el usuario es válido, se crea la sesión
+- El sistema decide qué páginas puede ver según su rol
+- El usuario puede navegar por:
+  - inicio
+  - panel
+  - equipo
+  - evaluaciones
+  - resultados
+  - gestión administrativa
+
+8. Qué es el panel y la navegación
+
+La ruta /panel redirige a la vista de desempeño:
+
+@panel_bp.route('/panel')
+@login_required
+def panel():
+    return redirect(url_for('desempeno_bp.tipo_evaluaciones'))
+
+Eso quiere decir que cuando un usuario entra al panel, se redirige directamente a la gestión del desempeño.
+
+9. Cómo se renderiza la aplicación en HTML
+
+La renderización se hace con Flask y Jinja2.
+
+Cuando una ruta devuelve:
+
+return render_template('inicio.html')
+
+Flask busca la plantilla en:
+
+app/templates/inicio.html
+
+Luego Jinja procesa el HTML, ejecuta variables, condicionales y bloques.
+
+10. Plantillas base y herencia
+
+La plantilla base es:
+
+app/templates/layout_base.html
+
+Si observas esta plantilla, verás esto:
+
+- carga Bootstrap y CSS externos
+- crea el menú lateral
+- muestra información de la sesión actual (usuario, cargo, avatar)
+- incluye soporte para mensajes tipo toast usando get_flashed_messages()
+- define bloques:
+  - title
+  - css
+  - body
+
+En resumen, layout_base.html es la estructura común de la app.
+
+Las demás vistas “heredan” de esta plantilla con:
+
+{% extends 'layout_base.html' %}
+
+Ejemplo real:
+
+app/templates/inicio.html
+
+contiene:
+
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Inicio{% endblock %}
+
+{% block body %}
+    <main>
+        ... contenido HTML ...
+    </main>
+{% endblock %}
+
+Eso hace que la página principal reuse el menú, CSS y scripts globales, y solo cambie el contenido principal.
+
+11. Cómo se generan URLs dentro de templates
+
+Flask usa url_for() para generar rutas de forma segura.
+
+Ejemplos:
+
+{{ url_for('login_bp.login') }}
+{{ url_for('usuario_bp.edit_perfil') }}
+{{ url_for('panel_bp.panel') }}
+
+Esto es importante porque evita hardcodear URLs en HTML.
+
+12. Qué hace static y cómo se cargan archivos
+
+La app también tiene static/.
+
+Se usa para cargar:
+- CSS
+- JavaScript
+- imágenes
+- avatar uploads
+
+Ejemplo:
+
+<img src="{{ url_for('static', filename='img/favicon.ico') }}">
+
+O también:
+
+<img src="{{ url_for('static', filename='uploads/' + session['user_avatar']) }}">
+
+Esto crea la ruta correcta a los archivos dentro de la carpeta static.
+
+13. Cómo se muestran mensajes flash
+
+El sistema usa mensajes tipo flash para notificar al usuario.
+
+Ejemplo:
+
+flash('Credenciales inválidas. Inténtalo de nuevo.', 'danger')
+
+Luego en layout_base.html se muestra con:
+
+{% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+        ... renderizar toasts ...
+    {% endif %}
+{% endwith %}
+
+Esto permite avisar errores, éxitos, advertencias, etc. sin recargar la app con otra vista.
+
+14. Ejemplo de un flujo real: login y renderización de la vista
+
+Paso a paso:
+
+1. El usuario entra a /login
+2. La ruta login() crea un formulario y valida la entrada
+3. Si la contraseña es correcta:
+   - se guarda la sesión
+   - redirige a /panel
+4. El navegador pide /panel
+5. panel() verifica que esté autenticado
+6. Redirige a la página de desempeño tipo_evaluaciones
+7. En la vista de desempeño se llama a render_template('performance/tipo_evaluaciones.html', ...)
+8. Flask carga la plantilla HTML
+9. Jinja reemplaza variables y ejecuta lógica
+10. El navegador muestra la página
+
+15. Flujo completo de una evaluación
+
+En app/routes/desempeno.py se observa una lógica bastante importante:
+
+- El sistema valida que el usuario tenga permiso
+- Verifica que exista un periodo activo
+- Comprueba que la fecha actual esté dentro del rango válido
+- Carga las categorías y dimensiones de una evaluación
+- Muestra preguntas una por una
+- Cada respuesta se guarda en la sesión
+- Cuando termina la categoría, se registra la evaluación en la base de datos
+- Se guardan las respuestas
+- Se redirige a una vista de observación o resultados
+
+Funciones clave:
+
+- guardar_evaluacion(usuario_id, categoria_id, evaluador_id)
+- guardar_respuestas(evaluacion_id, respuestas)
+
+Esto demuestra que la app no solo renderiza páginas: también almacena datos en la BD y usa la sesión para mantener el progreso entre requests.
+
+16. Cómo se renderiza la página de inicio
+
+La ruta principal es:
+
+@inicio_bp.route('/')
+def inicio():
+    return render_template('inicio.html')
+
+La plantilla inicio.html tiene un diseño visual simple con fondo y botón de acceso.
+
+La página no es una app SPA; es una página HTML construida desde Flask + templates.
+
+17. Cómo se renderiza la aplicación completa
+
+En resumen, el ciclo es este:
+
+- El usuario pide una URL
+- Flask recibe la petición
+- Busca la ruta registrada en el blueprint
+- Ejecuta la función Python asociada
+- Esa función consulta BD, sesión, formularios o variables
+- Devuelve un render_template('archivo.html', datos=...)
+- Jinja procesa la plantilla
+- El navegador recibe el HTML final con CSS/JS/Bootstrap
+
+18. Qué se ve en el navegador
+
+La app se presenta como una aplicación web de escritorio tipo administración institucional:
+
+- sidebar con menú
+- perfil de usuario
+- tablas y formularios
+- botones
+- notificaciones
+- manejo de roles y permisos
+- carga de imágenes y archivos
+
+Todo eso se arma mediante HTML + Bootstrap + plantillas Jinja + Flask.
+
+19. Resumen corto
+
+Este proyecto es una aplicación Flask modular para evaluación del desempeño con:
+
+- app factory
+- blueprints por módulo
+- SQLAlchemy para la base de datos
+- WTForms para formularios
+- Jinja2 para renderizar HTML
+- sesión para autenticación
+- templates base para reutilizar diseño
+- rutas para gestionar evaluaciones, usuarios, equipos, periodos y resultados
+
+En pocas palabras:
+
+la app funciona así:
+
+Usuario -> URL -> Blueprint -> función Python -> consulta DB/session -> render_template() -> Jinja -> HTML final -> navegador
+
+20. Cómo probarla o arrancarla
+
+Se puede arrancar con:
+
+python app.py
+
+o usar el servidor de producción:
+
+python server.py
+
+El entorno virtual se activa con:
+
+.venv\Scripts\activate
+
+y después se instala:
+
+pip install -r requirements.txt
+
+21. Conclusión
+
+La aplicación no es un backend solo; es una app web completa donde:
+
+- Python define la lógica
+- Flask maneja las rutas y renderización
+- SQLAlchemy guarda la información
+- HTML + Jinja genera la interfaz visual
+- Bootstrap y archivos estáticos le dan estilo y comportamiento
+- la sesión controla quién está conectado y qué puede ver
+
+Si quieres, el siguiente paso ideal es que te haga un mapa de rutas exacto de cada módulo y te explique qué hace cada archivo principal con ejemplos reales de una pantalla como login, usuarios o evaluaciones.

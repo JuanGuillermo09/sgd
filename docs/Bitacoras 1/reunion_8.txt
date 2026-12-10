@@ -1,0 +1,80 @@
+REUNIÓN 8
+ 
+Fecha: 26 de noviembre de 2026
+Tema: Empalme de funciones
+ 
+============================================================
+LO QUE SE TRATÓ EN LA REUNIÓN
+============================================================
+ 
+- Se me explicaron las labores que debo cumplir en el cargo.
+- Se presentó el documento de descripción del cargo, que resume mis funciones (resumen más abajo).
+- Si en algún momento me asignan una actividad que no esté en ese documento, debo informarlo para revisar y evaluar el caso.
+ 
+============================================================
+RESUMEN DEL DOCUMENTO DE DESCRIPCIÓN DEL CARGO
+============================================================
+ 
+Identificación
+- Cargo: Aprendiz
+- Dependencia: Tecnología
+- Líder de área: Ingeniero
+- Nivel de contribución: De apoyo (100%). Ejecuta actividades técnicas y operativas siguiendo los lineamientos de los profesionales responsables; no define estrategias, no dirige equipos ni decide sobre los procesos.
+ 
+Objetivo principal
+Apoyar el desarrollo, implementación, mantenimiento y optimización de soluciones tecnológicas para los procesos de Talento Humano, y atender los requerimientos del área de Tecnología cuando sea necesario, para mejorar la eficiencia operativa, la confiabilidad de los datos y la mejora continua, en coherencia con el Humanismo Franciscano.
+ 
+Funciones clave (12)
+1. Parametrizar y dar soporte técnico a las plataformas de Talento Humano (módulos, formularios, usuarios, permisos y flujos de trabajo).
+2. Desarrollar soluciones de automatización para los procesos de Talento Humano asignados.
+3. Implementar y actualizar herramientas digitales de consulta y autogestión (flujos conversacionales y respuestas automatizadas).
+4. Desarrollar herramientas para el registro y seguimiento de actividades, solicitudes, compromisos y planes de trabajo.
+5. Generar reportes e indicadores de gestión de los procesos de Talento Humano.
+6. Ejecutar pruebas funcionales y mantenimiento de las herramientas tecnológicas.
+7. Documentar las soluciones desarrolladas (instructivos, manuales, diagramas de procesos y registros técnicos).
+8. Identificar oportunidades de automatización y optimización en los procesos de Talento Humano.
+9. Atender requerimientos técnicos y funcionales: revisar incidencias, identificar causas y aplicar soluciones o escalar a las áreas responsables.
+10. Integrar fuentes de información y herramientas (API, conexiones a bases de datos e intercambio de información).
+11. Automatizar comunicaciones, alertas y notificaciones de los procesos de Talento Humano.
+12. Apoyar los requerimientos y actividades del área de Tecnología cuando sea necesario.
+ 
+Factores clave de éxito
+- Garantizar la funcionalidad y disponibilidad de las plataformas asignadas.
+- Optimizar los procesos asignados con automatización e interoperabilidad.
+- Asegurar la calidad y trazabilidad de la información, con datos e indicadores precisos y oportunos.
+ 
+Nivel de responsabilidad y relacionamiento
+- Autonomía en la toma de decisiones: bajo
+- Relacionamiento interno: alto
+- Relacionamiento externo: bajo
+- Manejo de equipos y dispositivos tecnológicos: medio
+- Manejo de información sensible: medio
+- Manejo de materiales y herramientas: alto
+- Manejo de dinero: no aplica
+ 
+Requerimientos
+- Formación: aprendiz en etapa productiva de Ingeniería de Datos y Software o áreas afines.
+- Experiencia laboral: no se requiere.
+- Otro idioma: no se requiere.
+ 
+Competencias transversales (nivel esperado 4 en todas)
+- Contribución a la transformación
+- Planificación sustantiva
+- Sentido de comunidad académica
+- Cuidado de sí, del otro y de los procesos
+- Sinergia colaborativa
+- Compromiso por resultados integrales
+ 
+Responsabilidades frente a los sistemas internos
+- SST: cuidar mi salud, dar información veraz, cumplir las normas del SG-SST, reportar peligros y participar en las capacitaciones. Riesgos del cargo: biológico, físico, psicosocial, biomecánico, público, tránsito y locativo.
+- Calidad: implementar, mantener y mejorar los procesos a mi cargo, identificar riesgos y promover la cultura de calidad.
+- Ambiental: cumplir las políticas ambientales, usar bien los recursos y equipos, reportar condiciones inseguras y participar en las capacitaciones.
+ 
+Nota: el tipo de contrato, la jornada, la ubicación del cargo y el salario se definen en el contrato laboral.
+ 
+============================================================
+PENDIENTE / A TENER EN CUENTA
+============================================================
+ 
+- Si me piden una tarea que no esté en el documento, informar para revisar el caso.
+- Con esta información armar el informe más adelante.

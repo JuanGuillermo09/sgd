@@ -1,0 +1,36 @@
+BOTÓN PARA VOLVER ARRIBA
+
+FECHAS DE IMPLEMENTACIÓN Y DOCUMENTACIÓN
+
+- 12 de noviembre de 2026: creación del componente del botón para volver
+  arriba.
+- 13 de noviembre de 2026: verificación de su inclusión en la plantilla base
+  y documentación de su funcionamiento en esta bitácora.
+
+ESTADO
+
+Implementado como componente reutilizable en la plantilla base para las
+pantallas de la aplicación.
+
+COMPORTAMIENTO
+
+- El botón flotante aparece cuando la ventana se desplaza más de 200 píxeles
+  hacia abajo.
+- Al pulsarlo, la página vuelve suavemente al inicio.
+- Tiene una etiqueta accesible ("Volver arriba") y un icono de flecha.
+- Se fija en la esquina inferior derecha, y permanece oculto hasta que se
+  supera el umbral de desplazamiento.
+- El componente escucha el desplazamiento de la ventana (`window`); no el de
+  contenedores con scroll interno.
+
+IMPLEMENTACIÓN
+
+- `app/templates/scroll_top.html` contiene el botón, sus estilos y el
+  comportamiento JavaScript.
+- `app/templates/layout_base.html` incluye el componente antes de cerrar el
+  `body`, por lo que queda disponible en las páginas que extienden esa
+  plantilla.
+
+El botón usa el identificador `btn-scroll-top` y la clase `btn-scroll-top`.
+La clase `visible` controla cuándo se muestra; al hacer clic se ejecuta
+`window.scrollTo({ top: 0, behavior: "smooth" })`.

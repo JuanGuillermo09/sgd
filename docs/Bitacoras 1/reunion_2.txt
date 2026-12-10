@@ -1,0 +1,167 @@
+SEMILLERO PSICORG
+
+REUNIÓN 2: PRESENTACIÓN DE AVANCES DEL SISTEMA DE GESTIÓN DE DESEMPEÑO
+
+Fecha de la reunión: 13 de noviembre de 2026
+Lugar: Semillero PSICORG
+
+CONTEXTO
+
+En esta reunión del Semillero PSICORG se presentaron y conversaron los
+avances realizados en el Sistema de Gestión de Desempeño. El proyecto se
+desarrolla como una herramienta de apoyo para los procesos relacionados con
+la evaluación, el seguimiento de resultados y la gestión de la información de
+las personas que participan en el sistema.
+
+La reunión permitió explicar no solo qué se programó, sino también por qué
+cada funcionalidad es importante para las personas usuarias. Se resaltó que
+el sistema debe ser claro, seguro y útil para apoyar la toma de decisiones,
+sin reemplazar el criterio profesional de quienes realizan las evaluaciones.
+
+TEMAS PRESENTADOS
+
+1. CHATBOT DE AYUDA PARA LAS EVALUACIONES
+
+Se presentó el chatbot como una herramienta de orientación contextual para
+las personas que diligencian una evaluación. El chatbot aparece durante las
+preguntas de una evaluación de equipo y permite consultar el significado de
+la pregunta visible, su explicación y los aspectos que se pueden observar al
+responderla.
+
+Se explicó que:
+
+- El usuario escribe una pregunta y recibe una respuesta en el mismo panel.
+- El sistema identifica primero el número o el enunciado de la pregunta.
+- También puede buscar coincidencias por palabras clave, ignorando mayúsculas,
+  tildes y signos de puntuación.
+- Las respuestas se construyen a partir de guías elaboradas para las
+  preguntas, no a partir de respuestas inventadas por el sistema.
+- El chatbot orienta al evaluador, pero no califica a la persona evaluada ni
+  decide cuál debe ser la respuesta.
+- Las conversaciones no se almacenan en PostgreSQL; solo se guardan las guías
+  editoriales asociadas a las preguntas.
+
+También se explicó la administración de las guías. Las personas autorizadas
+pueden crear, consultar, editar, activar, desactivar y eliminar ayudas desde
+Configuración > Chatbot. Cada ayuda se relaciona con una pregunta específica
+y conserva información de auditoría sobre quién la creó o modificó.
+
+Como idea de discusión se resaltó que una herramienta de este tipo debe
+ayudar a comprender el criterio de evaluación sin inducir una respuesta. La
+guía debe presentar ejemplos de conductas observables y dejar la decisión
+final en manos del evaluador, teniendo en cuenta la evidencia del periodo
+evaluado.
+
+2. EXPERIENCIA DE USUARIO Y BOTÓN PARA VOLVER ARRIBA
+
+Se presentó el botón reutilizable para volver rápidamente al inicio de una
+página. El componente aparece después de que la persona se desplaza más de
+200 píxeles, tiene una etiqueta accesible y vuelve al inicio mediante un
+desplazamiento suave.
+
+La función se incorporó en la plantilla base para que esté disponible en las
+distintas pantallas del sistema. Se comentó que estos detalles de navegación
+son importantes porque algunas pantallas contienen tablas, filtros y muchos
+resultados. Una interfaz cómoda facilita que las personas encuentren la
+información sin perderse dentro de la página.
+
+También se corrigió la inicialización de las notificaciones Bootstrap. El
+script ahora comprueba que exista el elemento de notificación antes de
+intentar mostrarlo, evitando errores de JavaScript cuando una página no tiene
+mensajes flash.
+
+3. CONSULTA Y DESCARGA DE RESULTADOS
+
+Se explicó la diferencia entre los resultados individuales, los resultados
+específicos y el informe global.
+
+Los resultados individuales permiten que una persona autorizada consulte el
+detalle de una evaluación y descargue un PDF o un archivo Excel. En el flujo
+de Gestión del Desempeño se conserva la descarga en PDF, mientras que en
+Configuración los roles autorizados pueden acceder al PDF y al Excel.
+
+El informe de Resultados específicos permite seleccionar un periodo
+obligatorio y aplicar filtros opcionales por unidad, tipo de evaluación y
+categoría. Presenta una fila por evaluación y permite revisar las respuestas,
+observaciones, dimensiones, evaluado, evaluador y fecha. También permite
+descargar el mismo conjunto de datos en Excel.
+
+El informe global tiene un propósito diferente: consolida los resultados de
+un único periodo sin mostrar nombres ni resultados personales. Agrupa la
+información por categoría, dimensión y opción o nivel de respuesta. Los
+porcentajes se calculan sobre las respuestas válidas del grupo y dimensión
+correspondientes.
+
+Se destacó que no se deben mezclar periodos ni combinar escalas diferentes en
+un puntaje que no esté definido por el negocio. Cada informe debe indicar con
+claridad el periodo y los filtros utilizados. Cuando no hay datos, el sistema
+debe mostrar un estado vacío comprensible y no crear un archivo que parezca un
+reporte válido.
+
+4. PERMISOS Y PROTECCIÓN DE LA INFORMACIÓN
+
+Se presentó la matriz de permisos implementada en el sistema:
+
+Rol             Acceso general   Equipo             Configuración
+ADMINISTRADOR   Todo             Acceso             Todo
+RRHH            Todo             Acceso             Todo
+GESTION         Todo             Acceso             Evaluaciones y Chatbot
+LIDER           Todo             Acceso             Sin acceso
+COLABORADOR     Todo             Acceso             Sin acceso
+ESTUDIANTE      Todo             Sin acceso         Sin acceso
+DOCENTE         Todo             Acceso             Sin acceso
+
+Se aclaró que ocultar una opción del menú no es suficiente para proteger la
+información. Cada ruta valida la sesión y el rol en el servidor, incluso si la
+persona intenta ingresar escribiendo directamente la URL. Los usuarios sin
+permiso reciben una respuesta de acceso no autorizado.
+
+También se diferenció el chatbot administrativo, que permite gestionar las
+guías, del widget de ayuda que aparece durante una evaluación. Una persona
+puede usar la ayuda contextual cuando tiene permitido realizar una evaluación
+sin que por ello tenga permiso para administrar las guías del chatbot.
+
+IDEAS Y OPINIONES COMPARTIDAS
+
+Durante la conversación se planteó que el sistema debe desarrollarse pensando
+en las necesidades reales de quienes lo utilizarán. Algunas ideas relevantes
+fueron:
+
+- La tecnología debe facilitar el proceso de evaluación y no hacerlo más
+  complejo.
+- Las preguntas de evaluación deben acompañarse de explicaciones claras,
+  especialmente cuando pueden interpretarse de varias maneras.
+- Las respuestas del chatbot deben promover la reflexión y el uso de evidencia
+  observable, no sugerir una calificación automática.
+- Los reportes deben separar la información individual de la información
+  consolidada para proteger la privacidad y evitar interpretaciones erróneas.
+- Los permisos deben aplicarse en el servidor y no depender únicamente de los
+  botones que se muestran en la interfaz.
+- Los filtros, mensajes de estado, nombres de archivos y controles de
+  navegación hacen parte de la calidad del sistema y también deben probarse.
+- Las pruebas técnicas son necesarias, pero deben complementarse con una
+  revisión desde la experiencia de las personas que evaluarán y consultarán
+  los resultados.
+
+REFLEXIÓN DEL SEMILLERO
+
+El Semillero PSICORG permitió relacionar el desarrollo de software con las
+necesidades humanas y organizacionales que existen detrás de una evaluación de
+desempeño. La conversación mostró que construir el sistema no consiste solo
+en crear rutas, tablas o archivos de descarga. También implica cuidar la
+forma en que se presenta la información, la privacidad de las personas, la
+claridad de los criterios y el uso responsable de los resultados.
+
+Se consideró importante continuar escuchando las ideas de las personas que
+participan en el semillero, porque sus preguntas y observaciones ayudan a
+identificar mejoras que no siempre se detectan únicamente desde el código.
+El diálogo entre psicología, gestión y tecnología permite que el sistema sea
+más comprensible, pertinente y coherente con el propósito institucional.
+
+RESULTADO DE LA REUNIÓN
+
+Se socializaron los avances del chatbot de ayuda, el botón para volver arriba,
+las descargas de resultados, los informes globales y específicos y la matriz
+de permisos. Se resaltó la importancia de continuar validando estas funciones
+con usuarios reales, revisar la presentación visual de los reportes y mantener
+la protección de la información en todas las rutas del sistema.

@@ -1,0 +1,74 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Equipo{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">EQUIPO</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active"></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            <div class="card mx-auto" style="max-width: 50rem;">
+                <div class="card-header text-center">
+                    <img src="{{ url_for('static', filename='uploads/' + usuario.imagen) }}" class="profile-photo" style="width: 150px; height: 150px;" />
+                    <span class="profile-name d-block">{{ usuario.nombre }}</span>
+                    <span class="d-block">{{ usuario.unidad.nombre }}</span>
+                    <span class="d-block">{{ usuario.cargo.nombre }}</span>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+                        <!-- SUPERVISOR -->
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group mb-3">
+                                    <label for="evaluador_id">{{ form.evaluador_id.label.text }}</label>
+                                    <select name="{{ form.evaluador_id.name }}" id="evaluador_id" class="form-select selectsearch">
+                                        <option value="">Seleccione el supervisor</option>
+                                        {% for value, label in form.evaluador_id.choices %}
+                                            <option value="{{ value }}" {% if form.evaluador_id.data == value %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {% for error in form.evaluador_id.errors %}
+                                        <div class="text-danger">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-scrollable">
+                                <div class="modal-content" style="min-width: 100px">
+                                    <div class="modal-header">
+                                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Alerta</h1>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body text-center pb-2">
+                                        <p class="text-truncate">¿Está seguro de guardar la información?</p>
+                                    </div>
+                                    <div class="border-top p-2 d-flex">
+                                        <button type="button" data-bs-dismiss="modal" aria-label="Close" class="btn btn-secondary btn-sm me-auto" style="width: 50px">No</button>
+										<button type="submit" class="btn btn-primary btn-sm" style="width: 50px">Si</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="mt-4 d-flex justify-content-between">
+                            <a href="{{ url_for('equipo_bp.mi_equipo') }}" class="btn btn-secondary">Cancelar</a>
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">{{ form.submit.label }}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

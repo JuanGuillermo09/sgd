@@ -1,0 +1,1037 @@
+PREGUNTAS Y OPCIONES DE RESPUESTA DE EVALUACION
+Catalogo de referencia para preparar las ayudas del chatbot.
+
+Origen: pregunta_evaluaciones y opcion_respuestas.
+Incluye registros activos e inactivos; se indica el estado de cada uno.
+Las opciones listadas son las respuestas disponibles para cada pregunta.
+No se incluyen respuestas registradas de evaluaciones individuales.
+Total de preguntas: 76
+Total de opciones de respuesta: 324
+
+==============================================================================
+PREGUNTA 1 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo contribuye el colaborador a fortalecer las relaciones académicas institucionales orientadas a resultados integrales?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 1 | Estado: ACTIVA | Peso: 0.25
+    Participa en la comunidad académica integrando los valores institucionales en su actuar
+  - Opcion 2 | Estado: ACTIVA | Peso: 0.5
+    Articula acciones con actores institucionales para el logro de objetivos
+  - Opcion 3 | Estado: ACTIVA | Peso: 0.75
+    Promueve el intercambio de saberes que fortalece los procesos institucionales
+  - Opcion 4 | Estado: ACTIVA | Peso: 1
+    Orienta dinámicas que consolidan relaciones de fraternidad académica
+
+==============================================================================
+PREGUNTA 2 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo gestiona el colaborador las relaciones del equipo para aportar al cumplimiento de los objetivos institucionales?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 5 | Estado: ACTIVA | Peso: 0.25
+    Reconoce el propósito institucional orientando el trabajo del equipo
+  - Opcion 6 | Estado: ACTIVA | Peso: 0.5
+    Gestiona el equipo articulando acciones con la misión institucional
+  - Opcion 7 | Estado: ACTIVA | Peso: 0.75
+    Facilita espacios de intercambio que fortalecen el aprendizaje colectivo
+  - Opcion 8 | Estado: ACTIVA | Peso: 1
+    Articula el trabajo del equipo con actores académicos para resultados
+
+==============================================================================
+PREGUNTA 3 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporta el colaborador a la construcción de relaciones académicas alineadas con la cultura institucional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 9 | Estado: ACTIVA | Peso: 0.25
+    Reconoce la cultura institucional en su trabajo cotidiano
+  - Opcion 10 | Estado: ACTIVA | Peso: 0.5
+    Aplica acciones que favorecen la mejora de los procesos institucionales
+  - Opcion 11 | Estado: ACTIVA | Peso: 0.75
+    Integra principios institucionales en sus relaciones laborales
+  - Opcion 12 | Estado: ACTIVA | Peso: 1
+    Fortalece relaciones laborales desde los principios institucionales
+
+==============================================================================
+PREGUNTA 4 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporta el colaborador al clima relacional y al servicio desde sus actividades diarias?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 13 | Estado: ACTIVA | Peso: 0.25
+    Cumple funciones incorporando los valores institucionales en el servicio
+  - Opcion 14 | Estado: ACTIVA | Peso: 0.5
+    Apoya el trabajo del equipo promoviendo relaciones respetuosas
+  - Opcion 15 | Estado: ACTIVA | Peso: 0.75
+    Ejecuta sus actividades considerando el propósito institucional
+  - Opcion 16 | Estado: ACTIVA | Peso: 1
+    Favorece relaciones cordiales en la atención a la comunidad
+
+==============================================================================
+PREGUNTA 5 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo gestiona el colaborador la planificación institucional integrando la estrategia, los procesos y la visión de futuro?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 17 | Estado: ACTIVA | Peso: 0.25
+    Direcciona la estrategia institucional mediante planes articulados
+  - Opcion 18 | Estado: ACTIVA | Peso: 0.5
+    Toma decisiones considerando escenarios institucionales
+  - Opcion 19 | Estado: ACTIVA | Peso: 0.75
+    Articula la visión institucional con los procesos organizacionales
+  - Opcion 20 | Estado: ACTIVA | Peso: 1
+    Asegura el seguimiento de la estrategia institucional
+
+==============================================================================
+PREGUNTA 6 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo desarrolla el colaborador la planificación del equipo alineada con la estrategia institucional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 21 | Estado: ACTIVA | Peso: 0.25
+    Analiza escenarios institucionales para orientar la planificación
+  - Opcion 22 | Estado: ACTIVA | Peso: 0.5
+    Desarrolla planes asegurando seguimiento
+  - Opcion 23 | Estado: ACTIVA | Peso: 0.75
+    Gestiona los procesos del equipo con seguimiento
+  - Opcion 24 | Estado: ACTIVA | Peso: 1
+    Impulsa acciones del equipo alineadas con la estrategia
+
+==============================================================================
+PREGUNTA 7 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporta el colaborador a la ejecución de planes que favorecen el desarrollo institucional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 25 | Estado: ACTIVA | Peso: 0.25
+    Reconoce funciones sustantivas en su gestión
+  - Opcion 26 | Estado: ACTIVA | Peso: 0.5
+    Elabora planes alineados con objetivos institucionales
+  - Opcion 27 | Estado: ACTIVA | Peso: 0.75
+    Analiza información para apoyar decisiones
+  - Opcion 28 | Estado: ACTIVA | Peso: 1
+    Desarrolla acciones que fortalecen procesos institucionales
+
+==============================================================================
+PREGUNTA 8 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo contribuye el colaborador a la ejecución de los planes institucionales desde su rol operativo?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 29 | Estado: ACTIVA | Peso: 0.25
+    Ejecuta actividades alineadas con los planes institucionales
+  - Opcion 30 | Estado: ACTIVA | Peso: 0.5
+    Apoya la ejecución de procesos según lineamientos
+  - Opcion 31 | Estado: ACTIVA | Peso: 0.75
+    Ajusta su trabajo a los procedimientos definidos
+  - Opcion 32 | Estado: ACTIVA | Peso: 1
+    Desarrolla tareas que contribuyen al proceso
+
+==============================================================================
+PREGUNTA 9 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo gestiona el colaborador el bienestar de las personas, los procesos y el trabajo para favorecer el desarrollo organizacional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 33 | Estado: ACTIVA | Peso: 0.25
+    Lidera el equipo promoviendo coherencia entre bienestar y resultados
+  - Opcion 34 | Estado: ACTIVA | Peso: 0.5
+    Promueve desafíos en el equipo orientados al desempeño
+  - Opcion 35 | Estado: ACTIVA | Peso: 0.75
+    Desarrolla el equipo mediante prácticas de aprendizaje
+  - Opcion 36 | Estado: ACTIVA | Peso: 1
+    Fomenta el desempeño del equipo articulando participación
+
+==============================================================================
+PREGUNTA 10 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo gestiona el colaborador el cuidado del equipo equilibrando desempeño y bienestar en los procesos?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 37 | Estado: ACTIVA | Peso: 0.25
+    Integra valores institucionales en la gestión del equipo
+  - Opcion 38 | Estado: ACTIVA | Peso: 0.5
+    Genera apoyo en el equipo a partir de fortalezas
+  - Opcion 39 | Estado: ACTIVA | Peso: 0.75
+    Acompaña al equipo ajustando las acciones del proceso
+  - Opcion 40 | Estado: ACTIVA | Peso: 1
+    Promueve el equilibrio laboral del equipo
+
+==============================================================================
+PREGUNTA 11 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporta el colaborador al cuidado de las relaciones y los procesos desde su rol profesional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 41 | Estado: ACTIVA | Peso: 0.25
+    Reconoce al otro desde el respeto en las relaciones
+  - Opcion 42 | Estado: ACTIVA | Peso: 0.5
+    Genera relaciones laborales basadas en diálogo y respeto
+  - Opcion 43 | Estado: ACTIVA | Peso: 0.75
+    Promueve espacios de interacción respetuosa
+  - Opcion 44 | Estado: ACTIVA | Peso: 1
+    Actúa promoviendo relaciones armónicas en el entorno laboral
+
+==============================================================================
+PREGUNTA 12 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporta el colaborador al cuidado en el trato y en la gestión del servicio desde sus actividades diarias?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 45 | Estado: ACTIVA | Peso: 0.25
+    Aplica el respeto en las relaciones laborales
+  - Opcion 46 | Estado: ACTIVA | Peso: 0.5
+    Integra la convivencia institucional en su trabajo
+  - Opcion 47 | Estado: ACTIVA | Peso: 0.75
+    Ejecuta actividades promoviendo trato humanizado
+  - Opcion 48 | Estado: ACTIVA | Peso: 1
+    Fortalece el servicio mediante el cuidado en la atención
+
+==============================================================================
+PREGUNTA 13 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo orienta el colaborador la gestión institucional para asegurar el logro de resultados con calidad y oportunidad?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 49 | Estado: ACTIVA | Peso: 0.25
+    Orienta el trabajo del equipo articulando capacidades hacia resultados institucionales
+  - Opcion 50 | Estado: ACTIVA | Peso: 0.5
+    Gestiona los procesos asegurando cumplimiento oportuno
+  - Opcion 51 | Estado: ACTIVA | Peso: 0.75
+    Promueve la innovación en los procesos para optimizar resultados
+  - Opcion 52 | Estado: ACTIVA | Peso: 1
+    Impulsa estrategias institucionales en la gestión
+
+==============================================================================
+PREGUNTA 14 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo gestiona el colaborador su equipo para alcanzar resultados alineados con la estrategia institucional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 53 | Estado: ACTIVA | Peso: 0.25
+    Gestiona el equipo orientando su desempeño a resultados
+  - Opcion 54 | Estado: ACTIVA | Peso: 0.5
+    Dirige el equipo asegurando cumplimiento de objetivos
+  - Opcion 55 | Estado: ACTIVA | Peso: 0.75
+    Alinea las acciones del equipo con la estrategia institucional
+  - Opcion 56 | Estado: ACTIVA | Peso: 1
+    Promueve la mejora continua en el equipo
+
+==============================================================================
+PREGUNTA 15 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporta el colaborador a los resultados institucionales desde la gestión de sus funciones?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 57 | Estado: ACTIVA | Peso: 0.25
+    Ejecuta funciones orientadas al logro de resultados
+  - Opcion 58 | Estado: ACTIVA | Peso: 0.5
+    Desarrolla actividades asegurando cumplimiento de metas
+  - Opcion 59 | Estado: ACTIVA | Peso: 0.75
+    Incorpora la estrategia institucional en su trabajo
+  - Opcion 60 | Estado: ACTIVA | Peso: 1
+    Propone mejoras en los procesos
+
+==============================================================================
+PREGUNTA 16 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo contribuye el colaborador al logro de resultados desde la ejecución de sus actividades operativas?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 61 | Estado: ACTIVA | Peso: 0.25
+    Organiza sus actividades considerando prioridades
+  - Opcion 62 | Estado: ACTIVA | Peso: 0.5
+    Ejecuta tareas cumpliendo procedimientos
+  - Opcion 63 | Estado: ACTIVA | Peso: 0.75
+    Mantiene la calidad en la ejecución
+  - Opcion 64 | Estado: ACTIVA | Peso: 1
+    Propone ajustes que mejoran la eficiencia
+
+==============================================================================
+PREGUNTA 17 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo impulsa el colaborador la transformación institucional integrando la visión de futuro con el desarrollo organizacional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 65 | Estado: ACTIVA | Peso: 0.25
+    Identifica necesidades de cambio institucional considerando el aprendizaje organizacional
+  - Opcion 66 | Estado: ACTIVA | Peso: 0.5
+    Planifica acciones de transformación orientadas a la mejora institucional
+  - Opcion 67 | Estado: ACTIVA | Peso: 0.75
+    Ejecuta iniciativas que impulsan la innovación institucional
+  - Opcion 68 | Estado: ACTIVA | Peso: 1
+    Direcciona la transformación promoviendo adaptación en los procesos
+
+==============================================================================
+PREGUNTA 18 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo facilita el colaborador procesos de cambio en el equipo en función de las necesidades institucionales?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 69 | Estado: ACTIVA | Peso: 0.25
+    Identifica oportunidades de mejora en los procesos
+  - Opcion 70 | Estado: ACTIVA | Peso: 0.5
+    Promueve la adaptación del equipo frente a cambios
+  - Opcion 71 | Estado: ACTIVA | Peso: 0.75
+    Planifica acciones de mejora alineadas al cambio
+  - Opcion 72 | Estado: ACTIVA | Peso: 1
+    Implementa iniciativas de cambio en el equipo
+
+==============================================================================
+PREGUNTA 19 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporta el colaborador a la mejora y transformación de los procesos desde su rol?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 73 | Estado: ACTIVA | Peso: 0.25
+    Identifica oportunidades de mejora en los procesos
+  - Opcion 74 | Estado: ACTIVA | Peso: 0.5
+    Aplica acciones que favorecen la adaptación de procesos
+  - Opcion 75 | Estado: ACTIVA | Peso: 0.75
+    Planifica actividades que contribuyen a la mejora
+  - Opcion 76 | Estado: ACTIVA | Peso: 1
+    Ejecuta acciones que impulsan la innovación
+
+==============================================================================
+PREGUNTA 20 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo contribuye el colaborador al mejoramiento de los procesos desde las actividades operativas?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 77 | Estado: ACTIVA | Peso: 0.25
+    Identifica oportunidades de mejora en actividades operativas
+  - Opcion 78 | Estado: ACTIVA | Peso: 0.5
+    Ajusta sus actividades conforme a cambios definidos
+  - Opcion 79 | Estado: ACTIVA | Peso: 0.75
+    Ejecuta acciones asignadas en procesos de mejora
+  - Opcion 80 | Estado: ACTIVA | Peso: 1
+    Propone ajustes que favorecen la mejora de los procesos
+
+==============================================================================
+PREGUNTA 21 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo impulsa el colaborador la colaboración institucional para fortalecer los resultados y la articulación organizacional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 81 | Estado: ACTIVA | Peso: 0.25
+    Identifica oportunidades de colaboración entre actores institucionales
+  - Opcion 82 | Estado: ACTIVA | Peso: 0.5
+    Diseña estrategias que integran equipos para metas institucionales
+  - Opcion 83 | Estado: ACTIVA | Peso: 0.75
+    Desarrolla iniciativas conjuntas con otros líderes
+  - Opcion 84 | Estado: ACTIVA | Peso: 1
+    Implementa mecanismos que fortalecen la articulación colaborativa
+
+==============================================================================
+PREGUNTA 22 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo promueve el colaborador el trabajo colaborativo del equipo orientado al logro de resultados comunes?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 85 | Estado: ACTIVA | Peso: 0.25
+    Participa en el trabajo del equipo integrando perspectivas
+  - Opcion 86 | Estado: ACTIVA | Peso: 0.5
+    Fortalece el equipo mediante comunicación orientada a metas
+  - Opcion 87 | Estado: ACTIVA | Peso: 0.75
+    Promueve la participación del equipo en la construcción de soluciones
+  - Opcion 88 | Estado: ACTIVA | Peso: 1
+    Impulsa el trabajo colaborativo desde principios institucionales
+
+==============================================================================
+PREGUNTA 23 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporta el colaborador al trabajo colaborativo para el logro de objetivos del equipo?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 89 | Estado: ACTIVA | Peso: 0.25
+    Construye relaciones laborales basadas en confianza
+  - Opcion 90 | Estado: ACTIVA | Peso: 0.5
+    Escucha los aportes del equipo para construir acuerdos
+  - Opcion 91 | Estado: ACTIVA | Peso: 0.75
+    Organiza el trabajo considerando fortalezas del equipo
+  - Opcion 92 | Estado: ACTIVA | Peso: 1
+    Apoya al equipo promoviendo la cooperación
+
+==============================================================================
+PREGUNTA 24 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo contribuye el colaborador al trabajo colectivo desde sus actividades y relaciones diarias?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 93 | Estado: ACTIVA | Peso: 0.25
+    Identifica roles del equipo articulando el trabajo
+  - Opcion 94 | Estado: ACTIVA | Peso: 0.5
+    Coopera en la ejecución de tareas compartidas
+  - Opcion 95 | Estado: ACTIVA | Peso: 0.75
+    Organiza actividades conciliando prioridades
+  - Opcion 96 | Estado: ACTIVA | Peso: 1
+    Integra actividades con otras áreas
+
+==============================================================================
+PREGUNTA 25 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo se evidencia en el comportamiento del colaborador la actitud de aprendizaje constante y la actualización de nuevos saberes?
+OPCIONES DE RESPUESTA (6):
+  - Opcion 97 | Estado: ACTIVA | Peso: 1
+    Precisa instrucciones y seguimiento constante para orientarse al aprendizaje de lo nuevo.
+  - Opcion 98 | Estado: ACTIVA | Peso: 2
+    Requiere acompañamiento periódico para dirigirse a los entornos de nuevos aprendizajes.
+  - Opcion 99 | Estado: ACTIVA | Peso: 3
+    Se actualiza con investigación y profundización de nuevos saberes de forma ocasional.
+  - Opcion 100 | Estado: ACTIVA | Peso: 4
+    Aprende constantemente y requiere aprobación de lo nuevo.
+  - Opcion 101 | Estado: ACTIVA | Peso: 5
+    Su actitud de aprendizaje constante le permite estar preparado para nuevos retos en su actuar diario.
+  - Opcion 102 | Estado: ACTIVA | Peso: 6
+    El aprendizaje es una característica permanente y le permite tener resultados sobresalientes en los proyectos que se propone.
+
+==============================================================================
+PREGUNTA 26 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo se adapta el colaborador frente al cambio y/o a las dificultades emergentes en la ejecución de su labor?
+OPCIONES DE RESPUESTA (6):
+  - Opcion 103 | Estado: ACTIVA | Peso: 1
+    Realiza los ajustes básicos para adecuar la labor al cambio, apuntando al mantenimiento de los resultados.
+  - Opcion 104 | Estado: ACTIVA | Peso: 2
+    Realiza los ajustes necesarios para adecuar la labor, apuntando a nuevos resultados.
+  - Opcion 105 | Estado: ACTIVA | Peso: 3
+    Propone adecuaciones a los procesos para obtener nuevos y mejores resultados de equipo.
+  - Opcion 106 | Estado: ACTIVA | Peso: 4
+    Reconoce los cambios y desafíos que se presentan en la labor y se desempeña propositivamente frente a ellos.
+  - Opcion 107 | Estado: ACTIVA | Peso: 5
+    Planifica sus acciones adoptando los cambios y desafíos de la labor, tomando acciones oportunas en consecuencia.
+  - Opcion 108 | Estado: ACTIVA | Peso: 6
+    Planifica sus acciones anticipando los cambios y desafíos de los procesos, tomando acciones de control, método y seguimiento al desarrollo de la labor de equipo.
+
+==============================================================================
+PREGUNTA 27 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo se evidencia en el colaborador su identificación con la organización?
+OPCIONES DE RESPUESTA (6):
+  - Opcion 109 | Estado: ACTIVA | Peso: 1
+    Realiza su trabajo diario alineando su propósito personal con el propósito del cargo.
+  - Opcion 110 | Estado: ACTIVA | Peso: 2
+    Realiza su trabajo diario alineando su propósito personal con el propósito del área.
+  - Opcion 111 | Estado: ACTIVA | Peso: 3
+    Realiza su trabajo diario alineando su propósito personal con el propósito de la organización.
+  - Opcion 112 | Estado: ACTIVA | Peso: 4
+    Se evidencia en su actitud una alineación a los valores y estrategia de la organización.
+  - Opcion 113 | Estado: ACTIVA | Peso: 5
+    Inspira al equipo con su actuar diario en la alineación de la labor con el propósito, valores y estrategia organizacional.
+  - Opcion 114 | Estado: ACTIVA | Peso: 6
+    Busca oportunidades para alinear los propósitos del equipo con los valores, el propósito y la estrategia organizacional.
+
+==============================================================================
+PREGUNTA 28 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Qué actitud asume el colaborador en el cumplimiento de los objetivos del cargo y de la estrategia organizacional?
+OPCIONES DE RESPUESTA (6):
+  - Opcion 115 | Estado: ACTIVA | Peso: 1
+    Cumple con la labor asignada contribuyendo a los objetivos organizacionales.
+  - Opcion 116 | Estado: ACTIVA | Peso: 2
+    Aporta vigor a la labor diaria contribuyendo a los objetivos organizacionales.
+  - Opcion 117 | Estado: ACTIVA | Peso: 3
+    Impacta con su ímpetu al equipo de trabajo para el logro de objetivos del área y de la organización.
+  - Opcion 118 | Estado: ACTIVA | Peso: 4
+    Se caracteriza por la disponibilidad para asumir nuevos retos con alta responsabilidad y cumplimiento.
+  - Opcion 119 | Estado: ACTIVA | Peso: 5
+    Tiene una actitud de disponibilidad en todas las labores que se le asignan y sobresale por su dinamismo en el cumplimiento.
+  - Opcion 120 | Estado: ACTIVA | Peso: 6
+    Se apropia de las responsabilidades del área con alineación estratégica, dando más de lo que se le pide en su desempeño.
+
+==============================================================================
+PREGUNTA 29 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿El colaborador demuestra habilidades para asumir retos y responsabilidades nuevas de acuerdo a los cambios que presente la organización?
+OPCIONES DE RESPUESTA (6):
+  - Opcion 121 | Estado: ACTIVA | Peso: 1
+    Reconoce las dificultades de su labor y se adapta a ellas.
+  - Opcion 122 | Estado: ACTIVA | Peso: 2
+    Resuelve problemas complejos de manera eficiente y oportuna.
+  - Opcion 123 | Estado: ACTIVA | Peso: 3
+    Observa los retos organizacionales teniendo en cuenta diferentes escenarios de cambio creando propuestas para ajustarse a ellos.
+  - Opcion 124 | Estado: ACTIVA | Peso: 4
+    Asume con dinamismo las nuevas responsabilidades y se capacita para responder a estas con integridad.
+  - Opcion 125 | Estado: ACTIVA | Peso: 5
+    Regula sus emociones creando escenarios de cooperación para promover un equilibrio mental y físico frente a los nuevos retos.
+  - Opcion 126 | Estado: ACTIVA | Peso: 6
+    Anticipa los cambios del contexto organizacional creando herramientas de afrontamiento para él (ella) y su equipo integrales e innovadoras.
+
+==============================================================================
+PREGUNTA 30 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Qué actitud asume el colaborador frente al trabajo en equipo?
+OPCIONES DE RESPUESTA (6):
+  - Opcion 127 | Estado: ACTIVA | Peso: 1
+    Establece objetivos personales que contribuyan con el logro de los objetivos de equipo.
+  - Opcion 128 | Estado: ACTIVA | Peso: 2
+    Planifica metas y toma decisiones congruentes que responden a las necesidades de su cargo y del equipo
+  - Opcion 129 | Estado: ACTIVA | Peso: 3
+    Alinea su trabajo diario para la consecución de objetivos comunes de forma coordinada
+  - Opcion 130 | Estado: ACTIVA | Peso: 4
+    Mantiene una actitud cooperativa con el equipo, promueve en la comunicación, escucha activa y construcción colectiva, considerando significativos la democratización de las decisiones.
+  - Opcion 131 | Estado: ACTIVA | Peso: 5
+    Coordina estrategias encaminadas al mejoramiento de su desempeño, para que los resultados del equipo sean sobresalientes
+  - Opcion 132 | Estado: ACTIVA | Peso: 6
+    Anticipa las necesidades del equipo y crea acciones innovadoras que respondan a las metas colectivas priorizando resultados grupales sobre los individuales
+
+==============================================================================
+PREGUNTA 31 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aborda el colabrorador las labores de alta complejidad?
+OPCIONES DE RESPUESTA (6):
+  - Opcion 133 | Estado: ACTIVA | Peso: 1
+    Afronta su labor de mediana complejidad tomando en cuenta disponibilidades de tiempo, requiere seguimiento y control por parte del líder para verificar cumplimiento de objetivos
+  - Opcion 134 | Estado: ACTIVA | Peso: 2
+    Afronta su labor de mediana complejidad con orden y disponibilidad de los recursos, en el cumplimiento de efectivo de los objetivos a cargo
+  - Opcion 135 | Estado: ACTIVA | Peso: 3
+    Afronta su labor de mediana complejidad con orden, método y seguimiento al cumplimiento de objetivos
+  - Opcion 136 | Estado: ACTIVA | Peso: 4
+    Resuelve retos complejos con autonomía a largo plazo de entrega
+  - Opcion 137 | Estado: ACTIVA | Peso: 5
+    Resuelve retos complejos con autonomía a mediano plazo de entrega
+  - Opcion 138 | Estado: ACTIVA | Peso: 6
+    Resuelve con agilidad retos complejos, siendo un referente en la solución y simplificación de los problemas
+
+==============================================================================
+PREGUNTA 32 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿De qué manera el colaborador reacciona frente al cambio o los retos de su actividad productiva?
+OPCIONES DE RESPUESTA (6):
+  - Opcion 139 | Estado: ACTIVA | Peso: 1
+    Plantea soluciones a los problemas con una mirada transversal de la organización
+  - Opcion 140 | Estado: ACTIVA | Peso: 2
+    Reconoce los cambios y desafíos que se presentan en la labor y se desempeña propositivamente frente a ellos
+  - Opcion 141 | Estado: ACTIVA | Peso: 3
+    Innova soluciones a los retos que se le presentan con un seguimiento a su ejecución y mejora
+  - Opcion 142 | Estado: ACTIVA | Peso: 4
+    Se le reconoce por su forma de actuar alternativamente frente a lo nuevo, dando cuenta de la proactividad y la tendencia a la mejora
+  - Opcion 143 | Estado: ACTIVA | Peso: 5
+    Anticipa las situaciones de cambio para aportar soluciones creativas, que mejoren los resultados de la labor
+  - Opcion 144 | Estado: ACTIVA | Peso: 6
+    Diseña de forma permanente soluciones y mejoras con una actitud constructiva y divergente de las posibilidades, para asumir propositivamente los nuevos retos
+
+==============================================================================
+PREGUNTA 33 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿De qué forma el colaborador se destaca en el cumplimiento de las metas individuales y organizacionales?
+OPCIONES DE RESPUESTA (6):
+  - Opcion 145 | Estado: ACTIVA | Peso: 1
+    Potencializa las fortalezas y gestiona las debilidades de su cargo y de la organización.
+  - Opcion 146 | Estado: ACTIVA | Peso: 2
+    Elabora planes y programas en pro del desarrollo organizacional apuntando a resultados destacados.
+  - Opcion 147 | Estado: ACTIVA | Peso: 3
+    Identifica las necesidades individuales y colectivas para sobrepasar los resultados y expectativas.
+  - Opcion 148 | Estado: ACTIVA | Peso: 4
+    Controla los procedimientos a su cargo y propone nuevos alcances para la mejora de los resultados integrales.
+  - Opcion 149 | Estado: ACTIVA | Peso: 5
+    Ejecuta estratégicamente las actividades y retos del cargo contribuyendo con la ventaja competitiva.
+  - Opcion 150 | Estado: ACTIVA | Peso: 6
+    Visualiza y construye con el equipo de manera sinérgica, propuestas destacables que responden a las necesidades intra y extralaborales.
+
+==============================================================================
+PREGUNTA 34 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo el colaborador adapta su trabajo para dar una respuesta inmediata a las necesidades propias de su labor y la de la organización?
+OPCIONES DE RESPUESTA (6):
+  - Opcion 151 | Estado: ACTIVA | Peso: 1
+    Entrega con puntualidad las tareas que le demanda su líder y su cargo.
+  - Opcion 152 | Estado: ACTIVA | Peso: 2
+    Entrega con anticipación los compromisos que se le delegan.
+  - Opcion 153 | Estado: ACTIVA | Peso: 3
+    Se evidencia un buen uso del recurso del tiempo en las entregas y responsabilidades.
+  - Opcion 154 | Estado: ACTIVA | Peso: 4
+    Optimiza el tiempo, las demandas y los procedimientos para aportar resultados de calidad.
+  - Opcion 155 | Estado: ACTIVA | Peso: 5
+    Simplifica los procedimientos y planificaciones rígidas para ejecutarlos de una forma más oportuna.
+  - Opcion 156 | Estado: ACTIVA | Peso: 6
+    Desarrolla metodologías agiles, reestructurando lo planificado para agregar el valor esencial y facilitar una respuesta más eficiente con el equipo.
+
+==============================================================================
+PREGUNTA 35 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo contribuyo a fortalecer las relaciones académicas institucionales orientadas a resultados integrales?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 157 | Estado: ACTIVA | Peso: 0.25
+    Participo en la comunidad académica integrando los valores institucionales en mi actuar
+  - Opcion 158 | Estado: ACTIVA | Peso: 0.5
+    Articulo acciones con actores institucionales para el cumplimiento de objetivos comunes
+  - Opcion 159 | Estado: ACTIVA | Peso: 0.75
+    Promuevo el intercambio de saberes que fortalece los procesos institucionales
+  - Opcion 160 | Estado: ACTIVA | Peso: 1
+    Oriento dinámicas institucionales que consolidan relaciones de fraternidad académica
+
+==============================================================================
+PREGUNTA 36 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo gestiono las relaciones del equipo para aportar al cumplimiento de los objetivos institucionales?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 161 | Estado: ACTIVA | Peso: 0.25
+    Reconozco el propósito institucional orientando el trabajo del equipo
+  - Opcion 162 | Estado: ACTIVA | Peso: 0.5
+    Gestiono el equipo articulando acciones con la misión institucional
+  - Opcion 163 | Estado: ACTIVA | Peso: 0.75
+    Facilito espacios de intercambio que fortalecen el aprendizaje colectivo
+  - Opcion 164 | Estado: ACTIVA | Peso: 1
+    Articulo el trabajo del equipo con actores académicos para resultados institucionales
+
+==============================================================================
+PREGUNTA 37 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporto a la construcción de relaciones académicas alineadas con la cultura institucional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 165 | Estado: ACTIVA | Peso: 0.25
+    Reconozco la cultura institucional integrándola en mi trabajo cotidiano
+  - Opcion 166 | Estado: ACTIVA | Peso: 0.5
+    Aplico acciones en mi función que favorecen la mejora de los procesos institucionales
+  - Opcion 167 | Estado: ACTIVA | Peso: 0.75
+    Integro principios institucionales en mis relaciones laborales
+  - Opcion 168 | Estado: ACTIVA | Peso: 1
+    Fortalezco las relaciones laborales a partir de los principios institucionales
+
+==============================================================================
+PREGUNTA 38 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporto al clima relacional y al servicio desde sus actividades diarias?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 169 | Estado: ACTIVA | Peso: 0.25
+    Cumplo mis funciones incorporando los valores institucionales en el servicio
+  - Opcion 170 | Estado: ACTIVA | Peso: 0.5
+    Apoyo el trabajo del equipo promoviendo relaciones respetuosas
+  - Opcion 171 | Estado: ACTIVA | Peso: 0.75
+    Ejecuto mis actividades considerando el propósito institucional
+  - Opcion 172 | Estado: ACTIVA | Peso: 1
+    Favorezco relaciones cordiales en la atención a la comunidad
+
+==============================================================================
+PREGUNTA 39 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo gestiono la planificación institucional integrando la estrategia, los procesos y la visión de futuro?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 173 | Estado: ACTIVA | Peso: 0.25
+    Direcciono la estrategia institucional a través de planes articulados que orientan el desarrollo universitario
+  - Opcion 174 | Estado: ACTIVA | Peso: 0.5
+    Tomo decisiones considerando escenarios institucionales que favorecen el futuro de la universidad
+  - Opcion 175 | Estado: ACTIVA | Peso: 0.75
+    Articulo la visión institucional con los procesos organizacionales para fortalecer la gestión
+  - Opcion 176 | Estado: ACTIVA | Peso: 1
+    Aseguro el seguimiento de la estrategia alineando procesos y recursos institucionales
+
+==============================================================================
+PREGUNTA 40 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo desarrollo la planificación del equipo alineada con la estrategia institucional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 177 | Estado: ACTIVA | Peso: 0.25
+    Analizo escenarios institucionales para orientar la planificación del equipo
+  - Opcion 178 | Estado: ACTIVA | Peso: 0.5
+    Desarrollo planes del equipo asegurando seguimiento a los resultados
+  - Opcion 179 | Estado: ACTIVA | Peso: 0.75
+    Gestiono los procesos del equipo mediante seguimiento estructurado
+  - Opcion 180 | Estado: ACTIVA | Peso: 1
+    Impulso acciones del equipo alineadas con la estrategia institucional
+
+==============================================================================
+PREGUNTA 41 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporto a la ejecución de planes que favorecen el desarrollo institucional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 181 | Estado: ACTIVA | Peso: 0.25
+    Reconozco las funciones sustantivas integrándolas en mi gestión diaria
+  - Opcion 182 | Estado: ACTIVA | Peso: 0.5
+    Elaboro planes de trabajo alineados con los objetivos institucionales
+  - Opcion 183 | Estado: ACTIVA | Peso: 0.75
+    Analizo información del proceso para apoyar decisiones operativas
+  - Opcion 184 | Estado: ACTIVA | Peso: 1
+    Desarrollo acciones que fortalecen los procesos institucionales desde mi rol
+
+==============================================================================
+PREGUNTA 42 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo contribuyor a la ejecución de los planes institucionales desde su rol operativo?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 185 | Estado: ACTIVA | Peso: 0.25
+    Ejecuto mis actividades alineándolas con los planes institucionales definidos
+  - Opcion 186 | Estado: ACTIVA | Peso: 0.5
+    Apoyo la ejecución de procesos conforme a los lineamientos establecidos
+  - Opcion 187 | Estado: ACTIVA | Peso: 0.75
+    Ajusto mi trabajo a los procedimientos definidos para el proceso
+  - Opcion 188 | Estado: ACTIVA | Peso: 1
+    Desarrollo tareas operativas que contribuyen al cumplimiento del proceso
+
+==============================================================================
+PREGUNTA 43 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo gestiono el bienestar de las personas, los procesos y el trabajo para favorecer el desarrollo organizacional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 189 | Estado: ACTIVA | Peso: 0.25
+    Lidero el equipo promoviendo coherencia entre el bienestar de las personas y los resultados del trabajo
+  - Opcion 190 | Estado: ACTIVA | Peso: 0.5
+    Promuevo desafíos en el equipo orientados al desarrollo y desempeño
+  - Opcion 191 | Estado: ACTIVA | Peso: 0.75
+    Desarrollo el equipo mediante prácticas que fortalecen el aprendizaje organizacional
+  - Opcion 192 | Estado: ACTIVA | Peso: 1
+    Fomento el desempeño del equipo articulando participación con resultados
+
+==============================================================================
+PREGUNTA 44 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo gestiono el cuidado del equipo equilibrando desempeño y bienestar en los procesos?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 193 | Estado: ACTIVA | Peso: 0.25
+    Integro los valores institucionales en la gestión del equipo para fortalecer las relaciones laborales
+  - Opcion 194 | Estado: ACTIVA | Peso: 0.5
+    Genero apoyo en el equipo a partir del reconocimiento de fortalezas individuales
+  - Opcion 195 | Estado: ACTIVA | Peso: 0.75
+    Acompaño al equipo ajustando las acciones del proceso según sus necesidades
+  - Opcion 196 | Estado: ACTIVA | Peso: 1
+    Promuevo el equilibrio del equipo gestionando las demandas laborales y personales
+
+==============================================================================
+PREGUNTA 45 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporto al cuidado de las relaciones y los procesos desde su rol profesional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 197 | Estado: ACTIVA | Peso: 0.25
+    Reconozco al otro desde el respeto en las relaciones laborales
+  - Opcion 198 | Estado: ACTIVA | Peso: 0.5
+    Genero relaciones laborales basadas en diálogo y respeto por la diversidad
+  - Opcion 199 | Estado: ACTIVA | Peso: 0.75
+    Promuevo espacios de interacción que favorecen relaciones respetuosas
+  - Opcion 200 | Estado: ACTIVA | Peso: 1
+    Actúo promoviendo relaciones armónicas en el entorno laboral
+
+==============================================================================
+PREGUNTA 46 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporto al cuidado en el trato y en la gestión del servicio desde sus actividades diarias?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 201 | Estado: ACTIVA | Peso: 0.25
+    Aplico el respeto en las relaciones laborales en coherencia con los valores institucionales
+  - Opcion 202 | Estado: ACTIVA | Peso: 0.5
+    Integro la convivencia institucional en la atención a personas y procesos
+  - Opcion 203 | Estado: ACTIVA | Peso: 0.75
+    Ejecuto mis actividades promoviendo un trato humanizado en el servicio
+  - Opcion 204 | Estado: ACTIVA | Peso: 1
+    Fortalezco el servicio mediante el cuidado en la atención a usuarios internos y externos
+
+==============================================================================
+PREGUNTA 47 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo oriento la gestión institucional para asegurar el logro de resultados con calidad y oportunidad?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 205 | Estado: ACTIVA | Peso: 0.25
+    Oriento el trabajo del equipo articulando capacidades hacia el logro de resultados institucionales
+  - Opcion 206 | Estado: ACTIVA | Peso: 0.5
+    Gestiono los procesos institucionales asegurando cumplimiento en tiempo y forma
+  - Opcion 207 | Estado: ACTIVA | Peso: 0.75
+    Promuevo la innovación en los procesos incorporando métodos que optimizan los resultados
+  - Opcion 208 | Estado: ACTIVA | Peso: 1
+    Impulso estrategias institucionales integrándolas en la gestión para fortalecer los resultados
+
+==============================================================================
+PREGUNTA 48 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo gestiono mi equipo para alcanzar resultados alineados con la estrategia institucional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 209 | Estado: ACTIVA | Peso: 0.25
+    Gestiono el equipo orientando su desempeño hacia los resultados del proceso a cargo
+  - Opcion 210 | Estado: ACTIVA | Peso: 0.5
+    Dirijo el equipo asegurando cumplimiento de objetivos en el proceso
+  - Opcion 211 | Estado: ACTIVA | Peso: 0.75
+    Alineo las acciones del equipo con la estrategia institucional
+  - Opcion 212 | Estado: ACTIVA | Peso: 1
+    Promuevo la mejora continua en el equipo como base para el logro de resultados
+
+==============================================================================
+PREGUNTA 49 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporto a los resultados institucionales desde la gestión de sus funciones?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 213 | Estado: ACTIVA | Peso: 0.25
+    Ejecuto las funciones bajo mi responsabilidad orientándolas al logro de resultados del proceso
+  - Opcion 214 | Estado: ACTIVA | Peso: 0.5
+    Desarrollo mis actividades asegurando cumplimiento de metas del proceso
+  - Opcion 215 | Estado: ACTIVA | Peso: 0.75
+    Incorporo la estrategia institucional en el desarrollo de mi trabajo
+  - Opcion 216 | Estado: ACTIVA | Peso: 1
+    Propongo mejoras en los procesos que fortalecen los resultados del área
+
+==============================================================================
+PREGUNTA 50 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo contribuyo al logro de resultados desde la ejecución de sus actividades operativas?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 217 | Estado: ACTIVA | Peso: 0.25
+    Organizo mis actividades considerando las prioridades del proceso
+  - Opcion 218 | Estado: ACTIVA | Peso: 0.5
+    Ejecuto mis tareas cumpliendo los procedimientos establecidos
+  - Opcion 219 | Estado: ACTIVA | Peso: 0.75
+    Mantengo la calidad en la ejecución de las actividades asignadas
+  - Opcion 220 | Estado: ACTIVA | Peso: 1
+    Propongo ajustes en mis actividades que mejoran la eficiencia del proceso
+
+==============================================================================
+PREGUNTA 51 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo impulso la transformación institucional integrando la visión de futuro con el desarrollo organizacional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 221 | Estado: ACTIVA | Peso: 0.25
+    Identifico necesidades de cambio institucional considerando el aprendizaje organizacional
+  - Opcion 222 | Estado: ACTIVA | Peso: 0.5
+    Planifico acciones de transformación orientadas a la mejora institucional sostenible
+  - Opcion 223 | Estado: ACTIVA | Peso: 0.75
+    Ejecuto iniciativas institucionales que impulsan innovación y desarrollo organizacional
+  - Opcion 224 | Estado: ACTIVA | Peso: 1
+    Direcciono la transformación institucional promoviendo adaptación en los procesos organizacionales
+
+==============================================================================
+PREGUNTA 52 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo facilito procesos de cambio en el equipo en función de las necesidades institucionales?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 225 | Estado: ACTIVA | Peso: 0.25
+    Identifico oportunidades de mejora en los procesos a partir del análisis del entorno institucional
+  - Opcion 226 | Estado: ACTIVA | Peso: 0.5
+    Promuevo la adaptación del equipo frente a cambios institucionales
+  - Opcion 227 | Estado: ACTIVA | Peso: 0.75
+    Planifico acciones de mejora alineadas con la transformación institucional
+  - Opcion 228 | Estado: ACTIVA | Peso: 1
+    Implemento iniciativas de cambio que fortalecen el desempeño del equipo
+
+==============================================================================
+PREGUNTA 53 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporto a la mejora y transformación de los procesos desde su rol?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 229 | Estado: ACTIVA | Peso: 0.25
+    Identifico oportunidades de mejora en los procesos a mi cargo desde el análisis del trabajo
+  - Opcion 230 | Estado: ACTIVA | Peso: 0.5
+    Aplico acciones que favorecen la adaptación de los procesos ante cambios institucionales
+  - Opcion 231 | Estado: ACTIVA | Peso: 0.75
+    Planifico actividades que contribuyen a la mejora institucional
+  - Opcion 232 | Estado: ACTIVA | Peso: 1
+    Ejecuto acciones que impulsan la innovación en los procesos bajo mi responsabilidad
+
+==============================================================================
+PREGUNTA 54 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo contribuyo al mejoramiento de los procesos desde las actividades operativas?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 233 | Estado: ACTIVA | Peso: 0.25
+    Identifico oportunidades de mejora en las actividades operativas asignadas
+  - Opcion 234 | Estado: ACTIVA | Peso: 0.5
+    Ajusto mis actividades conforme a los cambios definidos en los procesos
+  - Opcion 235 | Estado: ACTIVA | Peso: 0.75
+    Ejecuto acciones asignadas que hacen parte de procesos de mejora
+  - Opcion 236 | Estado: ACTIVA | Peso: 1
+    Propongo ajustes en mis tareas que favorecen la mejora de los procesos
+
+==============================================================================
+PREGUNTA 55 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo impulso la colaboración institucional para fortalecer los resultados y la articulación organizacional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 237 | Estado: ACTIVA | Peso: 0.25
+    Identifico oportunidades de colaboración entre actores institucionales orientadas al logro de objetivos
+  - Opcion 238 | Estado: ACTIVA | Peso: 0.5
+    Diseño estrategias que integran equipos para el logro de metas institucionales
+  - Opcion 239 | Estado: ACTIVA | Peso: 0.75
+    Desarrollo iniciativas conjuntas con otros líderes para fortalecer la gestión institucional
+  - Opcion 240 | Estado: ACTIVA | Peso: 1
+    Implemento mecanismos de colaboración que fortalecen la articulación institucional
+
+==============================================================================
+PREGUNTA 56 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo promuevo el trabajo colaborativo del equipo orientado al logro de resultados comunes?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 241 | Estado: ACTIVA | Peso: 0.25
+    Participo en el trabajo del equipo integrando diferentes perspectivas para el logro de objetivos
+  - Opcion 242 | Estado: ACTIVA | Peso: 0.5
+    Fortalezco el equipo mediante una comunicación orientada a metas compartidas
+  - Opcion 243 | Estado: ACTIVA | Peso: 0.75
+    Promuevo la participación del equipo en la construcción de soluciones
+  - Opcion 244 | Estado: ACTIVA | Peso: 1
+    Impulso el trabajo colaborativo desde los principios institucionales
+
+==============================================================================
+PREGUNTA 57 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo aporto al trabajo colaborativo para el logro de objetivos del equipo?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 245 | Estado: ACTIVA | Peso: 0.25
+    Construyo relaciones laborales basadas en confianza y apoyo mutuo
+  - Opcion 246 | Estado: ACTIVA | Peso: 0.5
+    Escucho los aportes del equipo para construir acuerdos de trabajo
+  - Opcion 247 | Estado: ACTIVA | Peso: 0.75
+    Organizo el trabajo considerando las fortalezas del equipo para alcanzar resultados
+  - Opcion 248 | Estado: ACTIVA | Peso: 1
+    Apoyo al equipo promoviendo la cooperación en el desarrollo de tareas
+
+==============================================================================
+PREGUNTA 58 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿Cómo contribuyo al trabajo colectivo desde sus actividades y relaciones diarias?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 249 | Estado: ACTIVA | Peso: 0.25
+    Identifico el rol de los compañeros articulando el trabajo hacia objetivos comunes
+  - Opcion 250 | Estado: ACTIVA | Peso: 0.5
+    Coopero en la ejecución de tareas para el logro de metas compartidas
+  - Opcion 251 | Estado: ACTIVA | Peso: 0.75
+    Organizo mis actividades conciliando las prioridades del equipo y del proceso
+  - Opcion 252 | Estado: ACTIVA | Peso: 1
+    Integro mis actividades con otras áreas para contribuir a los resultados del proceso
+
+==============================================================================
+PREGUNTA 59 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida el diseño del curso evidencia coherencia entre resultados de aprendizaje, actividades y evaluación?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 253 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 254 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 255 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 256 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 60 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida el sistema de evaluación del curso presenta criterios claros, definidos y comprensibles para el estudiante?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 257 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 258 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 259 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 260 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 61 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida el docente desarrolla las actividades del curso de acuerdo con lo planificado, evidenciando uso de metodologías activas?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 261 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 262 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 263 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 264 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 62 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida el docente comunica de forma clara las actividades, expectativas y criterios durante el desarrollo del curso?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 265 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 266 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 267 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 268 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 63 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida el docente realiza ajustes pertinentes en función del desarrollo del grupo y del proceso de aprendizaje?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 269 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 270 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 271 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 272 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 64 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida las evaluaciones aplicadas corresponden a los resultados de aprendizaje definidos?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 273 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 274 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 275 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 276 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 65 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida la retroalimentación brindada al estudiante es clara, oportuna y orientada a la mejora?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 277 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 278 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 279 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 280 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 66 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida el docente analiza los resultados del curso para identificar logros y dificultades del aprendizaje?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 281 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 282 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 283 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 284 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 67 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida el docente propone o implementa acciones de mejora a partir de los resultados obtenidos?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 285 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 286 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 287 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 288 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 68 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida el docente cumple con la entrega oportuna de los requerimientos académicos del curso?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 289 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 290 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 291 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 292 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 69 | Estado: ACTIVA | Peso: 1
+Enunciado: ¿En qué medida el docente participa en espacios de interlocución académica y atiende la retroalimentación institucional?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 293 | Estado: ACTIVA | Peso: 0
+    No evidencia: No existen registros, productos o comportamientos verificables asociados al criterio
+  - Opcion 294 | Estado: ACTIVA | Peso: 2
+    Parcial: Existe evidencia puntual, pero es inconsistente, incompleta o no sistemática
+  - Opcion 295 | Estado: ACTIVA | Peso: 4
+    Adecuada: La evidencia es consistente, verificable y cumple con los criterios definidos
+  - Opcion 296 | Estado: ACTIVA | Peso: 5
+    Destacada: La evidencia es consistente, sistemática y además genera valor agregado (mejora, innovación o transferencia)
+
+==============================================================================
+PREGUNTA 70 | Estado: ACTIVA | Peso: 1
+Enunciado: Cuéntame una situación en la que acompañaste a un estudiante en la identificación de sus motivaciones, habilidades y/o áreas de mejora, incidiendo en su proyecto de vida profesional y personal. ¿Cómo evidenciaste que aquella situación tuvo un efecto real?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 298 | Estado: ACTIVA | Peso: 0.25
+    Propicia situaciones donde los estudiantes identifican sus motivaciones e intereses, fomentando la reflexión sobre sus habilidades y áreas de mejora.
+  - Opcion 299 | Estado: ACTIVA | Peso: 0.25
+    Acompaña a los estudiantes en la articulación de sus motivaciones e intereses con sus habilidades, para la identificación de un propósito de vida que aporte a la construcción de su proyecto de vida.
+  - Opcion 300 | Estado: ACTIVA | Peso: 0.75
+    Implementa estrategias formativas orientadas a fortalecer el autoconocimiento y la toma de decisiones consciente, fundamentales para el desarrollo del proyecto de vida.
+  - Opcion 301 | Estado: ACTIVA | Peso: 1
+    Brinda retroalimentación continua para que el proyecto de vida y la toma de decisiones sean coherentes con las motivaciones, habilidades y las diferentes realidades de los estudiantes.
+
+==============================================================================
+PREGUNTA 71 | Estado: ACTIVA | Peso: 1
+Enunciado: Cuéntame una situación en la que hayas implementado una estrategia de enseñanza en el aula que haya promovido el pensamiento crítico, la creatividad y/o la resolución de problemas de tus estudiantes. ¿Cuál fue el efecto logrado?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 303 | Estado: ACTIVA | Peso: 0.25
+    Gestiona un ambiente donde se valoran y desarrollan iniciativas innovadoras, involucrando activamente a los estudiantes para que asuman los desafíos con una actitud propositiva hacia la búsqueda de la innovación y mejoramiento continuo.
+  - Opcion 304 | Estado: ACTIVA | Peso: 0.5
+    Diseña estrategias que impulsan la innovación y la aplicación del conocimiento en situaciones reales, promoviendo el intercambio de ideas para un aprendizaje significativo.
+  - Opcion 305 | Estado: ACTIVA | Peso: 0.75
+    Aplica metodologías activas y experienciales para optimizar el proceso de enseñanza y aprendizaje, impulsando la autonomía, el pensamiento crítico y la colaboración ética en la resolución de desafíos.
+  - Opcion 306 | Estado: ACTIVA | Peso: 1
+    Evalúa el impacto de las estrategias innovadoras implementadas en contextos reales, incorporando procesos de retroalimentación y mejora continua que permitan ajustar y transformar las experiencias de aprendizaje, promoviendo la pertinencia en contextos dinámicos.
+
+==============================================================================
+PREGUNTA 72 | Estado: ACTIVA | Peso: 1
+Enunciado: Cuéntame una situación específica en la que hayas impulsado el desarrollo de habilidades interpersonales de colaboración, inclusión, diversidad o cuidado del otro entre tus estudiantes o con actores externos al entorno académico. ¿Cómo facilitaste esa interacción y qué resultados observaste en el trabajo en equipo?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 308 | Estado: ACTIVA | Peso: 0.25
+    Propicia espacios donde se practica la comunicación respetuosa y la escucha activa en diferentes contextos académicos.
+  - Opcion 309 | Estado: ACTIVA | Peso: 0.5
+    Fortalece la capacidad para expresar ideas con claridad, resolver conflictos y desarrollar relaciones interpersonales empáticas en distintos contextos.
+  - Opcion 310 | Estado: ACTIVA | Peso: 0.75
+    Impulsa la creación de vínculos que promuevan la colaboración en distintos espacios, desde el aula hasta la comunidad, fomentando el respeto por la diversidad y la responsabilidad social.
+  - Opcion 311 | Estado: ACTIVA | Peso: 1
+    Construye vínculos significativos dentro y fuera del entorno académico, creando redes de apoyo, colaboración y sentido de pertenencia institucional, basado en el respeto por la diversidad, la responsabilidad y el compromiso por el cuidado del otro.
+
+==============================================================================
+PREGUNTA 73 | Estado: ACTIVA | Peso: 1
+Enunciado: Cuéntame una situación específica en la que hayas integrado principios de sostenibilidad y responsabilidad social en tus actividades docentes, vinculando a los estudiantes con los retos de su entorno. ¿Cómo orientaste la actividad y qué impacto o compromiso observaste en el aprendizaje de los estudiantes?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 313 | Estado: ACTIVA | Peso: 0.25
+    Incluye en su ejercicio profesional prácticas relacionadas con la ciudadanía, el cuidado ambiental y la responsabilidad social, como elementos clave en la formación integral de las personas.
+  - Opcion 314 | Estado: ACTIVA | Peso: 0.5
+    Promueve la autorreflexión sobre el impacto de la sociedad en la casa común (Planeta) e incorpora de manera intencionada los principios de ciudadanía y equidad bajo los pilares de sostenibilidad en los niveles social, ambiental y económico para integrar estos principios en las prácticas formativas
+  - Opcion 315 | Estado: ACTIVA | Peso: 0.75
+    Desarrolla propuestas pedagógicas orientadas a la reflexión y el compromiso con la transformación social, ambiental y económica, integrando los pilares de sostenibilidad que respondan a las necesidades del contexto, desde un enfoque crítico para la formación ciudadana.
+  - Opcion 316 | Estado: ACTIVA | Peso: 1
+    Construye redes con comunidades y actores sociales, involucrando a la comunidad bonaventuriana en las dinámicas reales con un enfoque de sostenibilidad, para fomentar una cultura de responsabilidad compartida hacia la transformación y el impacto colectivo.
+
+==============================================================================
+PREGUNTA 74 | Estado: ACTIVA | Peso: 1
+Enunciado: Mencióname una situación en la que hayas aplicado una estrategia pedagógica diseñada para despertar la curiosidad, el cuestionamiento y la creatividad, dirigidas hacia la búsqueda de soluciones en problemas contextuales. ¿Cómo respondieron ante el reto y qué soluciones o ideas innovadoras generaron?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 318 | Estado: ACTIVA | Peso: 0.25
+    Presenta situaciones reales y contextuales que permiten formular preguntas orientadoras, fomentando la curiosidad, el análisis crítico y reflexivo, así como el intercambio de ideas para una comprensión aplicada y significativa del conocimiento.
+  - Opcion 319 | Estado: ACTIVA | Peso: 0.5
+    Promueve la discusión crítica sobre problemáticas del área del conocimiento y su aplicación contextual, a través del análisis y el diálogo interdisciplinar que permitan la toma de decisiones creativas e integrales.
+  - Opcion 320 | Estado: ACTIVA | Peso: 0.75
+    Involucra a los estudiantes en experiencias cuestionadoras donde se activan el pensamiento crítico, sistémico y creativo en situaciones reales, buscando la conexión entre experiencias concretas y saberes para la generación de soluciones colaborativas e innovadoras.
+  - Opcion 321 | Estado: ACTIVA | Peso: 1
+    Integra personas con diversas disciplinas y estilos de pensamiento en la creación de soluciones a problemas complejos y contextuales, impulsando la aplicación autónoma del conocimiento en el desarrollo de intervenciones éticas, mensurables y viables con pertinencia académica e impacto social.
+
+==============================================================================
+PREGUNTA 75 | Estado: ACTIVA | Peso: 1
+Enunciado: Cuéntame una experiencia reciente en la que hayas integrado una tecnología emergente (como IA, herramientas analíticas o plataformas digitales) en tus actividades académicas. ¿De qué manera la articulaste con los resultados de aprendizaje y qué impacto tuvo en la clase?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 323 | Estado: ACTIVA | Peso: 0.25
+    Explora herramientas digitales y tecnologías emergentes para facilitar los procesos de enseñanza y aprendizaje, apropiándose de sus beneficios en el contexto de su área de conocimiento.
+  - Opcion 324 | Estado: ACTIVA | Peso: 0.5
+    Articula tecnologías emergentes de manera responsable, dinamizando las experiencias de enseñanza y aprendizaje de forma continua y flexible.
+  - Opcion 325 | Estado: ACTIVA | Peso: 0.75
+    Potencia aprendizajes autónomos y flexibles al integrar tecnologías emergentes de forma estratégica con un uso pedagógico y responsable de redes, inteligencia artificial, analítica de datos y demás tecnologías en contextos cambiantes, favoreciendo procesos pedagógicos inclusivos.
+  - Opcion 326 | Estado: ACTIVA | Peso: 1
+    Gestiona ambientes de aprendizaje innovadores mediante el uso ético y estratégico de tecnologías emergentes, integrando prácticas pedagógicas interdisciplinarias para resolver problemas complejos, que le permitan fortalecer el desempeño docente y crear redes de aprendizaje digital conectadas con el mundo.
+
+==============================================================================
+PREGUNTA 76 | Estado: ACTIVA | Peso: 1
+Enunciado: Cuéntame una situación en la que hayas diseñado una evaluación que pueda evidenciar los aprendizajes de forma aplicada o experiencial. ¿Cómo monitoreaste el progreso de los estudiantes durante la actividad y qué ajustes realizaste para asegurar su mejora continua?
+OPCIONES DE RESPUESTA (4):
+  - Opcion 328 | Estado: ACTIVA | Peso: 0.25
+    Explora diversas estrategias evaluativas que permitan hacer seguimiento a los procesos de enseñanza y aprendizaje en coherencia con los resultados planeados.
+  - Opcion 329 | Estado: ACTIVA | Peso: 0.5
+    Integra los procesos de evaluación al proceso de formación para fortalecer el desarrollo de competencias a nivel personal y profesional, evidenciando el aprendizaje en contextos reales y retroalimentando el proceso de forma oportuna.
+  - Opcion 330 | Estado: ACTIVA | Peso: 0.75
+    Emplea criterios de evaluación contextualizados acordes con los resultados de aprendizaje, las características y necesidades del grupo, monitoreando permanentemente el aprendizaje en acción, para la mejora de los procesos académicos y desempeño docente.
+  - Opcion 331 | Estado: ACTIVA | Peso: 1
+    Asume la evaluación como una práctica reflexiva, permanente y crítica en el proceso de formación, integrando la auto, hetero y coevaluación, para el desarrollo autónomo y profesional de los estudiantes, así como de su propia práctica docente.

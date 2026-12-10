@@ -1,0 +1,138 @@
+PERMISOS POR ROL
+
+Fecha: 13 de noviembre de 2026
+Estado: matriz aplicada en menú y rutas; pendiente validar con cuentas del entorno.
+
+OBJETIVO
+
+Definir quién puede ver cada sección del menú. Todos los roles conservan el
+resto del menú; las excepciones son Configuración según el rol y Equipo para
+ESTUDIANTE.
+
+MATRIZ APLICADA
+
+Rol           Resto del menú   Equipo       Configuración
+ADMINISTRADOR Todo             Acceso       Todo
+RRHH          Todo             Acceso       Todo
+GESTION       Todo             Acceso       Evaluaciones y Chatbot
+LIDER         Todo             Acceso       Sin acceso
+COLABORADOR   Todo             Acceso       Sin acceso
+ESTUDIANTE    Todo             Sin acceso   Sin acceso
+DOCENTE       Todo             Acceso       Sin acceso
+
+"Resto del menú" incluye las secciones operativas, como Gestión del desempeño
+y Gestión del desarrollo. GESTION conserva acceso a todo ese menú y a Equipo;
+su única restricción de menú es que, dentro de Configuración, solo ve
+Evaluaciones y Chatbot. ESTUDIANTE es el único rol al que se le quita Equipo.
+
+En Configuración, GESTION puede usar las operaciones existentes de Evaluaciones
+y de administración de las guías del Chatbot, pero no Usuarios, Unidades,
+Periodos ni Resultados.
+
+El Chatbot administrativo de Configuración es distinto del widget de ayuda:
+los usuarios que tengan permitido evaluar pueden seguir usando el widget en
+el flujo de evaluación, sin por ello poder administrar sus guías.
+La excepción explícita para el menú y las rutas de Equipo es ESTUDIANTE, que
+no debe tener acceso a Equipo.
+
+ALCANCE DE CONFIGURACIÓN
+
+"Todo" para ADMINISTRADOR y RRHH incluye todas las opciones y operaciones del
+menú Configuración:
+
+- Usuarios.
+- Unidades.
+- Periodos.
+- Evaluaciones (categorías, dimensiones, preguntas y respuestas).
+- Chatbot (listar, crear, editar y eliminar las guías de ayuda).
+- Resultados globales y específicos, y sus descargas.
+
+Para GESTION, Configuración incluye únicamente:
+
+- Evaluaciones (categorías, dimensiones, preguntas y respuestas).
+- Chatbot (administración de las guías de ayuda).
+
+CAMBIOS APLICADOS
+
+1. Mantener el resto de las secciones del menú visible para todos los roles
+   indicados en la matriz.
+2. Mostrar Equipo a todos esos roles excepto ESTUDIANTE.
+3. Mostrar Configuración a ADMINISTRADOR y RRHH con todas sus opciones.
+4. Mostrar Configuración a GESTION únicamente con Evaluaciones y Chatbot.
+   Ocultar para GESTION Usuarios, Unidades, Periodos y Resultados.
+5. Autorizar a ADMINISTRADOR y RRHH en todas las rutas de lectura y escritura
+   de Configuración. Autorizar a GESTION solo en las rutas de Evaluaciones y
+   administración del Chatbot. No basta con ocultar enlaces del menú.
+6. Mantener sin acceso a Configuración a LIDER, COLABORADOR, ESTUDIANTE y
+   DOCENTE, también cuando intenten abrir una URL directamente.
+7. Ocultar Equipo a ESTUDIANTE y proteger en el servidor las rutas
+   `/mi_equipo` y `/editar_equipo/<usuario_id>` para impedir el acceso directo.
+8. Usar los roles de la sesión (`user_rol`) con los nombres oficiales:
+   ADMINISTRADOR, RRHH, GESTION, LIDER, COLABORADOR, ESTUDIANTE y DOCENTE.
+
+REGLA OBLIGATORIA: PROTEGER LAS RUTAS
+
+Ocultar un enlace del menú no impide que alguien abra su URL directamente.
+Cada ruta debe validar en el servidor que la sesión esté autenticada y que el
+rol tenga permiso para esa acción antes de mostrar información o procesar
+cambios.
+
+- En Configuración, proteger todos los endpoints GET y POST de cada módulo,
+  incluidos crear, editar, eliminar y descargar.
+- ADMINISTRADOR y RRHH pueden acceder a todas esas rutas; GESTION solo a las
+  rutas de Evaluaciones y Chatbot; los demás roles deben ser rechazados.
+- En Equipo, rechazar a ESTUDIANTE en `/mi_equipo` y
+  `/editar_equipo/<usuario_id>`, incluso si escribe esas direcciones
+  directamente.
+- Aplicar la validación también a rutas con identificadores y peticiones
+  directas; no confiar en enlaces ocultos ni en controles del navegador.
+- Usar `login_required` y `roles_required()` como guardas del servidor. Según
+  el comportamiento actual de `roles_required()`, un rol no autorizado recibe
+  la página `errors/404.html` con estado HTTP 404. Una sesión no autenticada
+  sigue redirigiéndose al inicio de sesión.
+
+ESTADO ACTUAL DEL CÓDIGO
+
+- `C:\\python\\sgd\\app\\templates\\layout_base.html` muestra Configuración a ADMINISTRADOR y RRHH
+  con todas las opciones, y a GESTION solo Evaluaciones y Chatbot. Oculta Equipo
+  a ESTUDIANTE.
+- `C:\\python\\sgd\\app\\utils\\auth.py` proporciona `roles_required()`. Cuando el rol no está
+  autorizado, responde con la página HTML `errors/404.html` y estado 404.
+- Las rutas de Usuarios, Unidades, Periodos, Evaluaciones y administración del
+  Chatbot están protegidas según la matriz; RRHH puede usar toda Configuración
+  y GESTION solo Evaluaciones y Chatbot.
+- Las rutas de resultados globales, específicos y sus descargas permiten
+  ADMINISTRADOR y RRHH, pero no GESTION.
+- RRHH también puede abrir resultados individuales desde Usuarios; el acceso
+  normal de Gestión conserva la validación por supervisor.
+- Las rutas de Equipo exigen inicio de sesión y autorizan los roles definidos,
+  excluyendo a ESTUDIANTE incluso al abrir las URL directamente.
+- El volcado `bdsgd.sql` ya contiene el rol GESTION (id 6), y
+  `app/routes/login.py` guarda `usuario.rol.nombre.upper()` en
+  `session['user_rol']`. La definición y carga del rol ya están correctas;
+  falta comprobar que las cuentas activas tengan asignado el rol correcto.
+- El volcado `bdsgd.sql` contiene RRHH (id 7) y la secuencia `roles_id_seq`
+  está sincronizada con ese máximo. El usuario ejecutó la sincronización en
+  PostgreSQL; el volcado también se actualizó para conservar ese estado.
+- El volcado no contiene cuentas con `rol_id = 7`. Asigna RRHH a las cuentas
+  correspondientes en la base activa; este entorno no permite verificar esas
+  asignaciones en la base de datos desplegada.
+
+IMPLEMENTACIÓN Y VALIDACIÓN
+
+- Se actualizaron los permisos de servidor para las rutas GET y POST de
+  Configuración, incluidas las operaciones de creación, edición y eliminación.
+- Se ajustó la descarga individual desde Configuración para permitir también
+  RRHH.
+- Se conservaron las secciones operativas para los roles y se excluyó
+  ESTUDIANTE de Equipo tanto en el menú como en las rutas.
+- Las pruebas automatizadas cubren la visibilidad del menú, el acceso de RRHH
+  y GESTION a sus módulos y el rechazo de ESTUDIANTE en las rutas de Equipo.
+- Las siete pruebas enfocadas de permisos pasan. En la suite completa pasan
+  42 de 45 pruebas; quedan tres fallas ajenas a esta modificación: una
+  expectativa antigua del encabezado `texto` frente a `Observaciones` y dos
+  pruebas de reportes que solicitan rutas antiguas y reciben 404.
+- El rechazo por rol y de resultados individuales no autorizados usa la misma
+  página HTML 404; el manejador conserva el estado HTTP 404.
+- Pendiente: validar en el entorno activo las cuentas asignadas a RRHH y el
+  comportamiento con usuarios reales.

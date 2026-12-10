@@ -1,0 +1,86 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Editar ayuda del Chatbot{% endblock %}
+
+{% block body %}
+<main id="chatbot-edit-main">
+    <div class="cabecera">
+        <h1 class="text-truncate">EDITAR AYUDA DEL CHATBOT</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item active">Configuración</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="contenedor">
+        <div class="card mx-auto shadow chatbot-edit-card" style="max-width: 60rem;">
+            <div class="card-body">
+                <div class="form-group mb-3">
+                    <label for="pregunta">Pregunta de Evaluación</label>
+                    <textarea id="pregunta" class="form-control"  readonly  style="resize: none; height: 100px;"
+                        disabled>Pregunta {{ ayuda.pregunta_evaluaciones_id }}: {{ ayuda.pregunta_evaluacion.texto }}</textarea>
+                </div>
+                <form method="POST" class="chatbot-edit-form">
+                    {{ form.hidden_tag() }}
+                    <div class="chatbot-edit-form-fields">
+                        <div class="form-group mb-3">
+                            {{ form.palabras_clave.label }}
+                            {{ form.palabras_clave(class="form-control", rows="2") }}
+                            {% for error in form.palabras_clave.errors %}<div class="text-danger small">* {{ error }}
+                            </div>{% endfor %}
+                        </div>
+                        <div class="form-group mb-3">
+                            {{ form.explicacion.label }}
+                            {{ form.explicacion(class="form-control", rows="4") }}
+                            {% for error in form.explicacion.errors %}<div class="text-danger small">* {{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="form-group mb-3">
+                            {{ form.orientacion.label }}
+                            {{ form.orientacion(class="form-control", rows="4") }}
+                            {% for error in form.orientacion.errors %}<div class="text-danger small">* {{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="form-group mb-3">
+                            {{ form.activo.label }}
+                            {{ form.activo(class="form-select") }}
+                            {% for error in form.activo.errors %}<div class="text-danger small">* {{ error }}</div>{%
+                            endfor %}
+                        </div>
+                        {# Mostrar los datos de creación solo como referencia; no son campos editables del formulario.
+                        #}
+                        <div class="form-group mb-3">
+                            <label for="created_user">Usuario creador</label>
+                            <input id="created_user" type="text" class="form-control bg-light"
+                                value="{{ usuario_creador.nombre if usuario_creador else 'Usuario no encontrado (ID: ' ~ ayuda.created_user ~ ')' }}"
+                                disabled>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="created_date">Fecha de creación</label>
+                            <input id="created_date" type="text" class="form-control bg-light"
+                                value="{{ ayuda.created_date.strftime('%d/%m/%Y %H:%M') if ayuda.created_date else '' }}"
+                                disabled>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="updated_user">Usuario actualizador</label>
+                            <input id="updated_user" type="text" class="form-control bg-light"
+                                value="{{ usuario_actualizador.nombre if usuario_actualizador else 'Usuario no encontrado (ID: ' ~ ayuda.update_user ~ ')' }}"
+                                disabled>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="updated_date">Fecha de actualización</label>
+                            <input id="updated_date" type="text" class="form-control bg-light"
+                                value="{{ ayuda.updated_date.strftime('%d/%m/%Y %H:%M') if ayuda.updated_date else '' }}"
+                                disabled>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex justify-content-between chatbot-edit-actions">
+                        <a href="{{ url_for('chatbot_bp.listar_ayudas') }}" class="btn btn-secondary"><i
+                                class="fas fa-times"></i> Cancelar</a>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-sync"></i> Actualizar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,270 @@
+EVALUACIÓN DE ESTUDIANTES ESPECÍFICOS
+
+Fecha de implementación: 18 de noviembre de 2026
+
+OBJETIVO
+
+Se implementó una pantalla en el módulo de Desempeño para consultar los
+resultados de las evaluaciones realizadas por estudiantes, agrupados por
+docente y facultad. También se habilitó la descarga de la información en un
+archivo Excel.
+
+FUNCIONALIDADES IMPLEMENTADAS
+
+- Se creó la pantalla de configuración para consultar la evaluación de
+  estudiantes específicos.
+- Se agregó un filtro por facultad y una opción para limpiar el filtro.
+- Se muestran el total de docentes y el total de registros encontrados.
+- Los resultados se agrupan por código de docente.
+- Para cada docente se muestran el nombre, código, facultad, asignaturas,
+  estudiantes inscritos, estudiantes que evaluaron y promedio general.
+- El promedio general se calcula de forma ponderada según la cantidad de
+  estudiantes que evaluaron en cada salón.
+- Cuando no existen resultados, se muestra un mensaje informativo al usuario.
+- Se agregó el botón para descargar los resultados filtrados en formato Excel.
+- El nombre del archivo descargado incluye la facultad seleccionada.
+
+RUTAS IMPLEMENTADAS
+
+- GET /desempeno/configuracion/evaluacion_estudiantes_especificos
+  Muestra la pantalla y permite filtrar los resultados por facultad.
+
+- GET /desempeno/configuracion/evaluacion_estudiantes_especificos/descargar/xlsx
+  Genera y descarga el reporte Excel con los resultados consultados.
+
+PERMISOS Y SEGURIDAD
+
+- Las dos rutas requieren una sesión iniciada.
+- El acceso está limitado a los roles ADMINISTRADOR y RRHH.
+- Los usuarios sin autorización no pueden acceder directamente a las rutas por
+  URL.
+- Si no hay resultados para generar el archivo, el sistema informa la
+  situación y regresa a la pantalla manteniendo la facultad seleccionada.
+
+ARCHIVOS MODIFICADOS Y CREADOS
+
+- C:\python\sgd\app\routes\desempeno.py
+  Se agregó la consulta de datos, la vista de resultados y la ruta de descarga
+  del reporte Excel.
+
+- C:\python\sgd\app\templates\evaluacion_estudiantes\evaluacion_estudiantes.html
+  Se creó la plantilla con el filtro, los indicadores, la tabla de resultados
+  y el botón de descarga.
+
+- C:\python\sgd\app\utils\reportes_exportacion.py
+  Se utilizaron las funciones existentes para generar el archivo Excel y su
+  nombre de descarga.
+
+VALIDACIÓN
+
+- Se verificó que el archivo Python compile correctamente.
+- Se comprobó que Flask registre las dos rutas nuevas.
+- Se verificó que la plantilla se cargue correctamente y que no produzca
+  TemplateNotFound.
+- Se ejecutaron las pruebas disponibles de desempeño; las 2 pruebas pasaron
+  correctamente.
+- El diagnóstico del archivo app/routes/desempeno.py no reportó errores.
+
+RESULTADO
+
+La funcionalidad de evaluación de estudiantes específicos quedó integrada al
+módulo de Configuración del sistema SGD, con consulta por facultad, resumen de
+resultados, control de permisos y exportación a Excel.
+
+
+AMPLIACIÓN: AUTOEVALUACIÓN Y EXPORTACIÓN EN EXCEL
+
+Fecha de actualización: 19 de noviembre de 2026
+
+OBJETIVO DE LA AMPLIACIÓN
+
+Se agregó una pantalla para consultar la información de la tabla
+autoevaluacion y relacionarla con la tabla evaluacion_estudiantes. También se
+incluyeron las autoevaluaciones en el archivo Excel que se descarga desde la
+pantalla de evaluación de estudiantes.
+
+RELACIÓN ENTRE TABLAS
+
+- La tabla autoevaluacion contiene los campos id_docente, tp_doc_id, doc_id y
+  promedio_eval.
+- La tabla evaluacion_estudiantes aporta id_org_aca, facultad, id_docente y
+  nombre del docente.
+- La relación entre ambas tablas se realiza mediante el campo id_docente.
+- La consulta utiliza DISTINCT para evitar filas repetidas cuando un docente
+  tiene varios registros de cursos en evaluacion_estudiantes.
+
+PANTALLA DE AUTOEVALUACIÓN
+
+- Se agregó el modelo Autoevaluacion en app/models/model.py.
+- Se agregó la consulta de autoevaluaciones en app/routes/desempeno.py.
+- Se agregó la ruta GET /desempeno/configuracion/autoevaluacion.
+- La ruta requiere sesión iniciada y los roles ADMINISTRADOR o RRHH.
+- Se adaptó app/templates/evaluacion_estudiantes/autoevaluacion.html.
+- La plantilla utiliza el mismo filtro por facultad de la pantalla de
+  observaciones.
+- La tabla muestra ID ORG ACA, facultad, ID docente, nombre del docente y
+  promedio de autoevaluación.
+- Se corrigieron los enlaces del formulario y del botón Limpiar para que
+  apunten a la ruta de autoevaluación.
+- Cuando no existen registros, se muestra un mensaje informativo.
+
+CORRECCIÓN REALIZADA
+
+Al probar la pantalla se detectó un error de PostgreSQL porque la consulta
+usaba SELECT DISTINCT y ordenaba por autoevaluacion.id sin incluir ese campo
+en el SELECT. Se eliminó ese campo del ORDER BY, conservando el orden por
+facultad, nombre e identificador del docente.
+
+EXPORTACIÓN DE AUTOEVALUACIONES
+
+- Se amplió la función generar_excel_reporte_evaluacion_estudiantes en
+  app/utils/reportes_exportacion.py para recibir los registros de
+  autoevaluaciones.
+- El archivo descargado conserva sus hojas existentes y agrega una hoja
+  llamada Autoevaluaciones.
+- La nueva hoja contiene ID ORG ACA, facultad, ID docente, nombre del docente
+  y promedio de autoevaluación.
+- La hoja incluye autofiltro, encabezado congelado, anchos automáticos y
+  eliminación de registros duplicados.
+- La consulta de autoevaluaciones respeta la facultad seleccionada al generar
+  el archivo.
+
+ESTILO DEL EXCEL
+
+- Las cabeceras de las hojas Observaciones y Autoevaluaciones ahora reutilizan
+  el estilo de la cabecera de la tabla principal de evaluación de estudiantes.
+- Se conserva el mismo color, fuente, alineación y formato visual de la
+  plantilla Excel.
+
+ARCHIVOS ACTUALIZADOS
+
+- app/models/model.py
+  Se agregó el modelo ORM Autoevaluacion.
+
+- app/routes/desempeno.py
+  Se agregó la consulta, la ruta de autoevaluación y el envío de los datos al
+  generador Excel.
+
+- app/templates/evaluacion_estudiantes/autoevaluacion.html
+  Se adaptó la plantilla para mostrar autoevaluaciones y usar el filtro
+  correcto.
+
+- app/utils/reportes_exportacion.py
+  Se agregó la hoja Autoevaluaciones y se unificó el estilo de las cabeceras.
+
+VALIDACIÓN DE LA AMPLIACIÓN
+
+- La consulta de autoevaluaciones se ejecutó correctamente con 170 registros
+  y 28 facultades en la base de datos disponible.
+- Se verificó la compilación de app/routes/desempeno.py,
+  app/models/model.py y app/utils/reportes_exportacion.py.
+- Los diagnósticos del editor no reportaron errores en los archivos
+  modificados.
+- Se comprobó que Flask registre la ruta
+  desempeno_bp.autoevaluacion_configuracion.
+
+RUTAS EXACTAS DE LOS ARCHIVOS
+
+- Bitacora documentada:
+  C:\\python\\sgd\\docs\\Bitacoras 1\\evaluacion_estudiantes.txt
+- Modelo de base de datos:
+  C:\python\sgd\app\models\model.py
+- Rutas Flask:
+  C:\python\sgd\app\routes\desempeno.py
+- Plantilla principal de evaluacion de estudiantes:
+  C:\python\sgd\app\templates\evaluacion_estudiantes\evaluacion_estudiantes.html
+- Plantilla de observaciones:
+  C:\python\sgd\app\templates\evaluacion_estudiantes\observacion.html
+- Plantilla de autoevaluacion:
+  C:\python\sgd\app\templates\evaluacion_estudiantes\autoevaluacion.html
+- Generador de reportes Excel:
+  C:\python\sgd\app\utils\reportes_exportacion.py
+- Plantilla base del archivo Excel:
+  C:\python\sgd\app\static\templates\evaluacion_estudiantes_modelo.xlsx
+- Definicion SQL de las tablas relacionadas:
+  C:\python\sgd\bdsgd.sql
+
+
+ACTUALIZACION: TABLAS INDEPENDIENTES, FILTRO MULTIPLE Y EXPORTACION
+
+Fecha de actualizacion: 20 de noviembre de 2026
+
+TABLAS UTILIZADAS
+
+- Los tres modulos trabajan con tablas independientes:
+  asis_evaluacion, asis_autoevaluacion y asis_observaciones.
+- Se actualizaron los modelos ORM en:
+  C:\python\sgd\app\models\model.py
+- Se eliminaron los JOIN entre las tablas. Cada modulo consulta unicamente
+  su propia tabla.
+- La identificacion comun para mostrar la informacion del docente es
+  instructor_id, pero no existe una relacion de clave foranea entre tablas.
+
+OBSERVACIONES
+
+- La consulta se encuentra en:
+  C:\python\sgd\app\routes\desempeno.py
+- Las observaciones se agrupan por instructor_id.
+- Cada observacion conserva su identificador real usando el campo id de
+  asis_observaciones.
+- La vista muestra una sola fila por docente y permite desplegar el detalle
+  de sus observaciones.
+
+FUNCIONAMIENTO DE LA VISTA
+
+- La tabla principal muestra una sola fila por docente.
+- Se muestra el nombre, ID, facultad y cantidad de observaciones.
+- El boton Ver mas despliega todas las observaciones asociadas al docente.
+- Las observaciones se muestran en una tabla secundaria dentro de un panel
+  desplegable.
+- Si el docente no tiene observaciones, se muestra un mensaje informativo.
+
+FILTRO POR ORGANIZACION ACADEMICA
+
+- Se retiro el filtro por docente.
+- El filtro se realiza unicamente por organizacion academica.
+- Se pueden seleccionar varias organizaciones academicas al mismo tiempo.
+- El filtro multiple se aplica a evaluaciones, observaciones y
+  autoevaluaciones.
+- La descarga Excel conserva todas las organizaciones seleccionadas.
+
+EXPORTACION DE EVALUACIONES
+
+- La descarga se realiza desde el modulo de resultados especificos.
+- El archivo se genera desde:
+  C:\python\sgd\app\utils\reportes_exportacion.py
+- Todas las evaluaciones filtradas se guardan en una sola hoja llamada
+  Evaluaciones.
+- Cada organizacion inicia con su encabezado de ID y descripcion.
+- Debajo del encabezado aparecen todos los docentes, clases y resultados de
+  esa organizacion.
+- El archivo tambien incluye las hojas Observaciones y Autoevaluaciones.
+- Las hojas adicionales respetan las organizaciones academicas seleccionadas.
+
+FORMATO DE PROMEDIOS
+
+- Los promedios se muestran con dos decimales y separador decimal coma.
+- El valor se trunca, no se redondea. Ejemplo:
+  2,79666666666667 se muestra como 2,79.
+- Este formato se aplica en las vistas y en el archivo Excel.
+
+ARCHIVOS ACTUALIZADOS EN ESTE CAMBIO
+
+- Ruta y consultas:
+  C:\python\sgd\app\routes\desempeno.py
+- Tabla de evaluacion de estudiantes:
+  C:\python\sgd\app\templates\evaluacion_estudiantes\evaluacion_estudiantes.html
+- Tabla de observaciones:
+  C:\python\sgd\app\templates\evaluacion_estudiantes\observacion.html
+- Tabla de autoevaluacion:
+  C:\python\sgd\app\templates\evaluacion_estudiantes\autoevaluacion.html
+
+VALIDACION
+
+- Los cuatro archivos modificados no presentan errores en los diagnosticos
+  del editor.
+- Se verifico que la plantilla de observaciones utilice la coleccion agrupada
+  de docentes y no los registros planos repetidos.
+- Se verifico la compilacion de los archivos Python modificados.
+- Se verifico la generacion del Excel con las hojas Evaluaciones,
+  Observaciones y Autoevaluaciones.

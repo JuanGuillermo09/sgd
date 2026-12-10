@@ -1,0 +1,197 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Ayudas del Chatbot{% endblock %}
+{% block css %}
+<style>
+    #modalCrearAyuda .select2-container {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    #modalCrearAyuda .select2-selection--single {
+        height: auto;
+        min-height: 38px;
+    }
+
+    #modalCrearAyuda .select2-selection__rendered,
+    #modalCrearAyuda .select2-results__option {
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    #modalCrearAyuda .select2-selection__rendered {
+        line-height: 1.4 !important;
+        padding-top: 5px !important;
+        padding-bottom: 5px !important;
+    }
+
+    #modalCrearAyuda .select2-results__options {
+        max-height: 240px;
+        overflow-y: auto;
+        scrollbar-color: #2457a7 #e0e5ed;
+        scrollbar-width: thin;
+    }
+
+    /* Chromium y Safari: ancho de la barra de desplazamiento. */
+    #modalCrearAyuda .select2-results__options::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    /* Chromium y Safari: color del carril detrás del control. */
+    #modalCrearAyuda .select2-results__options::-webkit-scrollbar-track {
+        border-radius: 8px;
+        background: #e0e5ed;
+    }
+
+    /* Chromium y Safari: color azul del control que se arrastra. */
+    #modalCrearAyuda .select2-results__options::-webkit-scrollbar-thumb {
+        border: 2px solid #e0e5ed;
+        border-radius: 8px;
+        background: #2457a7;
+    }
+
+    /* Oscurecer el control mientras el cursor está encima. */
+    #modalCrearAyuda .select2-results__options::-webkit-scrollbar-thumb:hover {
+        background: #1b4588;
+    }
+
+    #dataTable td:nth-child(2) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<main>
+    <div class="cabecera">
+        <h1 class="text-truncate">AYUDAS DEL CHATBOT</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item active">Configuración</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="contenedor">
+        {% if form.errors %}
+        <div class="alert alert-danger">Revisa los datos del formulario e inténtalo nuevamente.</div>
+        {% endif %}
+        <div class="modal fade{% if form.errors %} show d-block{% endif %}" id="modalCrearAyuda"
+            data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalCrearAyudaLabel"
+            aria-hidden="{{ 'false' if form.errors else 'true' }}" {% if form.errors %}role="dialog" aria-modal="true"
+            {% endif %}>
+            <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modalCrearAyudaLabel">Agregar ayuda para una pregunta</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form method="POST">
+                            {{ form.hidden_tag() }}
+                            <div class="form-group mb-3">
+                                {{ form.pregunta_evaluaciones_id.label }}
+                                {{ form.pregunta_evaluaciones_id(class="form-select selectsearch w-100") }}
+                                {% for error in form.pregunta_evaluaciones_id.errors %}<div class="text-danger small">*
+                                    {{ error }}</div>{% endfor %}
+                            </div>
+                            <div class="form-group mb-3">
+                                {{ form.palabras_clave.label }}
+                                {{ form.palabras_clave(class="form-control", rows="2", placeholder="Términos opcionales
+                                que ayudarán a encontrar esta guía") }}
+                                {% for error in form.palabras_clave.errors %}<div class="text-danger small">* {{ error
+                                    }}</div>{% endfor %}
+                            </div>
+                            <div class="form-group mb-3">
+                                {{ form.explicacion.label }}
+                                {{ form.explicacion(class="form-control", rows="4") }}
+                                {% for error in form.explicacion.errors %}<div class="text-danger small">* {{ error }}
+                                </div>{% endfor %}
+                            </div>
+                            <div class="form-group mb-3">
+                                {{ form.orientacion.label }}
+                                {{ form.orientacion(class="form-control", rows="4") }}
+                                {% for error in form.orientacion.errors %}<div class="text-danger small">* {{ error }}
+                                </div>{% endfor %}
+                            </div>
+                            <div class="mt-2 d-flex justify-content-between">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i
+                                        class="fas fa-times"></i> Cancelar</button>
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i>
+                                    Guardar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="float-end">
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal"
+                        data-bs-target="#modalCrearAyuda" {% if not form.pregunta_evaluaciones_id.choices %}disabled{%
+                        endif %}>
+                        <i class="fas fa-plus"></i> Crear ayuda
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <table id="dataTable" data-page-length="7" class="table table-hover table-sm small">
+                    <thead>
+                        <tr class="text-center">
+                            <th width="1px">#</th>
+                            <th>Pregunta</th>
+                            <th>Palabras Clave</th>
+                            <th>Explicación</th>
+                            <th>Orientación</th>
+                            <th width="1px">Estado</th>
+                            <th width="1px">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ayuda in ayudas %}
+                        <tr>
+                            <td class="align-middle">{{ ayuda.id }}</td>
+                            <td class="align-middle">Pregunta {{ ayuda.pregunta_evaluaciones_id }}: {{
+                                ayuda.pregunta_evaluacion.texto }}</td>
+                            <td class="align-middle">{{ ayuda.palabras_clave|truncate(100, True) if ayuda.palabras_clave
+                                else '-' }}</td>
+                            <td class="align-middle">{{ ayuda.explicacion|truncate(140, True) }}</td>
+                            <td class="align-middle">{{ ayuda.orientacion|truncate(140, True) }}</td>
+                            <td class="align-middle text-center">
+                                <i class="fas fa-circle text-{{ 'success' if ayuda.activo else 'danger' }}"></i>
+                                <span style="display: none;">{{ 'Activo' if ayuda.activo else 'Inactivo' }}</span>
+                            </td>
+                            <td class="align-middle">
+                                <div class="btn-group" role="group" aria-label="Acciones de ayuda">
+                                    <form method="POST"
+                                        action="{{ url_for('chatbot_bp.eliminar_ayuda', ayuda_id=encode_id(ayuda.id)) }}"
+                                        class="d-inline"
+                                        onsubmit="return confirm('¿Eliminar la ayuda de la Pregunta {{ ayuda.pregunta_evaluaciones_id }}? Esta acción no se puede deshacer.');">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn btn-sm btn-danger"
+                                            aria-label="Eliminar ayuda" title="Eliminar ayuda">
+                                            <i class="fas fa-trash" aria-hidden="true"></i>
+                                        </button>
+                                    </form>
+                                    <a href="{{ url_for('chatbot_bp.editar_ayuda', ayuda_id=encode_id(ayuda.id)) }}"
+                                        class="btn btn-sm btn-warning" aria-label="Editar ayuda">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% if not ayudas %}
+                <p class="text-center text-muted mb-0">Todavía no hay ayudas registradas para el chatbot.</p>
+                {% endif %}
+                {% if not form.pregunta_evaluaciones_id.choices %}
+                <p class="text-muted mt-3 mb-0">No hay preguntas activas sin una ayuda asociada.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

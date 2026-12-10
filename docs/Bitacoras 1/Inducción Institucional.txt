@@ -1,0 +1,75 @@
+BITÁCORA DE REPORTES
+ 
+Herramienta utilizada: Genially
+ 
+============================================================
+FECHA: Martes, 24 de noviembre de 2026
+============================================================
+ 
+PRESENTACIÓN "INDUCCIÓN INSTITUCIONAL"
+ 
+Descripción:
+Se trabajó en la presentación interactiva de Inducción Institucional de la Universidad de San Buenaventura, dirigida a los nuevos colaboradores. Incluye los siguientes apartados:
+- Portada
+- Índice
+- Introducción
+- Justificación
+- Objetivos
+- Estructura del curso (Módulos 1 a 4)
+ 
+Incorporación de la mascota Boni:
+- Se solicitó a un compañero el recurso "Boni Mascota" para implementarlo en la presentación.
+- Se definió que Boni aparezca en cada diapositiva, acompañado de un letrero con un mensaje corto.
+- Se redactaron los textos de los letreros para cada diapositiva:
+  1. Portada: bienvenida a la Universidad de San Buenaventura.
+  2. Índice: invitación a comenzar el recorrido desde la Introducción.
+  3. Introducción: la inducción permite conocer la filosofía, historia y políticas, y generar sentido de pertenencia.
+  4. Justificación: la inducción desde el primer día facilita la adaptación.
+  5. Objetivos: conocer la Universidad y orientar el trabajo según los procesos institucionales, con seguridad y bienestar.
+  6. Estructura del curso: invitación a explorar los 4 módulos.
+- Se revisó el procedimiento para insertar a Boni y el letrero en Genially (subir imagen, agregar bocadillo, agrupar, copiar a las demás diapositivas y animar).
+ 
+Observaciones:
+Solo se realizó la presentación de Inducción Institucional.
+ 
+ 
+============================================================
+FECHA: Miércoles, 25 de noviembre de 2026
+============================================================
+ 
+PRESENTACIÓN "IDENTIDAD BONAVENTURIANA" (MÓDULO 1)
+ 
+Descripción:
+Se trabajó en la presentación del Módulo 1, Identidad Bonaventuriana. Incluye los siguientes apartados:
+- Portada
+- Índice (con el video del módulo como primer elemento)
+- Introducción
+- Tema 1: La USB en Colombia (audio institucional)
+- Tema 2: La USB seccional Medellín (historia, seccionales y video institucional)
+- Tema 3: Identidad de la universidad (cultura organizacional; misión, visión, principios, axiología y organigrama)
+ 
+Mascota Boni:
+- Se redactaron los textos de los letreros de Boni para cada una de las diapositivas del módulo.
+- En el índice, el texto de Boni invita primero a ver el video del módulo y luego a hacer clic en Introducción.
+ 
+Observaciones:
+Se realizó la presentación de Identidad Bonaventuriana.
+ 
+PRESENTACIÓN "PROCESO DE GESTIÓN DEL TALENTO HUMANO" (MÓDULO 2)
+ 
+Descripción:
+Se trabajó en la presentación del Módulo 2, Proceso de gestión del talento humano. Incluye los siguientes apartados:
+- Portada
+- Índice (con el video del módulo como primer elemento)
+- Tema 1: Modelo de talento humano
+- Tema 2: Manual de vestuario
+- Tema 3: Proceso de la gestión de talento humano (dotación y solicitud de permisos)
+- Tema 4: Bienestar laboral y plan de beneficios; cualificación y capacitación
+- Tema 5: Caja de compensación
+- Tema 6: Portal del empleado
+- Tema 7: Reglamento interno de trabajo y reglamento profesoral corporativo
+- Tema 8: Fondo de empleados FEDUSAB
+- Tema 9: COPRESE (prevención y atención de violencias sexuales y basadas en género)
+ 
+Observaciones:
+Se realizó la presentación de Proceso de gestión del talento humano.

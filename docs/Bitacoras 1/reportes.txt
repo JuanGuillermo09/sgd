@@ -1,0 +1,246 @@
+INFORME GLOBAL DE RESULTADOS
+
+FECHAS DE IMPLEMENTACIÓN Y ACTUALIZACIÓN
+
+- 12 de noviembre de 2026: definición e implementación del informe global
+  por periodo, con filtros, tablas de distribución y descargas PDF/Excel.
+- 13 de noviembre de 2026: implementación y documentación de Resultados
+  específicos, descarga Excel filtrada, presentación de detalles y contador
+  de registros incluidos en ambas pantallas. El detalle muestra el peso tal
+  como está guardado en la base de datos, sin convertirlo a porcentaje.
+- 13 de noviembre de 2026: se autorizó a RRHH a consultar resultados
+  individuales desde Configuración > Usuarios, además de los informes globales
+  y específicos. Los accesos por rol no autorizado muestran la página HTML 404.
+
+OBJETIVO
+
+El reporte solicitado es global por periodo: cada informe debe consolidar los
+resultados de todos los usuarios evaluados en un único periodo seleccionado.
+No se deben mezclar varios periodos en el mismo informe. No debe mostrar un
+reporte individual por persona ni una tabla con nombres y resultados
+personales.
+
+La pantalla está en Configuración > Resultados y está disponible para
+ADMINISTRADOR y RRHH. La ruta vuelve a validar el rol en el servidor.
+
+ESTADO ACTUAL
+
+La función global está implementada en una pantalla independiente. Desde
+Configuración > Usuarios, ADMINISTRADOR y RRHH pueden consultar los periodos y
+resultados individuales de una persona y descargar su PDF o Excel. Esa consulta
+individual se conserva separada del informe global. En el flujo normal de
+Gestión del Desempeño se mantienen las validaciones por evaluador y supervisor.
+
+La información de las evaluaciones se guarda asociada a una persona evaluada,
+un periodo, una categoría y respuestas a preguntas. Cada opción de respuesta
+puede tener un peso. No hay actualmente una consulta o fórmula que defina un
+único puntaje global combinando todas las categorías, por lo que no se debe
+inventar ni promediar escalas diferentes.
+
+UBICACIÓN Y FLUJO
+
+1. Abrir Configuración > Resultados.
+2. Elegir un periodo obligatorio. Unidad, tipo de evaluación y categoría son
+   filtros opcionales dentro de ese único periodo.
+3. Consultar las evaluaciones y respuestas activas de todos los usuarios que
+   coincidan con el periodo y filtros.
+4. Ver el consolidado agrupado por categoría, dimensión y nivel u opción de
+   respuesta.
+5. Descargar el mismo consolidado como PDF o Excel.
+
+No se deben incluir nombres, documentos ni enlaces para abrir resultados
+personales en esta pantalla. La población del informe es el conjunto de
+evaluaciones que coincida con el único periodo y filtros elegidos. Para
+consultar otro periodo se genera otro informe. Si no existen respuestas para
+esa selección, se debe mostrar un estado vacío claro y no generar un archivo
+que parezca un informe exitoso.
+
+CONTENIDO DEL INFORME
+
+- Periodo y filtros aplicados.
+- Cantidad de evaluaciones y cantidad de respuestas incluidas.
+- La pantalla muestra el total de "Registros incluidos", correspondiente a
+  las evaluaciones que coinciden con el periodo y los filtros seleccionados.
+- Distribución de respuestas por categoría y dimensión.
+- Para escalas ILUO, cantidad y porcentaje de respuestas en cada nivel
+  (25 %, 50 %, 75 % y 100 %), usando el peso de la opción seleccionada.
+- Para categorías que no usan ILUO, distribución por opción de respuesta; no
+  convertir sus respuestas a ILUO ni mezclarlas en un promedio.
+- Gráficos y tablas que permitan comparar dimensiones dentro del mismo filtro.
+
+Los porcentajes se deben calcular sobre las respuestas válidas del grupo y
+dimensión correspondientes dentro del periodo seleccionado. El PDF y Excel
+deben indicar ese denominador para que la distribución se pueda interpretar.
+No se recomienda calcular una
+"calificación general" entre categorías hasta que se defina y apruebe una regla
+de negocio para combinar sus escalas.
+
+ARCHIVOS GENERADOS
+
+PDF:
+
+- Resumen visual con periodo, filtros, indicadores, gráficos y tablas.
+- Resultados agrupados; sin datos personales identificables.
+- Una nota que explique el universo consultado y cómo se calcularon los
+  porcentajes.
+
+Excel:
+
+- Hoja "Resumen" con una fila por categoría, dimensión y nivel/opción, con
+  cantidad y porcentaje.
+- Hoja "Filtros" con el periodo y los criterios usados para generar el archivo.
+- Sin nombres ni documentos de usuarios en el reporte global.
+
+Nombre sugerido:
+
+    REPORTE_GLOBAL_<periodo>_<filtros>.<pdf|xlsx>
+
+Si un filtro no se selecciona, debe omitirse del nombre. Los componentes deben
+sanearse antes de usarse como nombre de archivo.
+
+IMPLEMENTACIÓN
+
+- app/templates/layout_base.html agrega el acceso Resultados al menú
+  Configuración para ADMINISTRADOR y RRHH.
+- app/routes/desempeno.py expone la pantalla
+  /desempeno/configuracion/resultados_globales y las rutas protegidas de
+  descarga.
+- La pantalla recibe periodo_id como obligatorio y puede recibir
+  unidad_codigo, tipo_id y categoria_id como filtros opcionales.
+- _consultar_resultados_globales agrupa solo evaluaciones y respuestas activas
+  del periodo y filtros. _agrupar_resultados_globales calcula cantidades y
+  porcentajes por dimensión sin combinar escalas diferentes.
+- app/templates/performance/resultados_globales.html muestra los indicadores,
+  las distribuciones y el estado vacío. No incluye nombres ni resultados
+  individuales.
+- app/utils/reportes_exportacion.py contiene
+  generar_pdf_reporte_global(), generar_excel_reporte_global() y
+  nombre_archivo_reporte_global(). Los generadores individuales existentes se
+  mantienen separados.
+- El PDF incluye indicadores, tablas y barras de distribución. El Excel
+  contiene las hojas Resumen y Filtros; los valores numéricos quedan como
+  números y los textos se guardan como texto para evitar fórmulas.
+
+Las rutas de descarga son:
+
+    /desempeno/configuracion/resultados/<periodo_id>/descargar/<formato>
+    /desempeno/configuracion/resultados_especificos/<periodo_id>/descargar/xlsx
+
+DATOS Y PERMISOS
+
+- La pantalla global y sus descargas están limitadas a ADMINISTRADOR y RRHH.
+- ADMINISTRADOR y RRHH pueden abrir resultados individuales desde Usuarios y
+  descargar PDF o Excel desde Configuración.
+- GESTION no puede abrir Resultados de Configuración, ni siquiera escribiendo
+  la URL directamente; los accesos sin permiso reciben la página HTML 404.
+- Solo deben entrar al agregado evaluaciones activas y respuestas activas del
+  periodo seleccionado.
+- El filtro de unidad debe resolverse desde los datos de la persona evaluada,
+  no desde un valor de unidad sin validar enviado por el navegador.
+- La pantalla y los archivos globales no deben exponer resultados
+  identificables por usuario.
+
+RESULTADO ESPERADO
+
+Un rol autorizado entra a Configuración > Resultados y selecciona un periodo.
+El sistema muestra y permite descargar un informe consolidado del desempeño
+de todos los usuarios de ese periodo, opcionalmente filtrado por unidad, tipo
+o categoría, sin revelar el resultado individual de cada persona. Cada archivo
+corresponde a un único periodo.
+
+PRUEBAS
+
+tests/test_reportes_globales.py verifica la agregación ILUO y de opciones
+normales, los porcentajes, la generación de PDF y Excel, el acceso de RRHH, el
+bloqueo de roles no autorizados y la consulta real de datos activos en SQLite.
+
+
+RESULTADOS ESPECÍFICOS
+
+OBJETIVO
+
+La pantalla de resultados específicos permite consultar evaluaciones
+individuales de un periodo y revisar las respuestas y observaciones de cada
+evaluación. Es una funcionalidad distinta del informe global: aquí sí se
+muestran datos de cada persona evaluada y se puede descargar el detalle en
+Excel.
+
+UBICACIÓN Y FILTROS
+
+- Pantalla: /desempeno/configuracion/resultados_especificos
+- Descarga Excel: /desempeno/configuracion/resultados_especificos/<periodo_id>/descargar/xlsx
+- El periodo es obligatorio para consultar.
+- Se puede filtrar opcionalmente por unidad, tipo de evaluación y categoría.
+- La descarga utiliza el mismo periodo y los filtros seleccionados en la
+  pantalla.
+- Si no hay evaluaciones para la selección, no se genera un archivo vacío; se
+  informa al usuario y se conserva la selección de filtros.
+
+PRESENTACIÓN EN PANTALLA
+
+- La tabla principal muestra una evaluación por fila con evaluado, documento,
+  unidad, categoría, evaluador, fecha y un botón para ver el detalle.
+- El indicador "Registros incluidos" muestra cuántas evaluaciones corresponden
+  al periodo y a los filtros seleccionados.
+- El detalle desplegable presenta las respuestas por dimensión, incluyendo
+  pregunta, respuesta y peso original de la base de datos, además de las
+  observaciones disponibles.
+- Solo se mantiene abierto un detalle a la vez. El botón indica visualmente
+  cuando el detalle está abierto y permite cerrarlo.
+- La tabla principal no usa paginación DataTables. Tiene borde exterior con el
+  color estándar de Bootstrap, sin cuadrícula de bordes entre sus celdas, y
+  mantiene espacio interior en las celdas de las tablas principal y de detalle.
+
+ARCHIVO EXCEL
+
+- El libro contiene la hoja "Resultados específicos", con una fila por
+  evaluación y columnas de metadatos, dimensiones, texto/observaciones,
+  evaluador y fecha.
+- Las columnas comienzan con periodo, categoría, unidad, evaluado_id,
+  documento y evaluado. A continuación se incluye una columna por dimensión,
+  seguida de texto, evaluador y fecha.
+- El texto reúne las observaciones y se compacta para evitar filas
+  innecesariamente altas. Los anchos de columna se limitan para facilitar la
+  lectura.
+- Las respuestas de dimensión conservan el peso como valor numérico; las
+  evaluaciones sin respuestas cuantitativas mantienen su información textual
+  disponible.
+- El nombre sigue el formato
+  REPORTE_ESPECIFICO_<periodo>_<filtros>.xlsx. Los filtros no seleccionados se
+  omiten y los componentes se normalizan para formar un nombre de archivo
+  seguro.
+
+DATOS Y PERMISOS
+
+- La pantalla y la descarga están limitadas a ADMINISTRADOR y RRHH.
+- La consulta y la descarga aplican el mismo periodo y filtros a los datos.
+- El reporte específico sí incluye identificadores y datos personales
+  necesarios para distinguir cada evaluación; no debe confundirse con el
+  reporte global, que no expone resultados personales.
+
+IMPLEMENTACIÓN Y PRUEBAS
+
+- app/routes/desempeno.py implementa _consultar_resultados_especificos, la
+  pantalla y la ruta protegida de descarga Excel.
+- app/templates/performance/resultados_especificos.html contiene los filtros,
+  la tabla principal y los detalles desplegables.
+- app/utils/reportes_exportacion.py contiene
+  generar_excel_reporte_especifico() y
+  nombre_archivo_reporte_especifico().
+- tests/test_reportes_globales.py cubre la consulta y el renderizado de los
+  resultados específicos.
+- tests/test_reportes_exportacion.py verifica las columnas, dimensiones,
+  observaciones, filtros y nombre del archivo Excel.
+
+RUTAS ABSOLUTAS DE LOS ARCHIVOS
+
+- Rutas y consultas:
+  C:\\python\\sgd\\app\\routes\\desempeno.py
+- Generador de reportes:
+  C:\\python\\sgd\\app\\utils\\reportes_exportacion.py
+- Plantillas de resultados:
+  C:\\python\\sgd\\app\\templates\\performance\\resultados_globales.html
+  C:\\python\\sgd\\app\\templates\\performance\\resultados_especificos.html
+- Pruebas:
+  C:\\python\\sgd\\tests\\test_reportes_globales.py
+  C:\\python\\sgd\\tests\\test_reportes_exportacion.py

@@ -1,0 +1,536 @@
+AYUDAS DEL CHATBOT POR PREGUNTA DE EVALUACION
+Datos para la tabla ayuda_pregunta_evaluaciones, basados en preguntas_y_respuestas_evaluacion.txt.
+Campos: palabras_clave, explicacion, orientacion.
+Total de ayudas: 76
+
+==============================================================================
+PREGUNTA 1
+Enunciado: ¿Cómo contribuye el colaborador a fortalecer las relaciones académicas institucionales orientadas a resultados integrales?
+PALABRAS CLAVE: relaciones académicas, fraternidad académica, valores institucionales, intercambio de saberes, actores institucionales, resultados integrales
+EXPLICACION: Evalúa cómo se fortalecen los vínculos con la comunidad académica y con otros actores institucionales para lograr resultados integrales.
+ORIENTACION: Las opciones avanzan desde participar en la comunidad integrando los valores institucionales, pasando por articular acciones con actores y promover el intercambio de saberes, hasta orientar dinámicas que consolidan la fraternidad académica. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 2
+Enunciado: ¿Cómo gestiona el colaborador las relaciones del equipo para aportar al cumplimiento de los objetivos institucionales?
+PALABRAS CLAVE: gestión del equipo, relaciones del equipo, misión institucional, aprendizaje colectivo, objetivos institucionales
+EXPLICACION: Mide cómo se gestionan las relaciones del equipo para que su trabajo aporte al cumplimiento de los objetivos institucionales.
+ORIENTACION: Las opciones van desde reconocer el propósito institucional al orientar al equipo, a articular acciones con la misión, facilitar espacios de aprendizaje colectivo y, en el nivel más alto, articular al equipo con actores académicos para lograr resultados. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 3
+Enunciado: ¿Cómo aporta el colaborador a la construcción de relaciones académicas alineadas con la cultura institucional?
+PALABRAS CLAVE: cultura institucional, principios institucionales, relaciones laborales, mejora de procesos, relaciones académicas
+EXPLICACION: Evalúa en qué medida se construyen relaciones académicas y laborales alineadas con la cultura y los principios de la institución.
+ORIENTACION: Las opciones progresan desde reconocer la cultura institucional en el trabajo cotidiano, a aplicar acciones que mejoran procesos, integrar principios en las relaciones laborales y, finalmente, fortalecer esas relaciones desde los principios institucionales. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 4
+Enunciado: ¿Cómo aporta el colaborador al clima relacional y al servicio desde sus actividades diarias?
+PALABRAS CLAVE: clima relacional, servicio, valores institucionales, relaciones respetuosas, atención a la comunidad
+EXPLICACION: Mide el aporte al clima de relaciones y a la calidad del servicio desde las actividades diarias.
+ORIENTACION: Las opciones van desde cumplir funciones incorporando valores en el servicio, a apoyar al equipo con relaciones respetuosas, ejecutar actividades considerando el propósito institucional y favorecer relaciones cordiales en la atención a la comunidad. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 5
+Enunciado: ¿Cómo gestiona el colaborador la planificación institucional integrando la estrategia, los procesos y la visión de futuro?
+PALABRAS CLAVE: planificación institucional, estrategia, visión de futuro, escenarios, seguimiento estratégico
+EXPLICACION: Evalúa la gestión de la planificación institucional integrando estrategia, procesos y visión de futuro.
+ORIENTACION: Las opciones avanzan desde direccionar la estrategia mediante planes articulados, a tomar decisiones considerando escenarios, articular la visión con los procesos organizacionales y asegurar el seguimiento de la estrategia. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 6
+Enunciado: ¿Cómo desarrolla el colaborador la planificación del equipo alineada con la estrategia institucional?
+PALABRAS CLAVE: planificación del equipo, estrategia institucional, análisis de escenarios, seguimiento, procesos del equipo
+EXPLICACION: Mide cómo se planifica el trabajo del equipo de manera alineada con la estrategia institucional.
+ORIENTACION: Las opciones van desde analizar escenarios para orientar la planificación, a desarrollar planes con seguimiento, gestionar los procesos del equipo y, en el nivel más alto, impulsar acciones del equipo alineadas con la estrategia. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 7
+Enunciado: ¿Cómo aporta el colaborador a la ejecución de planes que favorecen el desarrollo institucional?
+PALABRAS CLAVE: ejecución de planes, desarrollo institucional, funciones sustantivas, toma de decisiones, objetivos institucionales
+EXPLICACION: Evalúa el aporte a la ejecución de planes que favorecen el desarrollo institucional.
+ORIENTACION: Las opciones progresan desde reconocer las funciones sustantivas en la gestión, a elaborar planes alineados con objetivos, analizar información para decidir y desarrollar acciones que fortalecen los procesos institucionales. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 8
+Enunciado: ¿Cómo contribuye el colaborador a la ejecución de los planes institucionales desde su rol operativo?
+PALABRAS CLAVE: rol operativo, ejecución de planes, lineamientos, procedimientos definidos, actividades operativas
+EXPLICACION: Mide cómo se contribuye a la ejecución de los planes institucionales desde un rol operativo.
+ORIENTACION: Las opciones van desde ejecutar actividades alineadas con los planes, a apoyar procesos según lineamientos, ajustar el trabajo a los procedimientos definidos y desarrollar tareas que contribuyen al proceso. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 9
+Enunciado: ¿Cómo gestiona el colaborador el bienestar de las personas, los procesos y el trabajo para favorecer el desarrollo organizacional?
+PALABRAS CLAVE: bienestar, desarrollo organizacional, liderazgo de equipo, aprendizaje, desempeño, participación
+EXPLICACION: Evalúa cómo se gestiona el bienestar de las personas, los procesos y el trabajo para favorecer el desarrollo organizacional.
+ORIENTACION: Las opciones avanzan desde liderar al equipo buscando coherencia entre bienestar y resultados, a promover desafíos orientados al desempeño, desarrollar al equipo con prácticas de aprendizaje y fomentar el desempeño articulando la participación. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 10
+Enunciado: ¿Cómo gestiona el colaborador el cuidado del equipo equilibrando desempeño y bienestar en los procesos?
+PALABRAS CLAVE: cuidado del equipo, bienestar, desempeño, equilibrio laboral, fortalezas
+EXPLICACION: Mide cómo se cuida al equipo equilibrando desempeño y bienestar en los procesos.
+ORIENTACION: Las opciones van desde integrar valores institucionales en la gestión del equipo, a generar apoyo desde las fortalezas, acompañar ajustando las acciones del proceso y promover el equilibrio laboral del equipo. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 11
+Enunciado: ¿Cómo aporta el colaborador al cuidado de las relaciones y los procesos desde su rol profesional?
+PALABRAS CLAVE: cuidado de las relaciones, respeto, diálogo, interacción respetuosa, relaciones armónicas, rol profesional
+EXPLICACION: Evalúa el aporte al cuidado de las relaciones y los procesos desde el rol profesional.
+ORIENTACION: Las opciones progresan desde reconocer al otro desde el respeto, a generar relaciones basadas en diálogo, promover espacios de interacción respetuosa y actuar promoviendo relaciones armónicas en el entorno laboral. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 12
+Enunciado: ¿Cómo aporta el colaborador al cuidado en el trato y en la gestión del servicio desde sus actividades diarias?
+PALABRAS CLAVE: trato humanizado, cuidado en la atención, convivencia institucional, servicio, respeto
+EXPLICACION: Mide el cuidado en el trato y en la gestión del servicio dentro de las actividades diarias.
+ORIENTACION: Las opciones van desde aplicar el respeto en las relaciones laborales, a integrar la convivencia institucional, ejecutar actividades con trato humanizado y fortalecer el servicio mediante el cuidado en la atención. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 13
+Enunciado: ¿Cómo orienta el colaborador la gestión institucional para asegurar el logro de resultados con calidad y oportunidad?
+PALABRAS CLAVE: gestión institucional, resultados con calidad, oportunidad, innovación en procesos, estrategias institucionales
+EXPLICACION: Evalúa cómo se orienta la gestión institucional para asegurar resultados con calidad y oportunidad.
+ORIENTACION: Las opciones avanzan desde orientar al equipo articulando capacidades hacia resultados, a gestionar procesos con cumplimiento oportuno, promover innovación para optimizar resultados e impulsar estrategias institucionales en la gestión. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 14
+Enunciado: ¿Cómo gestiona el colaborador su equipo para alcanzar resultados alineados con la estrategia institucional?
+PALABRAS CLAVE: gestión del equipo, resultados, cumplimiento de objetivos, alineación estratégica, mejora continua
+EXPLICACION: Mide cómo se gestiona al equipo para alcanzar resultados alineados con la estrategia institucional.
+ORIENTACION: Las opciones van desde orientar el desempeño del equipo a resultados, a dirigirlo asegurando el cumplimiento de objetivos, alinear sus acciones con la estrategia y promover la mejora continua. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 15
+Enunciado: ¿Cómo aporta el colaborador a los resultados institucionales desde la gestión de sus funciones?
+PALABRAS CLAVE: resultados institucionales, funciones, cumplimiento de metas, estrategia institucional, propuestas de mejora
+EXPLICACION: Evalúa el aporte a los resultados institucionales desde la gestión de las propias funciones.
+ORIENTACION: Las opciones progresan desde ejecutar funciones orientadas a resultados, a desarrollar actividades asegurando el cumplimiento de metas, incorporar la estrategia institucional en el trabajo y proponer mejoras en los procesos. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 16
+Enunciado: ¿Cómo contribuye el colaborador al logro de resultados desde la ejecución de sus actividades operativas?
+PALABRAS CLAVE: actividades operativas, priorización, procedimientos, calidad en la ejecución, eficiencia
+EXPLICACION: Mide la contribución al logro de resultados desde la ejecución de actividades operativas.
+ORIENTACION: Las opciones van desde organizar actividades según prioridades, a ejecutar tareas cumpliendo procedimientos, mantener la calidad en la ejecución y proponer ajustes que mejoran la eficiencia. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 17
+Enunciado: ¿Cómo impulsa el colaborador la transformación institucional integrando la visión de futuro con el desarrollo organizacional?
+PALABRAS CLAVE: transformación institucional, visión de futuro, innovación, aprendizaje organizacional, adaptación de procesos
+EXPLICACION: Evalúa cómo se impulsa la transformación institucional integrando la visión de futuro con el desarrollo organizacional.
+ORIENTACION: Las opciones avanzan desde identificar necesidades de cambio, a planificar acciones de transformación, ejecutar iniciativas de innovación y direccionar la transformación promoviendo la adaptación de los procesos. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 18
+Enunciado: ¿Cómo facilita el colaborador procesos de cambio en el equipo en función de las necesidades institucionales?
+PALABRAS CLAVE: procesos de cambio, adaptación del equipo, oportunidades de mejora, iniciativas de cambio, necesidades institucionales
+EXPLICACION: Mide cómo se facilitan procesos de cambio en el equipo según las necesidades institucionales.
+ORIENTACION: Las opciones van desde identificar oportunidades de mejora, a promover la adaptación del equipo ante cambios, planificar acciones de mejora alineadas al cambio e implementar iniciativas de cambio en el equipo. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 19
+Enunciado: ¿Cómo aporta el colaborador a la mejora y transformación de los procesos desde su rol?
+PALABRAS CLAVE: mejora de procesos, transformación de procesos, adaptación, innovación, rol
+EXPLICACION: Evalúa el aporte a la mejora y transformación de los procesos desde el propio rol.
+ORIENTACION: Las opciones progresan desde identificar oportunidades de mejora, a aplicar acciones que favorecen la adaptación de procesos, planificar actividades de mejora y ejecutar acciones que impulsan la innovación. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 20
+Enunciado: ¿Cómo contribuye el colaborador al mejoramiento de los procesos desde las actividades operativas?
+PALABRAS CLAVE: mejoramiento de procesos, actividades operativas, ajustes, cambios definidos, propuestas de mejora
+EXPLICACION: Mide la contribución al mejoramiento de los procesos desde las actividades operativas.
+ORIENTACION: Las opciones van desde identificar oportunidades de mejora en la actividad operativa, a ajustar el trabajo a los cambios definidos, ejecutar acciones asignadas en procesos de mejora y proponer ajustes que mejoran los procesos. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 21
+Enunciado: ¿Cómo impulsa el colaborador la colaboración institucional para fortalecer los resultados y la articulación organizacional?
+PALABRAS CLAVE: colaboración institucional, articulación organizacional, alianzas entre líderes, estrategias de integración
+EXPLICACION: Evalúa cómo se impulsa la colaboración institucional para fortalecer resultados y articulación.
+ORIENTACION: Las opciones avanzan desde identificar oportunidades de colaboración entre actores, a diseñar estrategias que integran equipos, desarrollar iniciativas conjuntas con otros líderes e implementar mecanismos que fortalecen la articulación. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 22
+Enunciado: ¿Cómo promueve el colaborador el trabajo colaborativo del equipo orientado al logro de resultados comunes?
+PALABRAS CLAVE: trabajo colaborativo, resultados comunes, comunicación orientada a metas, construcción de soluciones, principios institucionales
+EXPLICACION: Mide cómo se promueve el trabajo colaborativo del equipo para lograr resultados comunes.
+ORIENTACION: Las opciones van desde participar integrando perspectivas, a fortalecer al equipo con comunicación orientada a metas, promover su participación en la construcción de soluciones e impulsar el trabajo colaborativo desde los principios institucionales. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 23
+Enunciado: ¿Cómo aporta el colaborador al trabajo colaborativo para el logro de objetivos del equipo?
+PALABRAS CLAVE: trabajo colaborativo, confianza, escucha, acuerdos, cooperación, fortalezas del equipo
+EXPLICACION: Evalúa el aporte al trabajo colaborativo para el logro de los objetivos del equipo.
+ORIENTACION: Las opciones progresan desde construir relaciones basadas en la confianza, a escuchar los aportes y construir acuerdos, organizar el trabajo según las fortalezas del equipo y apoyar al equipo promoviendo la cooperación. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 24
+Enunciado: ¿Cómo contribuye el colaborador al trabajo colectivo desde sus actividades y relaciones diarias?
+PALABRAS CLAVE: trabajo colectivo, roles del equipo, tareas compartidas, conciliar prioridades, integración con otras áreas
+EXPLICACION: Mide la contribución al trabajo colectivo desde las actividades y relaciones diarias.
+ORIENTACION: Las opciones van desde identificar los roles del equipo, a cooperar en tareas compartidas, organizar actividades conciliando prioridades e integrar actividades con otras áreas. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 25
+Enunciado: ¿Cómo se evidencia en el comportamiento del colaborador la actitud de aprendizaje constante y la actualización de nuevos saberes?
+PALABRAS CLAVE: aprendizaje constante, actualización, nuevos saberes, autonomía, retos, investigación
+EXPLICACION: Evalúa la actitud de aprendizaje permanente del colaborador y su actualización en nuevos saberes.
+ORIENTACION: Los seis niveles parten de quien necesita instrucciones y seguimiento constante para aprender, pasan por quien requiere acompañamiento periódico o se actualiza solo ocasionalmente, y llegan a quien aprende de forma permanente, está preparado para nuevos retos y obtiene resultados sobresalientes en sus proyectos. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 26
+Enunciado: ¿Cómo se adapta el colaborador frente al cambio y/o a las dificultades emergentes en la ejecución de su labor?
+PALABRAS CLAVE: adaptación al cambio, dificultades, ajustes, anticipación, planificación, control y seguimiento
+EXPLICACION: Mide cómo se adapta el colaborador al cambio y a las dificultades que surgen al ejecutar su labor.
+ORIENTACION: Los niveles avanzan desde hacer ajustes básicos para mantener resultados, a ajustes para nuevos resultados, proponer adecuaciones de proceso, reconocer los desafíos de forma propositiva, planificar adoptando el cambio y, el más alto, anticipar cambios aplicando control, método y seguimiento. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 27
+Enunciado: ¿Cómo se evidencia en el colaborador su identificación con la organización?
+PALABRAS CLAVE: identificación con la organización, propósito, valores, estrategia, alineación, inspirar al equipo
+EXPLICACION: Evalúa qué tan alineado está el colaborador con el propósito, los valores y la estrategia de la organización.
+ORIENTACION: Los niveles van desde alinear su propósito personal con el del cargo, luego el del área y el de la organización, a evidenciar alineación con valores y estrategia, inspirar al equipo y, el más alto, buscar oportunidades para alinear los propósitos del equipo con los de la organización. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 28
+Enunciado: ¿Qué actitud asume el colaborador en el cumplimiento de los objetivos del cargo y de la estrategia organizacional?
+PALABRAS CLAVE: actitud, cumplimiento de objetivos, estrategia organizacional, disponibilidad, dinamismo, apropiación
+EXPLICACION: Mide la actitud con que el colaborador asume los objetivos del cargo y la estrategia organizacional.
+ORIENTACION: Los niveles progresan desde cumplir la labor asignada, a aportar vigor e impactar al equipo con su ímpetu, asumir nuevos retos con responsabilidad, mostrar disponibilidad y dinamismo en todas las labores y, el más alto, apropiarse de las responsabilidades con alineación estratégica dando más de lo que se le pide. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 29
+Enunciado: ¿El colaborador demuestra habilidades para asumir retos y responsabilidades nuevas de acuerdo a los cambios que presente la organización?
+PALABRAS CLAVE: retos nuevos, responsabilidades, cambios organizacionales, resolución de problemas, regulación emocional, anticipación
+EXPLICACION: Evalúa las habilidades del colaborador para asumir retos y responsabilidades nuevas ante los cambios de la organización.
+ORIENTACION: Los niveles van desde reconocer las dificultades y adaptarse, a resolver problemas complejos, proponer ajustes ante escenarios de cambio, asumir nuevas responsabilidades capacitándose, regular sus emociones creando cooperación y, el más alto, anticipar cambios creando herramientas de afrontamiento innovadoras para sí y su equipo. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 30
+Enunciado: ¿Qué actitud asume el colaborador frente al trabajo en equipo?
+PALABRAS CLAVE: trabajo en equipo, objetivos comunes, cooperación, escucha activa, decisiones colectivas, resultados grupales
+EXPLICACION: Mide la actitud del colaborador frente al trabajo en equipo.
+ORIENTACION: Los niveles avanzan desde establecer objetivos personales que aportan al equipo, a planificar metas congruentes, alinear su trabajo con objetivos comunes, cooperar con escucha activa y decisiones democráticas, coordinar estrategias para resultados sobresalientes y, el más alto, anticipar necesidades del equipo priorizando resultados grupales sobre individuales. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 31
+Enunciado: ¿Cómo aborda el colabrorador las labores de alta complejidad?
+PALABRAS CLAVE: labores de alta complejidad, autonomía, método, seguimiento, referente, solución de problemas
+EXPLICACION: Evalúa cómo aborda el colaborador las labores de alta complejidad.
+ORIENTACION: Los tres primeros niveles describen labores de mediana complejidad, desde las que requieren seguimiento del líder hasta las que se abordan con orden, método y seguimiento propio. Los tres últimos describen retos complejos resueltos con autonomía a largo plazo, a mediano plazo y, el más alto, con agilidad siendo referente en la simplificación de problemas. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 32
+Enunciado: ¿De qué manera el colaborador reacciona frente al cambio o los retos de su actividad productiva?
+PALABRAS CLAVE: reacción al cambio, retos, soluciones innovadoras, proactividad, anticipación, mejora continua
+EXPLICACION: Mide cómo reacciona el colaborador ante el cambio o los retos de su actividad productiva.
+ORIENTACION: Los niveles van desde plantear soluciones con mirada transversal, a reconocer los desafíos de forma propositiva, innovar soluciones con seguimiento, ser reconocido por su proactividad, anticipar cambios con soluciones creativas y, el más alto, diseñar de forma permanente soluciones y mejoras con actitud constructiva. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 33
+Enunciado: ¿De qué forma el colaborador se destaca en el cumplimiento de las metas individuales y organizacionales?
+PALABRAS CLAVE: metas individuales, metas organizacionales, resultados destacados, planes y programas, ventaja competitiva, sinergia
+EXPLICACION: Evalúa de qué forma se destaca el colaborador en el cumplimiento de metas individuales y organizacionales.
+ORIENTACION: Los niveles progresan desde potenciar fortalezas y gestionar debilidades, a elaborar planes hacia resultados destacados, identificar necesidades para superar expectativas, controlar procedimientos proponiendo nuevos alcances, ejecutar estratégicamente aportando ventaja competitiva y, el más alto, construir con el equipo propuestas destacables de forma sinérgica. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 34
+Enunciado: ¿Cómo el colaborador adapta su trabajo para dar una respuesta inmediata a las necesidades propias de su labor y la de la organización?
+PALABRAS CLAVE: respuesta inmediata, puntualidad, uso del tiempo, optimización, metodologías ágiles, oportunidad
+EXPLICACION: Mide cómo adapta el colaborador su trabajo para responder de inmediato a las necesidades de su labor y de la organización.
+ORIENTACION: Los niveles van desde entregar con puntualidad lo que se le demanda, a entregar con anticipación, hacer buen uso del tiempo, optimizar tiempo y procedimientos para lograr calidad, simplificar procedimientos rígidos y, el más alto, desarrollar metodologías ágiles que reestructuran lo planificado para responder con más eficiencia. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 35
+Enunciado: ¿Cómo contribuyo a fortalecer las relaciones académicas institucionales orientadas a resultados integrales?
+PALABRAS CLAVE: relaciones académicas, fraternidad académica, valores institucionales, intercambio de saberes, actores institucionales, resultados integrales
+EXPLICACION: Evalúa cómo se fortalecen los vínculos con la comunidad académica y con otros actores institucionales para lograr resultados integrales.
+ORIENTACION: Las opciones avanzan desde participar en la comunidad integrando los valores institucionales, pasando por articular acciones con actores y promover el intercambio de saberes, hasta orientar dinámicas que consolidan la fraternidad académica. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 36
+Enunciado: ¿Cómo gestiono las relaciones del equipo para aportar al cumplimiento de los objetivos institucionales?
+PALABRAS CLAVE: gestión del equipo, relaciones del equipo, misión institucional, aprendizaje colectivo, objetivos institucionales
+EXPLICACION: Mide cómo se gestionan las relaciones del equipo para que su trabajo aporte al cumplimiento de los objetivos institucionales.
+ORIENTACION: Las opciones van desde reconocer el propósito institucional al orientar al equipo, a articular acciones con la misión, facilitar espacios de aprendizaje colectivo y, en el nivel más alto, articular al equipo con actores académicos para lograr resultados. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 37
+Enunciado: ¿Cómo aporto a la construcción de relaciones académicas alineadas con la cultura institucional?
+PALABRAS CLAVE: cultura institucional, principios institucionales, relaciones laborales, mejora de procesos, relaciones académicas
+EXPLICACION: Evalúa en qué medida se construyen relaciones académicas y laborales alineadas con la cultura y los principios de la institución.
+ORIENTACION: Las opciones progresan desde reconocer la cultura institucional en el trabajo cotidiano, a aplicar acciones que mejoran procesos, integrar principios en las relaciones laborales y, finalmente, fortalecer esas relaciones desde los principios institucionales. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 38
+Enunciado: ¿Cómo aporto al clima relacional y al servicio desde sus actividades diarias?
+PALABRAS CLAVE: clima relacional, servicio, valores institucionales, relaciones respetuosas, atención a la comunidad
+EXPLICACION: Mide el aporte al clima de relaciones y a la calidad del servicio desde las actividades diarias.
+ORIENTACION: Las opciones van desde cumplir funciones incorporando valores en el servicio, a apoyar al equipo con relaciones respetuosas, ejecutar actividades considerando el propósito institucional y favorecer relaciones cordiales en la atención a la comunidad. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 39
+Enunciado: ¿Cómo gestiono la planificación institucional integrando la estrategia, los procesos y la visión de futuro?
+PALABRAS CLAVE: planificación institucional, estrategia, visión de futuro, escenarios, seguimiento estratégico
+EXPLICACION: Evalúa la gestión de la planificación institucional integrando estrategia, procesos y visión de futuro.
+ORIENTACION: Las opciones avanzan desde direccionar la estrategia mediante planes articulados, a tomar decisiones considerando escenarios, articular la visión con los procesos organizacionales y asegurar el seguimiento de la estrategia. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 40
+Enunciado: ¿Cómo desarrollo la planificación del equipo alineada con la estrategia institucional?
+PALABRAS CLAVE: planificación del equipo, estrategia institucional, análisis de escenarios, seguimiento, procesos del equipo
+EXPLICACION: Mide cómo se planifica el trabajo del equipo de manera alineada con la estrategia institucional.
+ORIENTACION: Las opciones van desde analizar escenarios para orientar la planificación, a desarrollar planes con seguimiento, gestionar los procesos del equipo y, en el nivel más alto, impulsar acciones del equipo alineadas con la estrategia. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 41
+Enunciado: ¿Cómo aporto a la ejecución de planes que favorecen el desarrollo institucional?
+PALABRAS CLAVE: ejecución de planes, desarrollo institucional, funciones sustantivas, toma de decisiones, objetivos institucionales
+EXPLICACION: Evalúa el aporte a la ejecución de planes que favorecen el desarrollo institucional.
+ORIENTACION: Las opciones progresan desde reconocer las funciones sustantivas en la gestión, a elaborar planes alineados con objetivos, analizar información para decidir y desarrollar acciones que fortalecen los procesos institucionales. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 42
+Enunciado: ¿Cómo contribuyor a la ejecución de los planes institucionales desde su rol operativo?
+PALABRAS CLAVE: rol operativo, ejecución de planes, lineamientos, procedimientos definidos, actividades operativas
+EXPLICACION: Mide cómo se contribuye a la ejecución de los planes institucionales desde un rol operativo.
+ORIENTACION: Las opciones van desde ejecutar actividades alineadas con los planes, a apoyar procesos según lineamientos, ajustar el trabajo a los procedimientos definidos y desarrollar tareas que contribuyen al proceso. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 43
+Enunciado: ¿Cómo gestiono el bienestar de las personas, los procesos y el trabajo para favorecer el desarrollo organizacional?
+PALABRAS CLAVE: bienestar, desarrollo organizacional, liderazgo de equipo, aprendizaje, desempeño, participación
+EXPLICACION: Evalúa cómo se gestiona el bienestar de las personas, los procesos y el trabajo para favorecer el desarrollo organizacional.
+ORIENTACION: Las opciones avanzan desde liderar al equipo buscando coherencia entre bienestar y resultados, a promover desafíos orientados al desempeño, desarrollar al equipo con prácticas de aprendizaje y fomentar el desempeño articulando la participación. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 44
+Enunciado: ¿Cómo gestiono el cuidado del equipo equilibrando desempeño y bienestar en los procesos?
+PALABRAS CLAVE: cuidado del equipo, bienestar, desempeño, equilibrio laboral, fortalezas
+EXPLICACION: Mide cómo se cuida al equipo equilibrando desempeño y bienestar en los procesos.
+ORIENTACION: Las opciones van desde integrar valores institucionales en la gestión del equipo, a generar apoyo desde las fortalezas, acompañar ajustando las acciones del proceso y promover el equilibrio laboral del equipo. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 45
+Enunciado: ¿Cómo aporto al cuidado de las relaciones y los procesos desde su rol profesional?
+PALABRAS CLAVE: cuidado de las relaciones, respeto, diálogo, interacción respetuosa, relaciones armónicas, rol profesional
+EXPLICACION: Evalúa el aporte al cuidado de las relaciones y los procesos desde el rol profesional.
+ORIENTACION: Las opciones progresan desde reconocer al otro desde el respeto, a generar relaciones basadas en diálogo, promover espacios de interacción respetuosa y actuar promoviendo relaciones armónicas en el entorno laboral. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 46
+Enunciado: ¿Cómo aporto al cuidado en el trato y en la gestión del servicio desde sus actividades diarias?
+PALABRAS CLAVE: trato humanizado, cuidado en la atención, convivencia institucional, servicio, respeto
+EXPLICACION: Mide el cuidado en el trato y en la gestión del servicio dentro de las actividades diarias.
+ORIENTACION: Las opciones van desde aplicar el respeto en las relaciones laborales, a integrar la convivencia institucional, ejecutar actividades con trato humanizado y fortalecer el servicio mediante el cuidado en la atención. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 47
+Enunciado: ¿Cómo oriento la gestión institucional para asegurar el logro de resultados con calidad y oportunidad?
+PALABRAS CLAVE: gestión institucional, resultados con calidad, oportunidad, innovación en procesos, estrategias institucionales
+EXPLICACION: Evalúa cómo se orienta la gestión institucional para asegurar resultados con calidad y oportunidad.
+ORIENTACION: Las opciones avanzan desde orientar al equipo articulando capacidades hacia resultados, a gestionar procesos con cumplimiento oportuno, promover innovación para optimizar resultados e impulsar estrategias institucionales en la gestión. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 48
+Enunciado: ¿Cómo gestiono mi equipo para alcanzar resultados alineados con la estrategia institucional?
+PALABRAS CLAVE: gestión del equipo, resultados, cumplimiento de objetivos, alineación estratégica, mejora continua
+EXPLICACION: Mide cómo se gestiona al equipo para alcanzar resultados alineados con la estrategia institucional.
+ORIENTACION: Las opciones van desde orientar el desempeño del equipo a resultados, a dirigirlo asegurando el cumplimiento de objetivos, alinear sus acciones con la estrategia y promover la mejora continua. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 49
+Enunciado: ¿Cómo aporto a los resultados institucionales desde la gestión de sus funciones?
+PALABRAS CLAVE: resultados institucionales, funciones, cumplimiento de metas, estrategia institucional, propuestas de mejora
+EXPLICACION: Evalúa el aporte a los resultados institucionales desde la gestión de las propias funciones.
+ORIENTACION: Las opciones progresan desde ejecutar funciones orientadas a resultados, a desarrollar actividades asegurando el cumplimiento de metas, incorporar la estrategia institucional en el trabajo y proponer mejoras en los procesos. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 50
+Enunciado: ¿Cómo contribuyo al logro de resultados desde la ejecución de sus actividades operativas?
+PALABRAS CLAVE: actividades operativas, priorización, procedimientos, calidad en la ejecución, eficiencia
+EXPLICACION: Mide la contribución al logro de resultados desde la ejecución de actividades operativas.
+ORIENTACION: Las opciones van desde organizar actividades según prioridades, a ejecutar tareas cumpliendo procedimientos, mantener la calidad en la ejecución y proponer ajustes que mejoran la eficiencia. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 51
+Enunciado: ¿Cómo impulso la transformación institucional integrando la visión de futuro con el desarrollo organizacional?
+PALABRAS CLAVE: transformación institucional, visión de futuro, innovación, aprendizaje organizacional, adaptación de procesos
+EXPLICACION: Evalúa cómo se impulsa la transformación institucional integrando la visión de futuro con el desarrollo organizacional.
+ORIENTACION: Las opciones avanzan desde identificar necesidades de cambio, a planificar acciones de transformación, ejecutar iniciativas de innovación y direccionar la transformación promoviendo la adaptación de los procesos. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 52
+Enunciado: ¿Cómo facilito procesos de cambio en el equipo en función de las necesidades institucionales?
+PALABRAS CLAVE: procesos de cambio, adaptación del equipo, oportunidades de mejora, iniciativas de cambio, necesidades institucionales
+EXPLICACION: Mide cómo se facilitan procesos de cambio en el equipo según las necesidades institucionales.
+ORIENTACION: Las opciones van desde identificar oportunidades de mejora, a promover la adaptación del equipo ante cambios, planificar acciones de mejora alineadas al cambio e implementar iniciativas de cambio en el equipo. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 53
+Enunciado: ¿Cómo aporto a la mejora y transformación de los procesos desde su rol?
+PALABRAS CLAVE: mejora de procesos, transformación de procesos, adaptación, innovación, rol
+EXPLICACION: Evalúa el aporte a la mejora y transformación de los procesos desde el propio rol.
+ORIENTACION: Las opciones progresan desde identificar oportunidades de mejora, a aplicar acciones que favorecen la adaptación de procesos, planificar actividades de mejora y ejecutar acciones que impulsan la innovación. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 54
+Enunciado: ¿Cómo contribuyo al mejoramiento de los procesos desde las actividades operativas?
+PALABRAS CLAVE: mejoramiento de procesos, actividades operativas, ajustes, cambios definidos, propuestas de mejora
+EXPLICACION: Mide la contribución al mejoramiento de los procesos desde las actividades operativas.
+ORIENTACION: Las opciones van desde identificar oportunidades de mejora en la actividad operativa, a ajustar el trabajo a los cambios definidos, ejecutar acciones asignadas en procesos de mejora y proponer ajustes que mejoran los procesos. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 55
+Enunciado: ¿Cómo impulso la colaboración institucional para fortalecer los resultados y la articulación organizacional?
+PALABRAS CLAVE: colaboración institucional, articulación organizacional, alianzas entre líderes, estrategias de integración
+EXPLICACION: Evalúa cómo se impulsa la colaboración institucional para fortalecer resultados y articulación.
+ORIENTACION: Las opciones avanzan desde identificar oportunidades de colaboración entre actores, a diseñar estrategias que integran equipos, desarrollar iniciativas conjuntas con otros líderes e implementar mecanismos que fortalecen la articulación. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 56
+Enunciado: ¿Cómo promuevo el trabajo colaborativo del equipo orientado al logro de resultados comunes?
+PALABRAS CLAVE: trabajo colaborativo, resultados comunes, comunicación orientada a metas, construcción de soluciones, principios institucionales
+EXPLICACION: Mide cómo se promueve el trabajo colaborativo del equipo para lograr resultados comunes.
+ORIENTACION: Las opciones van desde participar integrando perspectivas, a fortalecer al equipo con comunicación orientada a metas, promover su participación en la construcción de soluciones e impulsar el trabajo colaborativo desde los principios institucionales. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 57
+Enunciado: ¿Cómo aporto al trabajo colaborativo para el logro de objetivos del equipo?
+PALABRAS CLAVE: trabajo colaborativo, confianza, escucha, acuerdos, cooperación, fortalezas del equipo
+EXPLICACION: Evalúa el aporte al trabajo colaborativo para el logro de los objetivos del equipo.
+ORIENTACION: Las opciones progresan desde construir relaciones basadas en la confianza, a escuchar los aportes y construir acuerdos, organizar el trabajo según las fortalezas del equipo y apoyar al equipo promoviendo la cooperación. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 58
+Enunciado: ¿Cómo contribuyo al trabajo colectivo desde sus actividades y relaciones diarias?
+PALABRAS CLAVE: trabajo colectivo, roles del equipo, tareas compartidas, conciliar prioridades, integración con otras áreas
+EXPLICACION: Mide la contribución al trabajo colectivo desde las actividades y relaciones diarias.
+ORIENTACION: Las opciones van desde identificar los roles del equipo, a cooperar en tareas compartidas, organizar actividades conciliando prioridades e integrar actividades con otras áreas. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 59
+Enunciado: ¿En qué medida el diseño del curso evidencia coherencia entre resultados de aprendizaje, actividades y evaluación?
+PALABRAS CLAVE: diseño del curso, coherencia, resultados de aprendizaje, actividades, evaluación, alineación constructiva
+EXPLICACION: Evalúa si el diseño del curso muestra coherencia entre los resultados de aprendizaje, las actividades y la evaluación.
+ORIENTACION: Revise el syllabus o microcurrículo y verifique si cada resultado de aprendizaje tiene actividades y formas de evaluación que le correspondan. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 60
+Enunciado: ¿En qué medida el sistema de evaluación del curso presenta criterios claros, definidos y comprensibles para el estudiante?
+PALABRAS CLAVE: sistema de evaluación, criterios claros, rúbricas, comprensión del estudiante, transparencia
+EXPLICACION: Mide si el sistema de evaluación presenta criterios claros, definidos y comprensibles para el estudiante.
+ORIENTACION: Revise si existen rúbricas o criterios publicados antes de cada evaluación y si los estudiantes los conocen y los entienden. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 61
+Enunciado: ¿En qué medida el docente desarrolla las actividades del curso de acuerdo con lo planificado, evidenciando uso de metodologías activas?
+PALABRAS CLAVE: ejecución del curso, planificación, metodologías activas, cumplimiento de lo planeado
+EXPLICACION: Evalúa si el docente desarrolla las actividades según lo planificado, usando metodologías activas.
+ORIENTACION: Contraste lo planeado con lo ejecutado y busque evidencias del uso de metodologías activas, como casos, proyectos, aprendizaje basado en problemas o trabajo colaborativo. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 62
+Enunciado: ¿En qué medida el docente comunica de forma clara las actividades, expectativas y criterios durante el desarrollo del curso?
+PALABRAS CLAVE: comunicación clara, expectativas, criterios, indicaciones de actividades, desarrollo del curso
+EXPLICACION: Mide si el docente comunica con claridad las actividades, las expectativas y los criterios durante el curso.
+ORIENTACION: Busque evidencia de instrucciones y criterios claros y oportunos, por ejemplo en el aula virtual, guías de actividad o anuncios, y de que los estudiantes los comprenden. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 63
+Enunciado: ¿En qué medida el docente realiza ajustes pertinentes en función del desarrollo del grupo y del proceso de aprendizaje?
+PALABRAS CLAVE: ajustes pertinentes, adaptación al grupo, proceso de aprendizaje, flexibilidad, mejora
+EXPLICACION: Evalúa si el docente hace ajustes pertinentes según el desarrollo del grupo y del proceso de aprendizaje.
+ORIENTACION: Identifique cambios concretos en actividades, tiempos o estrategias a partir de lo observado en el grupo, y si esos ajustes están documentados. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 64
+Enunciado: ¿En qué medida las evaluaciones aplicadas corresponden a los resultados de aprendizaje definidos?
+PALABRAS CLAVE: evaluaciones aplicadas, correspondencia con resultados de aprendizaje, pertinencia evaluativa, instrumentos
+EXPLICACION: Mide si las evaluaciones aplicadas corresponden a los resultados de aprendizaje definidos.
+ORIENTACION: Compare los instrumentos de evaluación (pruebas, proyectos, talleres) con los resultados de aprendizaje y verifique que evalúan lo que se propuso. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 65
+Enunciado: ¿En qué medida la retroalimentación brindada al estudiante es clara, oportuna y orientada a la mejora?
+PALABRAS CLAVE: retroalimentación, oportunidad, claridad, orientada a la mejora, seguimiento al estudiante
+EXPLICACION: Evalúa si la retroalimentación al estudiante es clara, oportuna y orientada a la mejora.
+ORIENTACION: Revise ejemplos de retroalimentación entregada: que sea comprensible, llegue a tiempo para que el estudiante pueda mejorar e indique cómo hacerlo. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 66
+Enunciado: ¿En qué medida el docente analiza los resultados del curso para identificar logros y dificultades del aprendizaje?
+PALABRAS CLAVE: análisis de resultados, logros, dificultades de aprendizaje, diagnóstico, desempeño del curso
+EXPLICACION: Mide si el docente analiza los resultados del curso para identificar logros y dificultades de aprendizaje.
+ORIENTACION: Busque informes, cuadros o reflexiones donde el docente interprete los resultados del grupo, no solo que los registre. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 67
+Enunciado: ¿En qué medida el docente propone o implementa acciones de mejora a partir de los resultados obtenidos?
+PALABRAS CLAVE: acciones de mejora, plan de mejora, innovación, transferencia, resultados obtenidos
+EXPLICACION: Evalúa si el docente propone o implementa acciones de mejora a partir de los resultados obtenidos.
+ORIENTACION: Verifique que existan acciones de mejora derivadas del análisis de resultados y, si ya se aplicaron, qué efecto tuvieron. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 68
+Enunciado: ¿En qué medida el docente cumple con la entrega oportuna de los requerimientos académicos del curso?
+PALABRAS CLAVE: entrega oportuna, requerimientos académicos, cumplimiento de plazos, notas, reportes
+EXPLICACION: Mide si el docente cumple con la entrega oportuna de los requerimientos académicos del curso.
+ORIENTACION: Revise las fechas de entrega de notas, planeaciones y reportes frente a los plazos institucionales. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 69
+Enunciado: ¿En qué medida el docente participa en espacios de interlocución académica y atiende la retroalimentación institucional?
+PALABRAS CLAVE: interlocución académica, retroalimentación institucional, participación en comités, espacios colegiados
+EXPLICACION: Evalúa si el docente participa en espacios de interlocución académica y atiende la retroalimentación institucional.
+ORIENTACION: Busque evidencia de asistencia y aportes en reuniones o comités académicos, y de ajustes hechos a partir de las observaciones institucionales. Escala: 'No evidencia' si no hay registros, productos o comportamientos verificables; 'Parcial' si la evidencia es puntual, inconsistente o no sistemática; 'Adecuada' si es consistente, verificable y cumple los criterios definidos; 'Destacada' si además de ser consistente y sistemática genera valor agregado (mejora, innovación o transferencia). Califique solo con lo que pueda verificar.
+
+==============================================================================
+PREGUNTA 70
+Enunciado: Cuéntame una situación en la que acompañaste a un estudiante en la identificación de sus motivaciones, habilidades y/o áreas de mejora, incidiendo en su proyecto de vida profesional y personal. ¿Cómo evidenciaste que aquella situación tuvo un efecto real?
+PALABRAS CLAVE: proyecto de vida, motivaciones, autoconocimiento, acompañamiento al estudiante, retroalimentación continua
+EXPLICACION: Evalúa cómo el docente acompaña a un estudiante a identificar sus motivaciones, habilidades y áreas de mejora, y si logra un efecto real en su proyecto de vida.
+ORIENTACION: Los niveles van desde propiciar la reflexión sobre motivaciones y habilidades, a acompañar la articulación con un propósito de vida, implementar estrategias de autoconocimiento y toma de decisiones y, el más alto, brindar retroalimentación continua para que el proyecto de vida sea coherente con las realidades del estudiante. Pregunte por la situación, su rol y cómo se comprobó el efecto. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 71
+Enunciado: Cuéntame una situación en la que hayas implementado una estrategia de enseñanza en el aula que haya promovido el pensamiento crítico, la creatividad y/o la resolución de problemas de tus estudiantes. ¿Cuál fue el efecto logrado?
+PALABRAS CLAVE: pensamiento crítico, creatividad, resolución de problemas, estrategias de enseñanza, innovación, mejora continua
+EXPLICACION: Mide si el docente ha implementado estrategias que promueven el pensamiento crítico, la creatividad y la resolución de problemas, y qué efecto lograron.
+ORIENTACION: Los niveles avanzan desde gestionar un ambiente que valora las iniciativas innovadoras, a diseñar estrategias que aplican el conocimiento en situaciones reales, aplicar metodologías activas que impulsan la autonomía y, el más alto, evaluar el impacto de lo implementado y ajustarlo con retroalimentación y mejora continua. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 72
+Enunciado: Cuéntame una situación específica en la que hayas impulsado el desarrollo de habilidades interpersonales de colaboración, inclusión, diversidad o cuidado del otro entre tus estudiantes o con actores externos al entorno académico. ¿Cómo facilitaste esa interacción y qué resultados observaste en el trabajo en equipo?
+PALABRAS CLAVE: habilidades interpersonales, colaboración, inclusión, diversidad, cuidado del otro, redes de apoyo
+EXPLICACION: Evalúa si el docente impulsa habilidades interpersonales de colaboración, inclusión y cuidado del otro, y qué resultados observó en el trabajo en equipo.
+ORIENTACION: Los niveles van desde propiciar comunicación respetuosa y escucha activa, a fortalecer la expresión de ideas y la resolución de conflictos, impulsar vínculos de colaboración con respeto por la diversidad y, el más alto, construir redes de apoyo dentro y fuera del entorno académico con sentido de pertenencia institucional. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 73
+Enunciado: Cuéntame una situación específica en la que hayas integrado principios de sostenibilidad y responsabilidad social en tus actividades docentes, vinculando a los estudiantes con los retos de su entorno. ¿Cómo orientaste la actividad y qué impacto o compromiso observaste en el aprendizaje de los estudiantes?
+PALABRAS CLAVE: sostenibilidad, responsabilidad social, ciudadanía, cuidado ambiental, casa común, comunidad bonaventuriana
+EXPLICACION: Mide si el docente integra principios de sostenibilidad y responsabilidad social en su docencia, vinculando a los estudiantes con retos de su entorno.
+ORIENTACION: Los niveles progresan desde incluir prácticas de ciudadanía y cuidado ambiental, a promover la autorreflexión sobre el impacto en la casa común, desarrollar propuestas pedagógicas orientadas a la transformación social, ambiental y económica y, el más alto, construir redes con comunidades y actores sociales involucrando a la comunidad bonaventuriana. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 74
+Enunciado: Mencióname una situación en la que hayas aplicado una estrategia pedagógica diseñada para despertar la curiosidad, el cuestionamiento y la creatividad, dirigidas hacia la búsqueda de soluciones en problemas contextuales. ¿Cómo respondieron ante el reto y qué soluciones o ideas innovadoras generaron?
+PALABRAS CLAVE: curiosidad, cuestionamiento, creatividad, problemas contextuales, innovación, interdisciplinariedad
+EXPLICACION: Evalúa si el docente aplicó una estrategia pedagógica que despierta la curiosidad y la creatividad hacia soluciones a problemas contextuales.
+ORIENTACION: Los niveles van desde presentar situaciones reales que generan preguntas orientadoras, a promover discusión crítica y diálogo interdisciplinar, involucrar a los estudiantes en experiencias que activan pensamiento crítico, sistémico y creativo y, el más alto, integrar personas de diversas disciplinas en soluciones éticas, medibles y viables con impacto social. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 75
+Enunciado: Cuéntame una experiencia reciente en la que hayas integrado una tecnología emergente (como IA, herramientas analíticas o plataformas digitales) en tus actividades académicas. ¿De qué manera la articulaste con los resultados de aprendizaje y qué impacto tuvo en la clase?
+PALABRAS CLAVE: tecnologías emergentes, inteligencia artificial, analítica de datos, plataformas digitales, uso ético, resultados de aprendizaje
+EXPLICACION: Mide si el docente integró una tecnología emergente a sus actividades académicas, la articuló con los resultados de aprendizaje y qué impacto tuvo.
+ORIENTACION: Los niveles avanzan desde explorar herramientas digitales, a articular tecnologías de forma responsable, integrarlas estratégicamente favoreciendo aprendizajes autónomos e inclusivos y, el más alto, gestionar ambientes de aprendizaje innovadores con uso ético y estratégico, creando redes de aprendizaje digital. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.
+
+==============================================================================
+PREGUNTA 76
+Enunciado: Cuéntame una situación en la que hayas diseñado una evaluación que pueda evidenciar los aprendizajes de forma aplicada o experiencial. ¿Cómo monitoreaste el progreso de los estudiantes durante la actividad y qué ajustes realizaste para asegurar su mejora continua?
+PALABRAS CLAVE: evaluación aplicada, evaluación experiencial, monitoreo del progreso, autoevaluación, coevaluación, heteroevaluación
+EXPLICACION: Evalúa si el docente diseñó una evaluación que evidencia aprendizajes de forma aplicada o experiencial, cómo monitoreó el progreso y qué ajustes hizo.
+ORIENTACION: Los niveles van desde explorar estrategias de seguimiento coherentes con los resultados, a integrar la evaluación a la formación con retroalimentación oportuna, usar criterios contextualizados monitoreando el aprendizaje en acción y, el más alto, asumir la evaluación como práctica reflexiva que integra auto, hetero y coevaluación. Elija la opción que describa su comportamiento habitual y que pueda sustentar con ejemplos concretos, no lo ocasional.

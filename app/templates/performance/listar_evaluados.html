@@ -1,0 +1,60 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Desempeño{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate text-uppercase">{{ tipo_evaluacion.nombre }}</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active">Gestión del Desempeño</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            {% if usuarios %}
+                <div class="row" >
+                    <div class="col">
+                        <div class="p-2">
+                            <h3>Selecciona el colaborador a evaluar</h3>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" id="buscador" onkeyup="filtrarPersonas()" placeholder="Buscar colaborador">
+                                <span class="input-group-text btn btn-secondary" id="buscador">
+                                    <a href="{{ url_for('desempeno_bp.tipo_evaluaciones') }}" class="btn text-white">Cancelar</a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" >
+                    {% for usuario in usuarios %}
+                    <div class="col-xl-3 pb-3 persona position-relative">
+                        <div class="border rounded w-auto m-3 p-3 text-center zoom-container bg-white shadow h-100">
+                            <a href="{{ url_for('desempeno_bp.evaluado', usuario_id=encode_id(usuario.id)) }}"class="text-decoration-none">
+                                <div class="p-3"><img src="{{ url_for('static', filename='uploads/' + usuario.imagen) }}" class="profile-photo" title="Imagen" style="width: 100px; height: 100px;" /></div>
+                                <span style="font-size: 1.1rem;">{{ usuario.nombre }}</span>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="alert alert-warning">No tienes colaboradores asociados a tu equipo.</p>
+            {% endif %}
+        </div>
+    </main>
+    <script>
+        function filtrarPersonas() {
+            const input = document.getElementById("buscador").value.toLowerCase();
+            const personas = document.querySelectorAll(".persona");
+
+            personas.forEach(div => {
+                const texto = div.textContent.toLowerCase();
+                div.style.display = texto.includes(input) ? "block" : "none";
+            });
+        }
+    </script>
+{% endblock %}

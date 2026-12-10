@@ -1,0 +1,53 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Unidades{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate">UNIDADES</h1>
+            <nav aria-label="breadcrumb">
+                &nbsp;
+            </nav>
+        </div>
+        <div class="contenedor">
+            <div class="card">
+                <div class="card-header">
+                    Listado de Unidades
+                </div>
+                <div class="card-body">
+                    <table id="dataTable" class="table table-hover table-sm small">
+                        <thead>
+                            <tr class="text-center">
+                                <th width="1px">#</th>
+                                <th width="1px">Codigo</th>
+                                <th>Nombre</th>
+                                <th>Lider</th>
+                                <th width="1px">Estado</th>
+                                <th width="1px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for unidad in unidades %}
+                            <tr>
+                                <td class="align-middle">{{ loop.index }}</td>
+                                <td class="align-middle">{{ unidad.codigo }}</td>
+                                <td class="align-middle">{{ unidad.nombre }}</td>
+                                <td class="align-middle">{{ unidad.supervisor.nombre }}</td>
+                                <td class="align-middle text-center"><i class="fas fa-circle text-{{ 'success' if unidad.activo else 'danger' }}"></i><span style="display: none;">{{ 'Activo' if unidad.activo else 'Inactivo' }}</span></td>
+                                <td class="align-middle">
+                                    <a href="{{ url_for('unidad_bp.edit', unidad_id=encode_id(unidad.id)) }}" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

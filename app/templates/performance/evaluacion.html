@@ -1,0 +1,183 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Desempeño{% endblock %}
+{% block css %}
+    <style>
+        #presentacion, #evaluacion {
+            transition: all 0.3s ease;
+        }
+        label {
+            color: #494949;
+            margin-bottom: 11px;
+            width: 100%;
+            cursor: pointer;
+            padding: 10px 20px 10px 20px;
+            box-sizing: border-box;
+            background: #f1f5fa;
+            border: solid 1px #dee2e6;
+            transition: all 0.5s ease 0s;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"] + label {
+            border-radius: 10px;
+        }
+
+        input[type="radio"]:disabled + label {
+            color: #ccc !important;
+            cursor: not-allowed;
+        }
+
+        input[type="radio"]:hover + label {
+            background-color: #e9f3ff;
+            border: solid 1px #007bff;
+        }
+
+        input[type="radio"]:checked:disabled + label:after {
+            border-color: #ccc;
+        }
+
+        input[type="radio"] + label:before {
+            content: "";
+        }
+
+        input[type="radio"] + label:before {
+            border-radius: 100%;
+        }
+
+        input[type="radio"]:checked + label {
+            background: #007bff;
+            color: #ffffff;
+            border: solid 1px #007bff;
+        }
+
+        input[type="radio"]:checked + label:before {
+            content: "✅";
+            font-size: 25px;
+        }
+
+        input[type="radio"]:checked + label:before {
+            border-color: #0fbf12;
+        }
+
+        input[type="radio"]:checked:disabled + label {
+            background: #ccc;
+            color: #fff !important;
+        }
+
+        input[type="radio"]:checked:disabled + label:before {
+            border-color: #bdbdbd;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <div class="float-end p-1 me-1 border border-4 border-black rounded-circle" style="margin-top: -3px; background-color: {{ categoria.fondo }};">
+                <img src="{{ url_for('static', filename='uploads/' + categoria.imagen) }}" class="rounded-circle" height="90px">
+            </div>
+            <h1 class="text-truncate">{{ usuario.nombre }}</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">Gestión del Desempeño</li>
+                    <li class="breadcrumb-item active">{{ categoria.nombre }}</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            <div class="row">
+                <div class="col">
+                    {% if index == 0 %}
+                    <!-- Modal -->
+                    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-scrollable modal-xl">
+                            <div class="modal-content">
+                                <div class="modal-header  d-flex justify-content-between">
+                                    <h2>{{ categoria.nombre }}</h2>
+                                    <img src="{{ url_for('static', filename='uploads/' + categoria.imagen) }}" height="70px">
+                                </div>
+                                <div class="modal-body" style="text-align: justify; font-size: 1.2rem;">
+                                    <p>{{ categoria.descripcion|safe }}</p>
+                                </div>
+                                <div class="modal-footer d-flex justify-content-between">
+                                    <button type="button" class="btn btn-primary px-4 py-2" data-bs-dismiss="modal">Iniciar evaluación</button>
+                                    <a href="{{ url_for('desempeno_bp.evaluado', usuario_id=encode_id(usuario.id)) }}" class="btn btn-secondary  px-4 py-2">Salir de la evaluación</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Script para mostrar el modal automáticamente cuando la página carga -->
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            var modal = new bootstrap.Modal(document.getElementById('staticBackdrop'));
+                            modal.show();
+                        });
+                    </script>
+                    {% endif %}
+
+                    <div class="p-1" style="text-align: justify;">
+                        <img src="{{ url_for('static', filename='uploads/' + pregunta.dimension.imagen) }}" class="rounded-circle" style="cursor: default; margin-right: 10px; float: left; height: 90px;">
+                        <h3>{{ pregunta.dimension.nombre }}</h3>
+                        <span class="fs-5">{{ pregunta.descripcion|safe }}</span>
+                    </div>
+                    <div style="clear: both;"></div>
+                    <div class="my-3">
+                        <form method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <div class="mb-3">
+                                <div class="progress" style="height: 40px; background-color: rgba(0, 0, 0, 0);">
+                                    {% set progreso = ((index + 1) / total * 100) | round(0, 'ceil') %}
+                                    <div class="progress-bar fs-5" role="progressbar" style="width: {{ progreso }}%; background-color: #fd8916;"
+                                        aria-valuenow="{{ progreso }}" aria-valuemin="0" aria-valuemax="100">
+                                        {{ progreso }}%
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border rounded bg-white p-3">
+                                <p class="mb-3 fw-semibold" style="font-size: 1.3rem; text-align: justify;">{{ pregunta.texto }}</p>
+                                {% for opcion in pregunta.opciones_respuesta %}
+                                    <div class="form-check" style="font-size: 1.4rem; margin-right: 35px;">
+                                        <input class="form-check-input" type="radio"
+                                            name="pregunta_{{ pregunta.id }}"
+                                            id="opcion_{{ opcion.id }}"
+                                            value="{{ opcion.id }}"
+                                            {% if opcion.id|string == respuesta_guardada %}checked{% endif %}
+                                            required>
+                                        <label class="form-check-label" for="opcion_{{ opcion.id }}">
+                                            {{ opcion.texto }}
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="mt-4 d-flex justify-content-between">
+                                <!-- Botón Atrás -->
+                                {% if index > 0 %}
+                                    <a href="{{ url_for('desempeno_bp.evaluacion', usuario_id=encode_id(usuario.id), categoria_id=categoria.id, i=index-1, nivel=nivel) }}" class="btn btn-light" style="width: 150px;">
+                                        Atrás
+                                    </a>
+                                {% else %}
+                                    <span style="width: 150px;">&nbsp;</span>
+                                {% endif %}                            
+
+                                <span class="text-muted">Pregunta {{ index + 1 }} de {{ total }}</span>
+
+                                <!-- Botón Siguiente -->
+                                <button type="submit" class="btn btn-primary" style="width: 150px;">Siguiente</button>
+                            </div>
+
+                            <div class="text-center">
+                                <a href="{{ url_for('desempeno_bp.evaluado', usuario_id=encode_id(usuario.id)) }}" class="btn btn-secondary">Salir de la evaluación</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

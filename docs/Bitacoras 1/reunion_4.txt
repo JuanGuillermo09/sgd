@@ -1,0 +1,182 @@
+ANÁLISIS DE DATOS EN POWER BI
+
+Tema de la reunión: Análisis de la evaluación de estudiantes
+Fecha de registro: 17 de noviembre de 2026
+Proyecto: Sistema de Gestión de Desempeño – Universidad de San Buenaventura
+
+CONTEXTO DE LA REUNIÓN
+
+En esta reunión se conversó sobre la necesidad de analizar la información
+proveniente de las evaluaciones realizadas por los estudiantes. Se explicó que
+los datos existentes podían servir para conocer mejor el comportamiento de las
+evaluaciones, los docentes, las asignaturas, las facultades y la participación
+de los estudiantes.
+
+La necesidad no consistía únicamente en guardar los registros, sino en poder
+interpretarlos y presentarlos de una forma clara para apoyar el seguimiento y
+la toma de decisiones. Por esta razón se habló de utilizar Power BI como una
+herramienta para organizar, visualizar y analizar la información.
+
+NECESIDAD IDENTIFICADA
+
+La información de evaluación de estudiantes se encontraba disponible en el
+sistema, pero era necesario facilitar su consulta. Entre las necesidades
+identificadas se encontraban:
+
+- Saber cuántos docentes tienen registros de evaluación.
+- Consultar los resultados agrupados por facultad.
+- Conocer cuántos estudiantes están inscritos en cada salón.
+- Identificar cuántos estudiantes han realizado la evaluación.
+- Comparar la participación entre docentes, asignaturas y salones.
+- Consultar los promedios obtenidos en los registros disponibles.
+- Filtrar la información para revisar únicamente una facultad o un grupo de
+  interés.
+- Contar con información organizada que pueda utilizarse posteriormente en
+  reportes y visualizaciones de Power BI.
+
+También se resaltó la importancia de diferenciar entre la cantidad de
+estudiantes inscritos y la cantidad de estudiantes que efectivamente han
+evaluado. Esta diferencia permite analizar la participación y detectar si
+existen grupos con baja respuesta.
+
+TRABAJO QUE SE HA REALIZADO
+
+Como respuesta a la necesidad planteada, se trabajó en la funcionalidad de
+Evaluación de Estudiantes Específicos dentro del módulo de Configuración del
+Sistema de Gestión de Desempeño.
+
+La solución consulta la información de la tabla de evaluaciones de estudiantes
+y organiza los registros por código de docente. Para cada docente se agrupan
+los salones y se calculan datos resumidos que facilitan el análisis:
+
+- Nombre y código del docente.
+- Facultad a la que pertenece.
+- Lista de asignaturas asociadas.
+- Total de estudiantes inscritos.
+- Total de estudiantes que han evaluado.
+- Promedio general calculado con base en la participación registrada.
+
+Además, se creó un filtro por facultad para consultar la información de forma
+más específica. La pantalla también muestra el total de docentes y el total de
+registros encontrados, lo que permite tener una visión rápida del volumen de
+información disponible.
+
+PROPUESTA DE SOLUCIÓN CON POWER BI
+
+La información organizada en el sistema puede utilizarse como fuente para
+construir un tablero en Power BI. La propuesta consiste en presentar los datos
+mediante indicadores, tablas y gráficos que permitan comprender rápidamente el
+estado de las evaluaciones.
+
+El tablero podría incluir:
+
+- Indicador de total de docentes evaluados.
+- Indicador de total de estudiantes inscritos.
+- Indicador de total de estudiantes que han evaluado.
+- Indicador del porcentaje de participación.
+- Gráfico de docentes o facultades con mayor número de evaluaciones.
+- Comparación entre estudiantes inscritos y estudiantes participantes.
+- Tabla detallada por docente, asignatura y salón.
+- Promedio general por docente o facultad, cuando corresponda.
+- Segmentadores para filtrar por facultad, docente, asignatura y periodo.
+
+La medida de participación puede calcularse comparando los estudiantes que han
+evaluado con los estudiantes inscritos. Esta medida debe interpretarse con
+cuidado y acompañarse del número real de registros para evitar conclusiones
+basadas únicamente en porcentajes.
+
+RELACIÓN ENTRE EL SISTEMA Y POWER BI
+
+El sistema web permite consultar y preparar la información, mientras que Power
+BI puede utilizarse para construir análisis visuales y comparativos. La
+separación de responsabilidades sería la siguiente:
+
+1. El sistema registra y consulta los datos de las evaluaciones.
+2. La aplicación agrupa los registros y calcula los datos básicos necesarios.
+3. La información se exporta o se conecta a una fuente que pueda ser utilizada
+   por Power BI.
+4. Power BI transforma los datos en indicadores, gráficos y filtros.
+5. Los responsables analizan los resultados y toman decisiones con base en la
+   información disponible.
+
+De esta manera, Power BI no reemplaza el sistema de evaluación. Funciona como
+una herramienta complementaria para explorar tendencias, comparar grupos y
+presentar la información de forma más comprensible.
+
+DECISIONES DE DISEÑO Y CALIDAD DE LOS DATOS
+
+Se consideró importante que los datos lleguen organizados y con nombres claros
+antes de construir el tablero. Por eso la solución agrupa correctamente los
+registros por docente y conserva el detalle de cada salón.
+
+También se debe evitar duplicar docentes cuando tienen varios salones o
+asignaturas. Cada docente debe aparecer una sola vez en los resúmenes, mientras
+que sus salones pueden mantenerse como registros de detalle.
+
+El promedio general se calcula de forma ponderada según la cantidad de
+estudiantes que evaluaron en cada salón. Esto evita que un salón con pocos
+registros tenga el mismo peso que otro con una participación mayor.
+
+Antes de publicar un tablero en Power BI se deben revisar los valores nulos,
+los nombres de las facultades, los códigos de docentes, los registros
+duplicados y la relación entre estudiantes inscritos y estudiantes que
+evaluaron.
+
+PRIVACIDAD Y PERMISOS
+
+El análisis debe respetar los permisos establecidos en el Sistema de Gestión
+de Desempeño. La pantalla de consulta y descarga está protegida para los roles
+ADMINISTRADOR y RRHH.
+
+En los tableros se debe definir cuidadosamente qué información puede observar
+cada persona. Los análisis generales pueden mostrar tendencias por facultad o
+docente, pero no deben exponer datos personales innecesarios ni permitir que
+una persona sin autorización consulte resultados individuales.
+
+La información debe utilizarse para comprender la participación y mejorar los
+procesos institucionales, no para realizar conclusiones aisladas sobre una
+persona sin revisar el contexto de los datos.
+
+APORTE PERSONAL A LA SOLUCIÓN
+
+Durante la conversación se explicó cómo se podía resolver la necesidad desde
+el desarrollo del sistema. El aporte consistió en crear una consulta organizada
+de los datos, una pantalla con filtros y un resumen por docente, además de una
+opción para descargar la información en Excel.
+
+Esta solución permite que los datos estén preparados para un análisis posterior
+en Power BI. En lugar de entregar registros desordenados, se proporciona una
+estructura con docentes, facultades, asignaturas, salones, estudiantes
+inscritos, estudiantes participantes y promedios.
+
+También se propuso validar la información con las personas responsables del
+proceso para confirmar qué indicadores son realmente útiles, qué filtros deben
+estar disponibles y qué niveles de detalle pueden mostrarse según los roles.
+
+CONCLUSIONES Y PRÓXIMOS PASOS
+
+- La evaluación de estudiantes genera información valiosa para analizar la
+  participación y los resultados del proceso académico.
+- La pantalla desarrollada resuelve la primera necesidad de consulta y
+  organización de los datos.
+- La descarga en Excel permite utilizar la información como insumo para Power
+  BI mientras se define una conexión más directa a la fuente de datos.
+- El tablero debe mostrar indicadores fáciles de interpretar y conservar el
+  detalle necesario para revisar los resultados.
+- Se debe validar el cálculo de participación con los responsables del proceso.
+- Se deben definir los filtros, periodicidad de actualización y permisos del
+  futuro tablero.
+- Antes de publicar el análisis, se deben revisar la calidad, privacidad y
+  consistencia de los datos.
+
+RESULTADO DE LA REUNIÓN
+
+Se identificó la necesidad de convertir los datos de evaluación de estudiantes
+en información útil para el análisis institucional. Se explicó que la solución
+desarrollada permite consultar, filtrar, agrupar y descargar los registros por
+docente y facultad, dejando una base organizada para construir visualizaciones
+en Power BI.
+
+La propuesta integra el desarrollo del sistema con el análisis de datos y
+permite que las decisiones se apoyen en información clara, verificable y
+protegida.

@@ -1,0 +1,67 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Desempeño{% endblock %}
+{% block css %}
+
+{% endblock %}
+
+{% block body %}
+    <main>
+        <div class="cabecera">
+            <h1 class="text-truncate text-uppercase">{{ tipo_evaluacion.nombre }}</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active">Gestión del Desempeño</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="contenedor">
+            <div class="row">
+                <div class="col-lg-4 pb-3">
+                    <div class="border rounded w-auto p-3 text-center bg-white shadow">
+                            <div class="p-3"><img src="{{ url_for('static', filename='uploads/' + usuario.imagen) }}" class="profile-photo" title="Imagen" style="width: 100px; height: 100px;" /></div>
+                            <h5>{{ usuario.nombre }}</h5>
+                            <hr>
+                            <div class="small text-muted">{{ usuario.unidad.nombre if usuario.unidad else 'Sin cargo' }}</div>
+                            <div class="small text-muted">{{ usuario.cargo.nombre if usuario.cargo else 'Sin cargo' }}</div>
+                            <div class="small text-muted">{{ usuario.nivel_contribucion.nombre if usuario.nivel_contribucion_id else 'Sin nivel de contribución' }}</div>
+                            <div class="small text-muted">{{ usuario.correo }}</div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('desempeno_bp.tipo_evaluaciones') }}" class="btn btn-secondary w-100" style="width: 150px;">Cancelar</a>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <h4 class="fw-bold mb-3">Categorías Evaluativas</h4>
+                    <div class="row">
+                        {% for categoria in categorias %}
+                        <div class="col-xl-6">
+                            <a href="{{ url_for('desempeno_bp.evaluacion', usuario_id=encode_id(usuario.id), categoria_id=categoria.id) }}" class="text-decoration-none">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex justify-content-between align-items-center w-100 rounded m-3 zoom-container bg-white shadow align-bottom">
+                                        <span class="px-3 categoria-nombre" style="color: black;">{{ categoria.nombre }}</span>
+                                        <div class="float-end h-100 p-2 rounded-end-2" style="background-color: {{ categoria.fondo }};">
+                                            <img src="{{ url_for('static', filename='uploads/' + categoria.imagen) }}" height="70px">
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        {% endfor %}
+                        <div class="col-xl-6">
+                            <a href="{{ url_for('desempeno_bp.listar_resultados', usuario_id=encode_id(usuario.id), origen='gestion') }}" class="text-decoration-none">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex justify-content-between align-items-center w-100 rounded m-3 zoom-container bg-white shadow align-bottom">
+                                        <span class="px-3" style="color: black;">Resultados</span>
+                                        <div class="float-end h-100 p-2 rounded-end-2" style="background-color: gray;">
+                                            <img src="{{ url_for('static', filename='uploads/iconos/icono_resultados.png') }}" height="70px">
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

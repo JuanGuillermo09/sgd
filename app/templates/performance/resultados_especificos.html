@@ -1,0 +1,301 @@
+{% extends 'layout_base.html' %}
+{% block title %}SGD | Resultados específicos{% endblock %}
+
+{% block css %}
+<style>
+    .resultados-especificos-card {
+        border: 1px solid var(--bs-border-color);
+        border-radius: 0.45rem;
+        box-shadow: 0 0.125rem 0.5rem rgba(23, 59, 97, 0.08);
+        overflow: hidden;
+    }
+
+    .resultados-especificos-table {
+        margin-bottom: 0;
+    }
+
+    .resultados-especificos-table> :not(caption)>*>* {
+        padding: 0.75rem 1rem;
+        border-color: transparent;
+    }
+
+    .resultados-especificos-table thead th {
+        background-color: #f4f7fb;
+        border-bottom: 0;
+        color: #173b61;
+        white-space: nowrap;
+    }
+
+    .resultados-especificos-table tbody tr.resultado-fila>* {
+        padding: 0.85rem 1rem;
+    }
+
+    .resultados-especificos-table tbody tr.detalle-fila>td {
+        padding: 0 !important;
+    }
+
+    .resultados-detalle-toggle[aria-expanded="true"] {
+        color: #fff;
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .resultados-detalle-toggle[aria-expanded="true"]:hover {
+        color: #fff;
+        background-color: #0b5ed7;
+        border-color: #0a58ca;
+    }
+
+    .resultado-detalle-panel {
+        background-color: #f8fbff;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .resultado-detalle-panel .table> :not(caption)>*>* {
+        padding: 0.85rem 1rem;
+    }
+
+    .resultado-detalle-panel h3 {
+        margin-bottom: 0.75rem;
+    }
+
+    .resultado-detalle-panel>p {
+        line-height: 1.6;
+        margin-left: 0.25rem;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<main>
+    <div class="cabecera">
+        <h1 class="text-truncate">RESULTADOS ESPECÍFICOS</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">Configuración</li>
+                <li class="breadcrumb-item">Resultados</li>
+                <li class="breadcrumb-item active" aria-current="page">Específicos</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="contenedor">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h2 class="h5 mb-0">Consultar evaluaciones individuales</h2>
+            </div>
+            <div class="card-body">
+                <form method="get" action="{{ url_for('desempeno_bp.resultados_especificos_configuracion') }}">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label for="periodo_id" class="form-label">Periodo</label>
+                            <select class="form-select" id="periodo_id" name="periodo_id" required>
+                                <option value="">Seleccione un periodo</option>
+                                {% for item in periodos %}
+                                <option value="{{ item.id }}" {% if periodo and periodo.id==item.id %}selected{% endif
+                                    %}>
+                                    {{ item.nombre }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="unidad_codigo" class="form-label">Unidad</label>
+                            <select class="form-select" id="unidad_codigo" name="unidad_codigo">
+                                <option value="">Todas las unidades</option>
+                                {% for item in unidades %}
+                                <option value="{{ item.codigo }}" {% if filtros.unidad_codigo==item.codigo %}selected{%
+                                    endif %}>
+                                    {{ item.nombre }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="tipo_id" class="form-label">Tipo de evaluación</label>
+                            <select class="form-select" id="tipo_id" name="tipo_id">
+                                <option value="">Todos los tipos</option>
+                                {% for item in tipos %}
+                                <option value="{{ item.id }}" {% if filtros.tipo_id==item.id %}selected{% endif %}>
+                                    {{ item.nombre }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="categoria_id" class="form-label">Categoría</label>
+                            <select class="form-select" id="categoria_id" name="categoria_id">
+                                <option value="">Todas las categorías</option>
+                                {% for item in categorias %}
+                                <option value="{{ item.id }}" {% if filtros.categoria_id==item.id %}selected{% endif %}>
+                                    {{ item.nombre }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="material-icons align-middle" aria-hidden="true">search</span>
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if periodo %}
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="h4 mb-1">Periodo: {{ periodo.nombre }}</h2>
+                <p class="text-muted mb-0">
+                    Cada registro corresponde a una evaluación individual e incluye sus respuestas y observaciones.
+                </p>
+            </div>
+            {% if resultados.total_evaluaciones %}
+            <a class="btn btn-success mt-2 mt-md-0"
+                href="{{ url_for('desempeno_bp.descargar_resultados_especificos', periodo_id=periodo.id, unidad_codigo=filtros.unidad_codigo, tipo_id=filtros.tipo_id, categoria_id=filtros.categoria_id) }}">
+                <i class="fas fa-file-excel" aria-hidden="true"></i> Descargar Excel
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Registros incluidos</div>
+                        <div class="h3 mb-0">{{ resultados.total_evaluaciones }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Personas evaluadas</div>
+                        <div class="h3 mb-0">{{ resultados.total_usuarios }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-muted">Respuestas registradas</div>
+                        <div class="h3 mb-0">{{ resultados.total_respuestas }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if resultados.evaluaciones %}
+        <div class="card resultados-especificos-card">
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle resultados-especificos-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Evaluado</th>
+                            <th>Documento</th>
+                            <th>Unidad</th>
+                            <th>Categoría</th>
+                            <th>Evaluador</th>
+                            <th>Fecha</th>
+                            <th>Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for evaluacion in resultados.evaluaciones %}
+                        <tr class="resultado-fila">
+                            <td>{{ evaluacion.evaluado.nombre }}</td>
+                            <td>{{ evaluacion.evaluado.documento }}</td>
+                            <td>{{ evaluacion.unidad }}</td>
+                            <td>{{ evaluacion.categoria }}</td>
+                            <td>{{ evaluacion.evaluador or 'No registrado' }}</td>
+                            <td>{{ evaluacion.fecha.strftime('%d/%m/%Y %H:%M') if evaluacion.fecha else 'Sin fecha' }}
+                            </td>
+                            <td>
+                                <button class="btn btn-outline-primary btn-sm resultados-detalle-toggle" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#detalle-{{ evaluacion.id }}"
+                                    aria-expanded="false" aria-controls="detalle-{{ evaluacion.id }}">
+                                    Ver detalle <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="detalle-fila">
+                            <td colspan="7" class="p-0 border-0">
+                                <div class="collapse resultado-detalle-panel" id="detalle-{{ evaluacion.id }}">
+                                    <h3 class="h6">Respuestas por dimensión</h3>
+                                    {% if evaluacion.respuestas %}
+                                    <div class="table-responsive mb-3">
+                                        <table class="table table-sm table-hover align-middle mb-0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Dimensión</th>
+                                                    <th>Pregunta</th>
+                                                    <th>Respuesta</th>
+                                                    <th class="text-end">Peso</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for respuesta in evaluacion.respuestas %}
+                                                <tr>
+                                                    <td>{{ respuesta.dimension }}</td>
+                                                    <td>{{ respuesta.pregunta }}</td>
+                                                    <td>{{ respuesta.respuesta }}</td>
+                                                    <td class="text-end">
+                                                        {% if respuesta.peso is not none %}
+                                                        {{ respuesta.peso }}
+                                                        {% else %}
+                                                        —
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    {% else %}
+                                    <p class="text-muted">No hay respuestas registradas.</p>
+                                    {% endif %}
+
+                                    <h3 class="h6">Observaciones</h3>
+                                    {% if evaluacion.observaciones %}
+                                    {% for observacion in evaluacion.observaciones %}
+                                    <p class="mb-2" style="white-space: pre-line">{{ observacion }}</p>
+                                    {% endfor %}
+                                    {% else %}
+                                    <p class="text-muted mb-0">No hay observaciones registradas.</p>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info" role="status">
+            No hay evaluaciones para el periodo y los filtros seleccionados.
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="alert alert-info" role="status">
+            Selecciona un periodo para consultar los resultados individuales.
+        </div>
+        {% endif %}
+    </div>
+</main>
+<script>
+    document.addEventListener('show.bs.collapse', function (event) {
+        if (!event.target.classList.contains('resultado-detalle-panel')) {
+            return;
+        }
+
+        document.querySelectorAll('.resultado-detalle-panel.show').forEach(function (panel) {
+            if (panel !== event.target) {
+                bootstrap.Collapse.getOrCreateInstance(panel, { toggle: false }).hide();
+            }
+        });
+    });
+</script>
+{% endblock %}

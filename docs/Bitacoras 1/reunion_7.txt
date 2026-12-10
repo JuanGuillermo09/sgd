@@ -1,0 +1,100 @@
+REUNIÓN: REVISIÓN DEL PROCESO DE INDUCCIÓN INSTITUCIONAL
+
+Fecha: 24 de noviembre de 2026
+Tema: Revisión y actualización del proceso de Inducción Institucional
+
+CONTEXTO DE LA REUNIÓN
+
+La reunión tuvo como propósito revisar el proyecto de Inducción Institucional
+que se encuentra desarrollado en Endomo y Genielli. Este proceso corresponde a
+la inducción realizada anteriormente a los colaboradores y se busca actualizarlo
+para mejorar su presentación, claridad, navegación y experiencia de aprendizaje.
+
+Se conversó sobre la importancia de que la inducción tenga un enfoque universal,
+ya que está dirigida a todos los colaboradores sin importar su cargo. Por esta
+razón, se propuso utilizar un lenguaje más cercano, gráfico y amigable,
+reduciendo la rigidez normativa sin dejar de presentar la información
+institucional necesaria.
+
+PROPUESTAS DE IDENTIDAD VISUAL Y DISEÑO
+
+- Unificar la línea gráfica, los colores y el estilo de las animaciones en todos
+  los módulos para lograr un recorrido más atractivo y coherente.
+- Dar mayor protagonismo a Bonni, la mascota institucional, para que funcione
+  como guía visual y acompañe al colaborador durante la inducción.
+- Revisar la mascota utilizada en el módulo de Seguridad y Salud en el Trabajo
+  (SST), con el fin de evaluar si se puede unificar toda la experiencia con Bonni.
+- Mejorar visualmente la sección del manual de vestuario, omitiendo las
+  fotografías de banco de imágenes y reemplazándolas por una infografía o por
+  imágenes de las prendas escaneadas.
+- Explorar el uso de herramientas de inteligencia artificial para mejorar las
+  texturas, dar movimiento a las prendas y crear una presentación más innovadora.
+- Considerar que Bonni modele la camiseta institucional dentro de la sección de
+  vestuario.
+- Verificar si todavía se utilizan las camisas de manga larga roja y blanca.
+- Actualizar la información sobre el vestuario, haciendo énfasis en la
+  flexibilidad actual e invitando a utilizar la camiseta institucional los días
+  establecidos o cuando el colaborador lo desee.
+- Conservar los videos actuales, ya que tienen un nivel profesional adecuado,
+  pero revisar las narraciones y audios alrededor de la inducción.
+- Evaluar el uso de voces generadas con inteligencia artificial que sean más
+  naturales y cálidas, debido a que la voz actual se percibe robotizada.
+
+ESTRUCTURA Y CLARIDAD DEL CONTENIDO
+
+- Incorporar resúmenes dentro de la plataforma antes de dirigir al usuario a los
+  documentos completos mediante enlaces.
+- Aplicar esta mejora en temas como el Código de Vestuario, Cualificación,
+  Reglamento Corporativo y SST.
+- Extraer los puntos más importantes de cada documento en la misma diapositiva,
+  dejando el enlace al PDF como material complementario.
+- Presentar la historia institucional mediante una línea de tiempo interactiva.
+- Incluir textos cortos sobre las sedes directamente en la plataforma para evitar
+  que el usuario tenga que salir hacia una página web externa.
+- Actualizar la información relacionada con los beneficios vigentes.
+- Fortalecer la sección de Cualificación y Capacitación para mostrar las
+  posibilidades de crecimiento y generar sentido de pertenencia desde el primer
+  día.
+- Censurar con “XXX” los valores del comprobante de pago utilizado como ejemplo,
+  evitando especulaciones sobre los salarios de otras dependencias.
+- Reevaluar el video de 23 minutos del módulo 4, debido a que una exposición tan
+  extensa y continua puede disminuir la retención de la información.
+- Dividir el contenido del módulo 4 en cápsulas o utilizar un formato más
+  breve y fácil de consumir.
+
+NAVEGABILIDAD Y EVALUACIÓN
+
+- Hacer más claras las transiciones entre los módulos y señalar cuándo termina
+  cada sección.
+- Utilizar a Bonni con mensajes animados como “¡Hasta aquí esta sección! Pasemos
+  a la siguiente” o incorporar flechas de continuidad.
+- Facilitar el paso de un módulo al siguiente sin obligar al usuario a regresar
+  continuamente al menú principal.
+- Implementar pequeñas preguntas o interacciones durante el recorrido para
+  mantener la atención y comprobar la comprensión.
+- Reemplazar la evaluación completamente concentrada al final por una evaluación
+  continua y más dinámica.
+
+ASPECTOS POR DEFINIR
+
+- Priorizar los cambios que se implementarán en la primera actualización.
+- Confirmar la información vigente sobre vestuario, beneficios, sedes y demás
+  contenidos institucionales.
+- Definir la línea gráfica definitiva y el uso de Bonni en todos los módulos.
+- Seleccionar las herramientas para la creación de animaciones, infografías y
+  voces más naturales.
+- Establecer la nueva estructura del módulo 4 y la duración de sus cápsulas.
+- Diseñar las preguntas e interacciones que se incorporarán durante la
+  inducción.
+- Revisar el proyecto actualizado en Endomo y Genielli antes de su publicación.
+
+CONCLUSIONES
+
+La reunión permitió revisar el estado actual del proyecto de Inducción
+Institucional y definir propuestas concretas para modernizarlo. Se busca que la
+inducción sea más cercana, visual, clara, dinámica y fácil de recorrer, sin
+perder la información institucional ni el carácter formativo del proceso.
+
+Como siguiente paso, se deben organizar y priorizar las recomendaciones,
+verificar los contenidos vigentes y definir cuáles cambios se implementarán en
+la nueva versión de la inducción.

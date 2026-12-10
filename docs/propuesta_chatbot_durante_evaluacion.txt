@@ -1,0 +1,71 @@
+PROPUESTA APROBADA E IMPLEMENTADA: MOSTRAR EL CHATBOT SOLO DURANTE LA EVALUACION DE EQUIPO
+
+Objetivo
+
+El chatbot debe aparecer únicamente mientras una persona evalúa a otro colaborador en la pantalla que presenta una pregunta. Su función en ese momento es explicar la pregunta y orientar qué aspectos debe observar el evaluador.
+
+Estado previo a la implementación
+
+- layout_base.html incluye el widget en todas las páginas donde hay una sesión iniciada.
+- El flujo de Gestión del Desempeño primero permite elegir el tipo de evaluación, luego al colaborador y su categoría.
+- La pregunta que se responde se presenta en la ruta desempeno_bp.evaluacion y la plantilla performance/evaluacion.html.
+- La misma ruta se usa para la autoevaluación. En el código, el tipo de evaluación con ID 1 corresponde a autoevaluación.
+- El endpoint del chatbot ya puede buscar ayudas activas por número, enunciado o palabras clave.
+
+Propuesta de comportamiento
+
+1. Mostrar el widget solo cuando haya una sesión iniciada, la página actual sea la pantalla de una pregunta de evaluación y el tipo seleccionado no sea el tipo 1 de autoevaluación.
+2. No mostrarlo en la selección de tipo, en la lista de colaboradores, en la selección de categoría, en resultados, en observaciones ni en otras páginas del sistema.
+3. En la pantalla de pregunta, pasar al widget el ID de la pregunta visible.
+4. Enviar ese ID junto con el mensaje al endpoint del chatbot. Así, preguntas como “¿Qué significa esta pregunta?” devolverán directamente la ayuda de la pregunta actual, sin que el evaluador tenga que copiar el enunciado ni escribir su número.
+5. Si la pregunta actual no tiene una ayuda activa, informar que no hay una guía disponible para esa pregunta. No devolver por error la ayuda de otra pregunta.
+6. Mantener el comportamiento actual del chatbot para las consultas que no dependan del contexto de la pregunta, y no guardar mensajes ni conversaciones en PostgreSQL.
+7. Conservar el historial local mientras se avanza entre preguntas de la misma evaluación de equipo. Al salir de la pantalla de preguntas, borrar el historial local del chatbot para ese usuario.
+
+Cambios incluidos en el alcance aprobado
+
+- Cambiar la condición de inclusión del widget en layout_base.html para limitar su aparición a la ruta de pregunta de evaluación de equipo.
+- Usar el ID que la vista ya envía a performance/evaluacion.html y pasarlo desde chatbot/widget.html.
+- Actualizar chatbot.js para enviar el ID contextual de la pregunta.
+- Actualizar el endpoint y la búsqueda en chatbot_utils.py para resolver primero la ayuda activa asociada a ese ID, validar el ID y no usar otra pregunta como sustituto.
+- Agregar pruebas para verificar que el widget solo aparece durante una evaluación de equipo, que no aparece en autoevaluación ni en otras páginas, y que el chat responde con la guía de la pregunta actual. Estas pruebas ya están implementadas.
+- Actualizar la documentación del chatbot.
+
+No se modificarán la tabla de ayudas ni sus registros. La propuesta solo cambia cuándo aparece el chat y cómo identifica la pregunta que la persona está viendo.
+
+CONFIRMACION DEL ALCANCE IMPLEMENTADO
+
+El usuario aprobó incluir el ID de la pregunta actual en la solicitud del chat y usarlo como contexto automático. También pidió conservar el historial mientras avanza entre preguntas y borrarlo al salir de la evaluación. El chat no se mostrará en autoevaluaciones.
+
+MEJORA IMPLEMENTADA: MOSTRAR CADA PREGUNTA EN LA CONVERSACION
+
+Lo entendido
+
+Al abrir el chat, el evaluador debe ver dentro de la conversación el enunciado de la pregunta que está contestando, junto con una invitación como:
+
+“Esta es la pregunta actual: [enunciado]. ¿Quieres ayuda para entenderla?”
+
+El evaluador puede elegir la respuesta rápida:
+
+- “Sí, explícame”: el chatbot consulta la ayuda de esa pregunta y muestra su explicación y orientación.
+
+El campo de texto permanece disponible para consultas sobre la pregunta. Si el evaluador escribe algo ajeno a la evaluación, el chatbot responde: “Lo siento, solo estoy diseñado y autorizado para ayudarte con la evaluación de esta pregunta.”
+
+Al avanzar a la siguiente pregunta:
+
+1. Se agrega un nuevo mensaje con el enunciado actual y la invitación a pedir ayuda.
+2. Se conservan en el historial las preguntas, respuestas y elecciones anteriores; no se reemplaza la primera pregunta.
+3. La nueva invitación aparece una sola vez por pregunta, incluso si se recarga la página.
+4. Si el chat está cerrado al avanzar, la nueva pregunta aparece cuando se vuelva a abrir. Si permanece abierto, se agrega al entrar a la pantalla de la siguiente pregunta.
+5. El historial completo sigue siendo local al navegador y se borra al salir del flujo de evaluación de equipo, según lo ya acordado.
+
+Implementación realizada
+
+- El widget recibe el ID y el enunciado completo de la pregunta visible.
+- chatbot.js agrega una invitación con el botón “Sí, explícame”; el mensaje se agrega una sola vez por ID.
+- “Sí, explícame” envía el ID de la pregunta de ese mensaje al endpoint y agrega la respuesta al historial.
+- El campo de texto permite otras consultas relacionadas con la pregunta; las consultas fuera de ese alcance reciben el mensaje de rechazo definido.
+- Las preguntas, elecciones y respuestas se conservan en localStorage durante la evaluación, no en PostgreSQL.
+- Las pruebas existentes verifican el contexto del endpoint, el rechazo de consultas ajenas y que el widget aparezca solo en preguntas de evaluación de equipo. La interacción visual del botón no cuenta todavía con una prueba automatizada de navegador.
+
+El usuario pidió implementar esta interacción el 12 de noviembre de 2026. Las preguntas y respuestas rápidas se agregan al historial local; elegir una opción no elimina los mensajes anteriores.

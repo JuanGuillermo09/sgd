@@ -1,0 +1,363 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    box-sizing: border-box; /* Ajusta el modelo de caja para incluir bordes y padding en el ancho total */
+}
+
+body {
+    background: url("/static/img/fondo1.png"), #ebebeb;
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-attachment: fixed;
+    background-size: cover;
+    font-family: "Nexa", sans-serif;
+    overflow-x: hidden;
+    scrollbar-color: rgb(255, 81, 0) rgba(0, 0, 0, 0);
+}
+
+label {
+    font-weight: bold;
+}
+
+/* Contenedor del menú fijo */
+#sidebarMenu {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 280px;
+    height: calc(100vh - 40px);
+    background: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 1030;
+}
+
+/* Contenido con scroll interno */
+#sidebarMenu .menu-content {
+    overflow-y: auto;
+    margin-top: 16px;
+    flex-grow: 1;
+    -ms-overflow-style: none;  /* Internet Explorer 10+ */
+    scrollbar-width: none;
+}
+
+/* Scrollbar estilo moderno (opcional) */
+#sidebarMenu .menu-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Perfil */
+.profile-section {
+    text-align: center;
+    border-bottom: #a7a7a7 solid 1px;
+}
+
+.profile-photo {
+    width: 96px;
+    height: 96px;
+    object-fit: fill;
+    border-radius: 50%;
+    border: 3px solid #ddd;
+    margin: 0 auto;
+    display: block;
+}
+
+.profile-name {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.profile-name a {
+    color: #212529;
+}
+
+.profile-name a:hover {
+    color: #0080ff;
+}
+
+.profile-role {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #888;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* Secciones menú */
+.menu-section {
+    margin-bottom: 15px;
+}
+
+.menu-name {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    display: none;
+}
+
+.menu-section-header {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.menu-section-header span {
+    margin-right: 8px;
+}
+
+.menu-section-inicio {
+    background-color: #051629;
+}
+
+.menu-section-1 {
+    background-color: #d46d1e;
+}
+
+.menu-section-2 {
+    background-color: #173b61;
+}
+
+.menu-section-3 {
+    background-color: #2b629c;
+}
+
+.menu-section-4 {
+    background-color: #418ee0;
+}
+
+.menu-section-resultados {
+    background-color: #cfe5f8;
+    color: #173b61;
+}
+
+.menu-section-logout {
+    background-color: #041122;
+}
+
+/* Lista interna */
+.menu-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 5px;
+    overflow: hidden;
+    max-height: 500px;
+    transition: max-height 0.3s ease;
+}
+
+.menu-list.collapsed {
+    max-height: 0;
+}
+
+.menu-list li {
+    padding: 6px 12px;
+    color: #212529;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    user-select: none;
+    transition: background-color 0.2s ease;
+}
+
+.menu-list li a {
+    color: #000000;
+}
+
+.menu-list li:hover {
+    background-color: #f0f0f0;
+}
+
+/* Icono de colapso */
+.toggle-icon {
+    flex: 1;
+    text-align: end;
+}
+
+.menu-list li .material-icons,
+.menu-list li .material-symbols-outlined {
+    font-size: 18px;
+    color: #6c757d;
+}
+
+/* Estilos para botón de colapsar/expandir */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1050;
+}
+
+/* Estilos para el área de contenido */
+main {
+    position: absolute;
+    margin-left: 300px;
+    left: 0;
+    right: 0;
+    padding: 30px 0px 0px 30px;
+    transition: margin-left 0.3s ease;
+}
+
+.cabecera h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    padding-bottom: 15px;
+    border-bottom: solid #212529;
+}
+
+.contenedor {
+    /*height: calc(100vh - 150px);*/
+    border-radius: 5px;
+    margin-right: 10px;
+    margin-bottom: 20px;
+    /*border: solid #212529;*/
+    /*-ms-overflow-style: none;  /* Internet Explorer 10+ */
+    /*scrollbar-width: none;*/
+}
+
+
+/* Responsivo para pantallas pequeñas */
+@media (max-width: 1000px) {
+    #sidebarMenu {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        border-radius: 0;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        overflow: visible;
+        padding: 5px 16px;
+    }
+
+    .menu-content {
+        display: none;
+        position: absolute;
+        top: 44px;
+        left: 0;
+        width: 100%;
+        padding: 10px;
+        height: calc(100vh - 45px);
+        background: white;
+        overflow-y: auto;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        background-color: #d6d6d6;
+    }
+
+    #sidebarMenu.expanded .menu-content {
+        display: block;
+    }
+
+    .profile-section {
+        display: none;
+    }
+
+    .menu-name {
+        display: block;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    main {
+        margin-left:0;
+        padding-top: 80px;
+        min-width: 400px;
+    }
+
+    .cabecera{
+        margin-left: -30px;
+    }
+
+    .contenedor {
+        margin-bottom: 20px;
+        margin-left: -10px;
+        margin-right: 20px;
+    }
+}
+
+.divider {
+    border: solid #ccc 1px;
+    border-radius: 9px;
+    padding: 10px;
+}
+
+.text-capi {
+  text-transform: capitalize;
+}
+
+.zoom-container {
+  transition: transform .3s ease; /* Transición suave */
+}
+
+.zoom-container:hover  {
+  transform: scale(1.03); /* Aplica el zoom al pasar el ratón */
+}
+
+input[type="color"] {
+  width: 100%;
+}
+
+.btn-primary{
+    background-color: #fd8916;
+    border-color: #fd8916;
+}
+
+.btn-primary:hover{
+    background-color: #d46d1e;
+    border-color: #d46d1e;
+}
+
+.categoria-nombre {
+    display: -webkit-box;               /* Usar el modelo de caja flexible de WebKit */
+    -webkit-box-orient: vertical;       /* Orientación vertical de las líneas */
+    overflow: hidden;                   /* Esconde el contenido que no cabe */
+    -webkit-line-clamp: 3;              /* Limita el texto a 2 líneas */
+    text-overflow: ellipsis;            /* Muestra los puntos suspensivos (…) cuando se corta el texto */
+    white-space: normal;                /* Permite que el texto se divida en líneas */
+}
+
+/* Example of custom CSS to override fieldset styles */
+fieldset {
+    border: solid 1px #dee2e6;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+legend {
+    float: none;
+    width: auto;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 1rem;
+}

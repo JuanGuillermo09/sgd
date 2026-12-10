@@ -1,0 +1,262 @@
+/* El widget se fija en la esquina inferior y por encima del contenido de la página. */
+.chatbot-widget {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 1050;
+    font-family: inherit;
+}
+
+/* Botón compacto que abre el asistente. */
+.chatbot-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 16px;
+    color: #fff;
+    background: #2457a7;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Mantener el estilo destacado al pasar el cursor o mientras el chat esté abierto. */
+.chatbot-toggle:hover,
+.chatbot-toggle.is-open {
+    padding: 11px 17px;
+    background: #1b4588;
+}
+
+/* Mensaje inicial junto al botón, sin abrir el panel de conversación. */
+.chatbot-greeting {
+    position: absolute;
+    left: 0;
+    bottom: 64px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d9e0ea;
+    border-radius: 12px;
+    color: #212529;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    line-height: 1.4;
+}
+
+.chatbot-greeting[hidden] {
+    display: none;
+}
+
+.chatbot-greeting::after {
+    position: absolute;
+    bottom: -7px;
+    left: 22px;
+    width: 12px;
+    height: 12px;
+    border-right: 1px solid #d9e0ea;
+    border-bottom: 1px solid #d9e0ea;
+    background: #fff;
+    content: "";
+    transform: rotate(45deg);
+}
+
+.chatbot-greeting-close {
+    flex: 0 0 auto;
+    padding: 0 2px;
+    border: 0;
+    color: #667085;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.chatbot-greeting-close:hover {
+    color: #212529;
+}
+
+/* Ventana de conversación posicionada sobre el botón. */
+.chatbot-panel {
+    position: absolute;
+    left: 0;
+    bottom: 64px;
+    display: flex;
+    flex-direction: column;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    height: 480px;
+    max-height: calc(100vh - 120px);
+    overflow: hidden;
+    border: 1px solid #d9e0ea;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Encabezado azul con nombre del asistente y botón para cerrar. */
+.chatbot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    color: #fff;
+    background: #2457a7;
+}
+
+/* Mantener título y subtítulo en líneas separadas. */
+.chatbot-header div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* El subtítulo tiene menos énfasis que el nombre. */
+.chatbot-header span {
+    font-size: 0.8rem;
+    opacity: 0.88;
+}
+
+/* Botón sin fondo para cerrar la ventana. */
+.chatbot-close {
+    border: 0;
+    color: #fff;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+/* La conversación puede desplazarse si hay muchos mensajes. */
+.chatbot-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    padding: 16px;
+    background: #f5f7fa;
+    /* Firefox: color del control desplazable y del carril. */
+    scrollbar-color: #2457a7 #e0e5ed;
+    scrollbar-width: thin;
+}
+
+/* Chromium y Safari: ancho de la barra de desplazamiento. */
+.chatbot-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* Chromium y Safari: color del carril detrás del control. */
+.chatbot-messages::-webkit-scrollbar-track {
+    border-radius: 8px;
+    background: #e0e5ed;
+}
+
+/* Chromium y Safari: color azul del control que se arrastra. */
+.chatbot-messages::-webkit-scrollbar-thumb {
+    border: 2px solid #e0e5ed;
+    border-radius: 8px;
+    background: #2457a7;
+}
+
+/* Oscurecer el control mientras el cursor está encima. */
+.chatbot-messages::-webkit-scrollbar-thumb:hover {
+    background: #1b4588;
+}
+
+/* Estilo compartido de las burbujas de conversación. */
+.chatbot-message {
+    max-width: 88%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* Mensajes de ayuda alineados a la izquierda. */
+.chatbot-message-assistant {
+    align-self: flex-start;
+    border: 1px solid #e0e5ed;
+    background: #fff;
+}
+
+/* Mensajes escritos por el usuario alineados a la derecha. */
+.chatbot-message-user {
+    align-self: flex-end;
+    color: #fff;
+    background: #2457a7;
+}
+
+/* Separador de la respuesta de una pregunta antes de continuar con la siguiente. */
+.chatbot-question-separator {
+    align-self: stretch;
+    margin: 4px 0;
+    border: 0;
+    border-top: 1px solid #aeb8c7;
+    opacity: 1;
+}
+
+/* Mantener juntas las respuestas rápidas para la pregunta actual. */
+.chatbot-question-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+/* Formulario de entrada en la parte inferior del panel. */
+.chatbot-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #e0e5ed;
+    background: #fff;
+}
+
+/* Campo de texto ocupa el espacio disponible. */
+.chatbot-form input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #cbd3df;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* Botón de envío. */
+.chatbot-form button {
+    display: grid;
+    width: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    background: #2457a7;
+    cursor: pointer;
+}
+
+/* Atenuar el botón mientras se espera la respuesta. */
+.chatbot-form button:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+/* Adaptar el widget a pantallas angostas sin cubrir toda la pantalla. */
+@media (max-width: 480px) {
+    .chatbot-widget {
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .chatbot-panel {
+        left: -4px;
+        width: calc(100vw - 24px);
+        height: min(480px, calc(100vh - 100px));
+    }
+}

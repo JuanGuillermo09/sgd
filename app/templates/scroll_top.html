@@ -1,0 +1,45 @@
+{# Botón flotante "volver arriba". Se incluye desde la plantilla base. #}
+<button id="btn-scroll-top" class="btn-scroll-top" type="button" aria-label="Volver arriba">
+    <span class="material-icons" aria-hidden="true">keyboard_arrow_up</span>
+</button>
+
+<style>
+    .btn-scroll-top {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 48px;
+        height: 48px;
+        border: none;
+        border-radius: 50%;
+        background-color: #0d6efd;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s, visibility 0.3s;
+    }
+    .btn-scroll-top.visible { opacity: 1; visibility: visible; }
+    .btn-scroll-top:hover { background-color: #0b5ed7; }
+</style>
+
+<script>
+    (function () {
+        const boton = document.getElementById("btn-scroll-top");
+        if (!boton) return;
+
+        // Si tu scroll está en un contenedor interno, cambia window por ese elemento.
+        window.addEventListener("scroll", () => {
+            boton.classList.toggle("visible", window.scrollY > 200);
+        });
+
+        boton.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    })();
+</script>
